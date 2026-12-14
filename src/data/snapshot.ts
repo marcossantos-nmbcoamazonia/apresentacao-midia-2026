@@ -1,0 +1,220 @@
+/**
+ * Tipos do snapshot gerado por `npm run dados` (scripts/extrair-dados.mjs).
+ *
+ * O deck não lê planilha em tempo real: os templates do AdServer passam de
+ * 50 MB e a API 00px exige proxy. A extração junta tudo uma vez, calcula, e o
+ * deck só desenha. Toda regra de cálculo está no script, não aqui.
+ */
+import bruto from './snapshot.json'
+
+export type Status = 'destaque' | 'regular' | 'atencao' | 'sem-medicao' | 'pendente'
+
+export interface Contrato {
+  tipo: 'CPM' | 'CPV' | 'CPC' | 'DIARIA' | string
+  contratado: number | null
+  entregue: number | null
+  pacing: number | null
+}
+
+export interface Portal {
+  chave: string
+  nome: string
+  categoria: 'nacional' | 'regional' | 'outros'
+  campanhas: string[]
+  periodo: { inicio: string; fim: string }
+  investimento: number
+  investimentoOrigem: string
+  impressoes: number
+  cliques: number
+  ctr: number | null
+  va: number | null
+  cpm: number | null
+  contratos: Contrato[]
+  pacing: number | null
+  sessoes: number
+  custoSessao: number | null
+  ano2025: { ctr: number | null; va: number | null; impressoes: number } | null
+  status: Status
+  motivos: string[]
+  observacao?: string
+}
+
+export interface GrupoPortais {
+  benchmark: { ctr: number; va: number; impressoes2025: number }
+  medianaCpm: number | null
+  kpis: {
+    veiculos: number
+    investimento: number
+    impressoes: number
+    cliques: number
+    ctr: number | null
+    va: number | null
+    cpm: number | null
+    sessoes: number
+    destaques: number
+    atencao: number
+  }
+  linhas: Portal[]
+}
+
+export interface Programatica {
+  chave: string
+  nome: string
+  campanha: string
+  formato: string
+  investimento: number
+  investimentoOrigem: string
+  pendente: boolean
+  semMedicao: boolean
+  impressoes: number
+  cliques: number
+  ctr: number | null
+  va: number | null
+  vtr: number | null
+  contratos: Contrato[]
+  pacing: number | null
+  custo: { rotulo: string; valor: number | null } | null
+  sessoes: number | null
+  custoSessao: number | null
+  observacao?: string
+  status: Status
+  motivos: string[]
+}
+
+export interface KpisRede {
+  investimento: number
+  impressoes: number
+  cliques: number
+  views: number
+  completos: number
+  engajamentos: number
+  cpm: number | null
+  ctr: number | null
+  cpc: number | null
+  vtr: number | null
+  cpv: number | null
+  cpe: number | null
+}
+
+export interface Leitura {
+  kpi: string
+  rotulo: string
+  v2025: number
+  v2026: number
+  delta: number
+  sentido: 'melhor' | 'pior' | 'igual'
+}
+
+export interface Plataforma {
+  plataforma: string
+  k2025: KpisRede | null
+  k2026: KpisRede
+  tipos: { tipo: string; k2026: KpisRede; k2025: KpisRede | null; leituras: Leitura[] }[]
+  comparavel: number
+  indice: number | null
+  veredito: 'melhorou' | 'piorou' | 'misto' | 'estavel' | 'sem-base'
+  ressalva: string | null
+}
+
+export interface LinhaOffline {
+  campanha: string
+  familia: 'tv' | 'radio' | 'dooh'
+  meio: string
+  veiculo: string
+  pracas: string[]
+  quantidade: number
+  unidade: 'insercoes' | 'impactos' | 'faces' | 'periodos'
+  investimento: number
+  execucao: number
+  total: number
+  custoUnitario: number | null
+  status?: string
+  motivo?: string
+}
+
+export interface Campanha {
+  nome: string
+  agencia: string
+  periodo: { inicio: string; fim: string } | null
+  investimentoDigital: number
+  investimentoOffline?: number
+  investimentoPlano?: number
+  impressoesRedes: number
+  impressoesAdServer?: number | null
+  views?: number
+  completos?: number
+  vtr?: number | null
+  cpm?: number | null
+  ctr?: number | null
+  leads: number | null
+  cpl: number | null
+  meios: string[]
+}
+
+export interface ItemSintese {
+  meio: string
+  nome: string
+  motivo: string
+  investimento: number
+}
+
+export interface Snapshot {
+  geradoEm: string
+  ano: number
+  dadosAte: string
+  fontes: { nome: string; estado: 'ok' | 'cache' | 'erro'; detalhe: string }[]
+  avisos: string[]
+  lacunas: { tema: string; texto: string }[]
+  investimento: {
+    total: number
+    executado: number
+    aprovadoMidiaweb: number
+    emConstrucao: number
+    acoes: number
+    canceladas: number
+    porAgencia: { agencia: string; valor: number }[]
+    porVerba: { verba: string; valor: number }[]
+    linhas: { acao: string; meios: string; situacao: string; valor: number; executado: number; agencia: string; verba: string }[]
+    distribuicao: { meio: string; valor: number; base: string }[]
+    avaliado: number
+  }
+  benchmark: Record<'nacional' | 'regional' | 'programatica', { impressoes: number; ctr: number | null; va: number | null; vtr: number | null }>
+  portais: { nacional: GrupoPortais; regional: GrupoPortais; outros: Portal[] }
+  programatica: Programatica[]
+  redes: {
+    plataformas: Plataforma[]
+    semInvestimento2026: { plataforma: string; investimento2025: number }[]
+    campanhas2026: (KpisRede & { campanha: string; plataforma: string })[]
+  }
+  conversao: {
+    campanhas: { campanha: string; investimentoDigital: number; leads: number; cpl: number | null; regra: string }[]
+    plataformas: { plataforma: string; custo: number; leads: number; cpl: number | null; cliques: number; cpc: number | null; porCampanha: { campanha: string; custo: number; leads: number; cpl: number | null }[] }[]
+    rd: { capitalDeGiro: number; custeio: number }
+  }
+  offline: {
+    tv: { insercoes: number; investimento: number; porCampanha: { campanha: string; insercoes: number; investimento: number }[]; linhas: LinhaOffline[] }
+    radio: { emissoras: number; insercoes: number; investimento: number; medianaInsercao: number | null; faixa: { min: number; max: number }; maiores: LinhaOffline[]; acimaDaFaixa: LinhaOffline[]; linhas: LinhaOffline[] }
+    dooh: { investimento: number; medianaImpactos: number | null; medianaInsercao: number | null; impactos: number; insercoes: number; linhas: LinhaOffline[] }
+  }
+  trafego: {
+    sessoes: number
+    visualizacoes: number
+    novosUsuarios: number
+    sessoesEngajadas: number
+    taxaEngajamento: number | null
+    duracaoMedia: number | null
+    conversoes: number
+    sessoesPagas: number
+    participacaoPaga: number | null
+    porOrigem: { grupo: string; sessoes: number }[]
+    porCanal: { canal: string; sessoes: number; investimento: number | null; custoSessao: number | null; principais: { nome: string; sessoes: number }[] }[]
+    custoPorSessaoVeiculos: { nome: string; sessoes: number; investimento: number; custoSessao: number }[]
+  }
+  campanhas: Campanha[]
+  sintese: { destaques: ItemSintese[]; atencao: ItemSintese[] }
+}
+
+export const snapshot = bruto as unknown as Snapshot
+
+/** Fontes que não responderam na extração (o deck avisa no slide de lacunas). */
+export const fontesComFalha = snapshot.fontes.filter((f) => f.estado === 'erro')

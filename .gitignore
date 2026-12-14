@@ -1,0 +1,12 @@
+node_modules
+dist
+.DS_Store
+*.local
+
+# artefatos grandes que são reproduzíveis pelos scripts
+# (mantenha-os versionados se o deck-fonte não ficar no repositório)
+# public/assets
+# public/fonts
+
+# cache das fontes de dados (até ~130 MB; refeito por npm run dados)
+scripts/.cache

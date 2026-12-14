@@ -1,0 +1,6399 @@
+{
+ "geradoEm": "2026-12-14T19:24:32.341Z",
+ "ano": 2026,
+ "dadosAte": "2026-12-14",
+ "fontes": [
+  {
+   "nome": "Controle de investimentos · RESUMO",
+   "estado": "cache",
+   "detalhe": "cache de 2026-12-14 19:11"
+  },
+  {
+   "nome": "Controle de investimentos · AÇÕES MÍDIA",
+   "estado": "cache",
+   "detalhe": "cache de 2026-12-14 19:11"
+  },
+  {
+   "nome": "Controle de investimentos · PROJETOS - PORTAIS NET",
+   "estado": "cache",
+   "detalhe": "cache de 2026-12-14 19:11"
+  },
+  {
+   "nome": "Controle de investimentos · PROJETOS - PORTAIS",
+   "estado": "cache",
+   "detalhe": "cache de 2026-12-14 19:11"
+  },
+  {
+   "nome": "Base · Consolidado (redes)",
+   "estado": "cache",
+   "detalhe": "cache de 2026-12-14 19:11"
+  },
+  {
+   "nome": "Base · Plano",
+   "estado": "cache",
+   "detalhe": "cache de 2026-12-14 19:11"
+  },
+  {
+   "nome": "Base · AdServer 2025 (benchmark portais)",
+   "estado": "cache",
+   "detalhe": "cache de 2026-12-14 19:11"
+  },
+  {
+   "nome": "GA4 · origem/mídia",
+   "estado": "cache",
+   "detalhe": "cache de 2026-12-14 19:11"
+  },
+  {
+   "nome": "GA4 · consolidado diário",
+   "estado": "cache",
+   "detalhe": "cache de 2026-12-14 19:11"
+  },
+  {
+   "nome": "GA4 · eventos",
+   "estado": "cache",
+   "detalhe": "cache de 2026-12-14 19:11"
+  },
+  {
+   "nome": "Capital de Giro · Consolidado",
+   "estado": "cache",
+   "detalhe": "cache de 2026-12-14 19:11"
+  },
+  {
+   "nome": "Capital de Giro · Offline",
+   "estado": "cache",
+   "detalhe": "cache de 2026-12-14 19:11"
+  },
+  {
+   "nome": "Etapa 2 · consolidado",
+   "estado": "cache",
+   "detalhe": "cache de 2026-12-14 19:11"
+  },
+  {
+   "nome": "Etapa 2 · Plano de Mídia",
+   "estado": "cache",
+   "detalhe": "cache de 2026-12-14 19:11"
+  },
+  {
+   "nome": "Etapa 2 · GA4",
+   "estado": "cache",
+   "detalhe": "cache de 2026-12-14 19:11"
+  },
+  {
+   "nome": "Custeio · consolidado",
+   "estado": "cache",
+   "detalhe": "cache de 2026-12-14 19:11"
+  },
+  {
+   "nome": "Custeio · GA4",
+   "estado": "cache",
+   "detalhe": "cache de 2026-12-14 19:11"
+  },
+  {
+   "nome": "Custeio · Offline",
+   "estado": "cache",
+   "detalhe": "cache de 2026-12-14 19:11"
+  },
+  {
+   "nome": "Círio · consolidado",
+   "estado": "cache",
+   "detalhe": "cache de 2026-12-14 19:11"
+  },
+  {
+   "nome": "Círio · Plano de Mídia",
+   "estado": "cache",
+   "detalhe": "cache de 2026-12-14 19:11"
+  },
+  {
+   "nome": "Círio · GA4",
+   "estado": "cache",
+   "detalhe": "cache de 2026-12-14 19:11"
+  },
+  {
+   "nome": "RD Station · LP Capital de Giro",
+   "estado": "cache",
+   "detalhe": "cache de 2026-12-14 19:11"
+  },
+  {
+   "nome": "RD Station · LP Custeio",
+   "estado": "cache",
+   "detalhe": "cache de 2026-12-14 19:11"
+  },
+  {
+   "nome": "AdServer template 274 · Capital de Giro",
+   "estado": "cache",
+   "detalhe": "cache de 2026-12-14 19:11"
+  },
+  {
+   "nome": "AdServer template 279 · Projetos digitais — Capital de Giro",
+   "estado": "cache",
+   "detalhe": "cache de 2026-12-14 19:11"
+  },
+  {
+   "nome": "AdServer template 310 · Custeio — Alright, Spotify, Zap",
+   "estado": "cache",
+   "detalhe": "cache de 2026-12-14 19:11"
+  },
+  {
+   "nome": "AdServer template 315 · Custeio — áudio (VAST)",
+   "estado": "cache",
+   "detalhe": "cache de 2026-12-14 19:11"
+  },
+  {
+   "nome": "AdServer template 342 · Projetos especiais 2026 (portais nacionais)",
+   "estado": "cache",
+   "detalhe": "cache de 2026-12-14 19:11"
+  },
+  {
+   "nome": "AdServer template 343 · Custeio — portais regionais",
+   "estado": "cache",
+   "detalhe": "cache de 2026-12-14 19:11"
+  },
+  {
+   "nome": "AdServer GraphQL 7240 · Capital de Giro Etapa 2 — GO ON",
+   "estado": "erro",
+   "detalhe": "sem cache local"
+  },
+  {
+   "nome": "AdServer GraphQL 7239 · Capital de Giro Etapa 2 — portais regionais",
+   "estado": "erro",
+   "detalhe": "sem cache local"
+  },
+  {
+   "nome": "AdServer GraphQL 7268 · Círio 2026 — IDEAL e Zoox",
+   "estado": "erro",
+   "detalhe": "sem cache local"
+  }
+ ],
+ "avisos": [
+  "2129 linhas de redes aparecem nas planilhas de Capital de Giro e da Etapa 2 ao mesmo tempo; nos totais por plataforma contam uma vez."
+ ],
+ "lacunas": [
+  {
+   "tema": "Custeio · portais regionais",
+   "texto": "O template 343 do AdServer voltou vazio, então os portais regionais do Custeio aparecem só com o que os outros templates registram."
+  },
+  {
+   "tema": "AdServer 00px",
+   "texto": "A API GraphQL do AdServer (00px) estava fora do ar na extração (erro 502). Por isso ficaram sem dados de entrega o GO ON e os 20 portais regionais da Capital de Giro · Etapa 2, além de IDEAL e Zoox no Círio. Quando ela voltar, basta rodar \"npm run dados\"."
+  },
+  {
+   "tema": "DOOH",
+   "texto": "Algumas linhas de DOOH estão sem valor ou sem quantidade na planilha: NEOOH (Capital de Giro) e Legacy (Custeio Agrícola)."
+  },
+  {
+   "tema": "Google Always On",
+   "texto": "A ação \"Google - AON - 2S\" (R$ 300.000) não tem planilha de resultados no dashboard."
+  },
+  {
+   "tema": "TV e rádio",
+   "texto": "As planilhas trazem inserções e valores, mas não audiência (GRP/TRP). Dá para avaliar a execução e o custo por inserção, mas não o alcance."
+  },
+  {
+   "tema": "Projetos sem medição",
+   "texto": "Patrocínios e projetos multimeio (Carnaval e Rede Amazônica, Norte Bumbás, Diário do Pará jornal, Climate Protection Forum, Fundação Nazaré, Andando pelo Pará) não têm relatório de entrega nas fontes do dashboard."
+  }
+ ],
+ "investimento": {
+  "total": 14994350.02,
+  "executado": 13461343.52,
+  "aprovadoMidiaweb": 13660384.09,
+  "emConstrucao": 1333965.93,
+  "acoes": 51,
+  "canceladas": 2,
+  "porAgencia": [
+   {
+    "agencia": "Escala",
+    "valor": 7984783.4
+   },
+   {
+    "agencia": "Cálix",
+    "valor": 7009566.62
+   }
+  ],
+  "porVerba": [
+   {
+    "verba": "Mercadológica",
+    "valor": 12296845.24
+   },
+   {
+    "verba": "Institucional",
+    "valor": 2697504.78
+   }
+  ],
+  "linhas": [
+   {
+    "acao": "CARNAVAL REDE AMAZÔNICA",
+    "meios": "Tv, Rádio e Internet",
+    "situacao": "APROVADO",
+    "valor": 194642.02,
+    "executado": 146947.18,
+    "agencia": "Escala",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROPOSTA METRÓPOLES",
+    "meios": "Internet",
+    "situacao": "APROVADO",
+    "valor": 94000.04,
+    "executado": 94000.04,
+    "agencia": "Escala",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROPOSTA VALOR ECONOMICO",
+    "meios": "Internet",
+    "situacao": "APROVADO",
+    "valor": 94715.39,
+    "executado": 94715.37,
+    "agencia": "Escala",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROPOSTA ESTADÃO",
+    "meios": "Internet",
+    "situacao": "APROVADO",
+    "valor": 94397.06,
+    "executado": 93985.81,
+    "agencia": "Escala",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROPOSTA CNN",
+    "meios": "Internet",
+    "situacao": "APROVADO",
+    "valor": 94000.01,
+    "executado": 94000.01,
+    "agencia": "Escala",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROPOSTA UOL",
+    "meios": "Internet",
+    "situacao": "APROVADO",
+    "valor": 103400,
+    "executado": 102648,
+    "agencia": "Escala",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROPOSTA INFOMONEY",
+    "meios": "Internet",
+    "situacao": "APROVADO",
+    "valor": 94000,
+    "executado": 94000,
+    "agencia": "Escala",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROPOSTA O GLOBO",
+    "meios": "Internet",
+    "situacao": "APROVADO",
+    "valor": 94353.49,
+    "executado": 94353.46,
+    "agencia": "Escala",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROPOSTA TERRA",
+    "meios": "Internet",
+    "situacao": "APROVADO",
+    "valor": 94294.11,
+    "executado": 94294.11,
+    "agencia": "Escala",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROPOSTA O LIBERAL",
+    "meios": "Internet",
+    "situacao": "APROVADO",
+    "valor": 194194.98,
+    "executado": 194194.98,
+    "agencia": "Escala",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROPOSTA DIÁRIO DO PARÁ",
+    "meios": "Internet",
+    "situacao": "APROVADO",
+    "valor": 202449.68,
+    "executado": 202449.68,
+    "agencia": "Escala",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROPOSTA UBER",
+    "meios": "Internet",
+    "situacao": "APROVADO",
+    "valor": 199937.98,
+    "executado": 199937.98,
+    "agencia": "Escala",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROPOSTA INTERNET PROGRAMATICA",
+    "meios": "Internet",
+    "situacao": "APROVADO",
+    "valor": 299999.16,
+    "executado": 299999.16,
+    "agencia": "Escala",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROPOSTA LEGACY",
+    "meios": "OOH",
+    "situacao": "APROVADO",
+    "valor": 267761.19,
+    "executado": 267761.19,
+    "agencia": "Escala",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROPOSTA NEOOH BSB",
+    "meios": "OOH",
+    "situacao": "APROVADO",
+    "valor": 208962,
+    "executado": 208962,
+    "agencia": "Escala",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "CAMPANHA CUSTEIO",
+    "meios": "Tv, Rádio e Internet",
+    "situacao": "APROVADO",
+    "valor": 1612899.03,
+    "executado": 1543501.53,
+    "agencia": "Escala",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROPOSTA FOLHA DE SÃO PAULO",
+    "meios": "INTERNET",
+    "situacao": "APROVADO",
+    "valor": 97887.08,
+    "executado": 97887.08,
+    "agencia": "Cálix",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROPOSTA EXAME",
+    "meios": "INTERNET",
+    "situacao": "APROVADO",
+    "valor": 97666,
+    "executado": 97666,
+    "agencia": "Cálix",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROPOSTA R7",
+    "meios": "INTERNET",
+    "situacao": "APROVADO",
+    "valor": 94000,
+    "executado": 94000,
+    "agencia": "Cálix",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROPOSTA GLOBO. COM",
+    "meios": "INTERNET",
+    "situacao": "APROVADO",
+    "valor": 94000,
+    "executado": 91459.96,
+    "agencia": "Cálix",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROPOSTA VEJA",
+    "meios": "INTERNET",
+    "situacao": "APROVADO",
+    "valor": 94000,
+    "executado": 93999.96,
+    "agencia": "Cálix",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROPOSTA PORTAIS REGIONAIS",
+    "meios": "INTERNET",
+    "situacao": "APROVADO",
+    "valor": 302614.91,
+    "executado": 302614.91,
+    "agencia": "Cálix",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROPOSTA PEGN",
+    "meios": "INTERNET",
+    "situacao": "APROVADO",
+    "valor": 94000,
+    "executado": 94000,
+    "agencia": "Cálix",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROPOSTA ELETROMÍDIA (BLM/SP)",
+    "meios": "OOH",
+    "situacao": "APROVADO",
+    "valor": 281985.54,
+    "executado": 281985.36,
+    "agencia": "Cálix",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROPOSTA JC DECAUX (BLM/SP)",
+    "meios": "OOH",
+    "situacao": "APROVADO",
+    "valor": 283416.26,
+    "executado": 283416.25,
+    "agencia": "Cálix",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROPOSTA ULTRA OOH (BELÉM)",
+    "meios": "OOH",
+    "situacao": "APROVADO",
+    "valor": 299999.12,
+    "executado": 298695.07,
+    "agencia": "Cálix",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROPOSTA LEDME (BSB)",
+    "meios": "OOH",
+    "situacao": "APROVADO",
+    "valor": 99791.62,
+    "executado": 99791.62,
+    "agencia": "Cálix",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROPOSTA GOL MÍDIA (AMAZ. LEGAL)",
+    "meios": "OOH",
+    "situacao": "APROVADO",
+    "valor": 258315.94,
+    "executado": 258315.93,
+    "agencia": "Cálix",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "CAMPANHA CAPITAL DE GIRO 2026",
+    "meios": "TV, INTERNET E MIDIA EXTERIOR",
+    "situacao": "APROVADO",
+    "valor": 1066482.16,
+    "executado": 1064441.66,
+    "agencia": "Cálix",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "GOOGLE - CAMPANHA CAPITAL DE GIRO 2026",
+    "meios": "INTERNET",
+    "situacao": "APROVADO",
+    "valor": 107811,
+    "executado": 106697.51,
+    "agencia": "Cálix",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "AON META + LINKEDIN",
+    "meios": "INTERNET",
+    "situacao": "APROVADO",
+    "valor": 449927.72,
+    "executado": 449927.72,
+    "agencia": "Cálix",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROJETO DIARIO DO PARA",
+    "meios": "JORNAL",
+    "situacao": "APROVADO",
+    "valor": 188000,
+    "executado": 188000,
+    "agencia": "Cálix",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROJETO NORTE BUMBÁS",
+    "meios": "TV, INTERNET E RÁDIO",
+    "situacao": "APROVADO",
+    "valor": 282000,
+    "executado": 282000,
+    "agencia": "Cálix",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROJETO REDE AMAZONICA",
+    "meios": "TV, INTERNET",
+    "situacao": "APROVADO",
+    "valor": 96168.35,
+    "executado": 94951.23,
+    "agencia": "Cálix",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROJETO CLIMATE PROTECTION FÓRUM",
+    "meios": "TV, INTERNET",
+    "situacao": "APROVADO",
+    "valor": 188000,
+    "executado": 188000,
+    "agencia": "Cálix",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROJETO ROMA - ANDANDO PELO PARÁ",
+    "meios": "RÁDIO, INTERNET",
+    "situacao": "APROVADO",
+    "valor": 59611.27,
+    "executado": 59611.27,
+    "agencia": "Cálix",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "CAMPANHA CAPITAL DE GIRO 2026",
+    "meios": "MIDIA EXTERIOR E INTERNET",
+    "situacao": "APROVADO",
+    "valor": 797391.26,
+    "executado": 797391.26,
+    "agencia": "Cálix",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "AEROPORTOS KALLAS - 2S",
+    "meios": "DOOH e OOH",
+    "situacao": "APROVADO",
+    "valor": 296842.05,
+    "executado": 296842.05,
+    "agencia": "Escala",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "FUNDAÇÃO NAZARÉ - 2S",
+    "meios": "Rádio, Internet e TV",
+    "situacao": "APROVADO",
+    "valor": 69999.99,
+    "executado": 69999.99,
+    "agencia": "Escala",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "CAMP. AGRONEGÓCIO - 2 FASE",
+    "meios": "Internet",
+    "situacao": "APROVADO",
+    "valor": 619994.1,
+    "executado": 619994.11,
+    "agencia": "Escala",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "CAMP. CÍRIO - 2S",
+    "meios": "Tv, Internet e Mídia externa",
+    "situacao": "APROVADO",
+    "valor": 379999.53,
+    "executado": 379990.43,
+    "agencia": "Escala",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROJETO NACIONAIS - 2S",
+    "meios": "Internet",
+    "situacao": "APROVADO",
+    "valor": 198947.42,
+    "executado": 198947.42,
+    "agencia": "Escala",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROJETOS REGIONAIS - 2S",
+    "meios": "Internet",
+    "situacao": "APROVADO",
+    "valor": 441330,
+    "executado": 441330,
+    "agencia": "Escala",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "MÍDIA PROGRAMATICA",
+    "meios": "Internet",
+    "situacao": "APROVADO",
+    "valor": 186496.94,
+    "executado": 186496.94,
+    "agencia": "Escala",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "MIDIA FEBABRAN - 2S",
+    "meios": "Internet",
+    "situacao": "APROVADO",
+    "valor": 28200,
+    "executado": 28200,
+    "agencia": "Escala",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "PROJETO JCDECAUX",
+    "meios": "MIDIA EXTERIOR",
+    "situacao": "APROVADO",
+    "valor": 92461.22,
+    "executado": 92461.22,
+    "agencia": "Cálix",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "REDES SOCIAIS",
+    "meios": "INTERNET",
+    "situacao": "APROVADO",
+    "valor": 220498.32,
+    "executado": 220498.32,
+    "agencia": "Cálix",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "CAMPANHA FIM DE ANO - MANIFESTO",
+    "meios": "TV, MIDIA EXTERIOR E INTERNET",
+    "situacao": "APROVADO",
+    "valor": 1363538.85,
+    "executado": 1363538.85,
+    "agencia": "Cálix",
+    "verba": "Institucional"
+   },
+   {
+    "acao": "CAMPANHA FIM DE ANO - MANIFESTO",
+    "meios": "TV, MIDIA EXTERIOR E INTERNET",
+    "situacao": "EM CONSTRUÇÃO",
+    "valor": 1333965.93,
+    "executado": 0,
+    "agencia": "Escala",
+    "verba": "Institucional"
+   },
+   {
+    "acao": "GOOGLE - AON - 2S",
+    "meios": "Internet",
+    "situacao": "APROVADO",
+    "valor": 300000,
+    "executado": 300000,
+    "agencia": "Escala",
+    "verba": "Mercadológica"
+   },
+   {
+    "acao": "CAMP. AGRONEGÓCIO - 2 FASE - GOOGLE",
+    "meios": "Internet",
+    "situacao": "APROVADO",
+    "valor": 185001.3,
+    "executado": 112440.9,
+    "agencia": "Escala",
+    "verba": "Mercadológica"
+   }
+  ],
+  "distribuicao": [
+   {
+    "meio": "Redes sociais (Meta e LinkedIn)",
+    "valor": 649619.59,
+    "base": "valor gasto nas plataformas"
+   },
+   {
+    "meio": "Google (busca, PMax e vídeo)",
+    "valor": 520667.23,
+    "base": "valor gasto na plataforma"
+   },
+   {
+    "meio": "Portais",
+    "valor": 2032521.6,
+    "base": "projetos e propostas"
+   },
+   {
+    "meio": "Programática, áudio e apps",
+    "valor": 1502762.16,
+    "base": "plano e propostas"
+   },
+   {
+    "meio": "TV",
+    "valor": 1266543.56,
+    "base": "planos das campanhas"
+   },
+   {
+    "meio": "Rádio",
+    "valor": 345039.92,
+    "base": "plano do Custeio"
+   },
+   {
+    "meio": "DOOH e OOH",
+    "valor": 2430529.73,
+    "base": "planos das campanhas"
+   }
+  ],
+  "avaliado": 8747683.79
+ },
+ "benchmark": {
+  "nacional": {
+   "impressoes": 46010592,
+   "ctr": 0.001598,
+   "va": 0.796142,
+   "vtr": null
+  },
+  "regional": {
+   "impressoes": 28617752,
+   "ctr": 0.001441,
+   "va": 0.205484,
+   "vtr": null
+  },
+  "programatica": {
+   "impressoes": 19807164,
+   "ctr": 0.001414,
+   "va": 0.82301,
+   "vtr": 0.278495
+  }
+ },
+ "portais": {
+  "nacional": {
+   "benchmark": {
+    "ctr": 0.001598,
+    "va": 0.796142,
+    "impressoes2025": 46010592
+   },
+   "medianaCpm": 28.677633,
+   "kpis": {
+    "veiculos": 16,
+    "investimento": 1762791.04,
+    "impressoes": 71272898,
+    "cliques": 85934,
+    "ctr": 0.001206,
+    "va": 0.734736,
+    "cpm": 24.732978,
+    "sessoes": 18115,
+    "destaques": 4,
+    "atencao": 5
+   },
+   "linhas": [
+    {
+     "chave": "DOL",
+     "nome": "DOL (Diário do Pará)",
+     "categoria": "nacional",
+     "campanhas": [
+      "Capital de Giro",
+      "Custeio Agrícola"
+     ],
+     "periodo": {
+      "inicio": "2026-04-14",
+      "fim": "2026-07-30"
+     },
+     "investimento": 233882.88,
+     "investimentoOrigem": "PROJETOS + proposta Escala",
+     "impressoes": 771882,
+     "cliques": 443,
+     "viewables": 694808,
+     "ctr": 0.000574,
+     "va": 0.900148,
+     "cpm": 303.003412,
+     "contratos": [
+      {
+       "tipo": "DIARIA",
+       "contratado": 177,
+       "entregue": 65,
+       "pacing": 0.367232
+      }
+     ],
+     "pacing": 0.367232,
+     "sessoes": 57,
+     "custoSessao": 4103.208421,
+     "ano2025": {
+      "ctr": 0.000144,
+      "va": 0.769653,
+      "impressoes": 543462
+     },
+     "status": "atencao",
+     "motivos": [
+      "65 dias com entrega para 177 diárias contratadas",
+      "CPM efetivo de R$ 303, 10,6× a mediana do grupo (R$ 28,68)",
+      "CTR de 0,06% (benchmark 0,16%)"
+     ],
+     "positivos": [
+      "viewability de 90% (benchmark 80%)"
+     ],
+     "negativos": [
+      "65 dias com entrega para 177 diárias contratadas",
+      "CPM efetivo de R$ 303, 10,6× a mediana do grupo (R$ 28,68)",
+      "CTR de 0,06% (benchmark 0,16%)"
+     ]
+    },
+    {
+     "chave": "O LIBERAL",
+     "nome": "O Liberal",
+     "categoria": "nacional",
+     "campanhas": [
+      "Capital de Giro",
+      "Custeio Agrícola"
+     ],
+     "periodo": {
+      "inicio": "2026-05-14",
+      "fim": "2026-09-30"
+     },
+     "investimento": 194194.98,
+     "investimentoOrigem": "proposta Escala",
+     "impressoes": 7897900,
+     "cliques": 2030,
+     "viewables": 3376161,
+     "ctr": 0.000257,
+     "va": 0.427476,
+     "cpm": 24.588179,
+     "contratos": [
+      {
+       "tipo": "CPM",
+       "contratado": 1240000,
+       "entregue": 7897900,
+       "pacing": 1
+      },
+      {
+       "tipo": "DIARIA",
+       "contratado": 32,
+       "entregue": 81,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 4254,
+     "custoSessao": 45.649972,
+     "ano2025": null,
+     "status": "atencao",
+     "motivos": [
+      "viewability de 43% (benchmark 80%)",
+      "CTR de 0,03% (benchmark 0,16%)"
+     ],
+     "positivos": [
+      "CPM efetivo de R$ 24,59, abaixo da mediana do grupo (R$ 28,68)"
+     ],
+     "negativos": [
+      "viewability de 43% (benchmark 80%)",
+      "CTR de 0,03% (benchmark 0,16%)"
+     ]
+    },
+    {
+     "chave": "UOL",
+     "nome": "UOL",
+     "categoria": "nacional",
+     "campanhas": [
+      "Capital de Giro",
+      "Custeio Agrícola"
+     ],
+     "periodo": {
+      "inicio": "2026-05-10",
+      "fim": "2026-08-31"
+     },
+     "investimento": 103400,
+     "investimentoOrigem": "proposta Escala",
+     "impressoes": 11741174,
+     "cliques": 10105,
+     "viewables": 10912653,
+     "ctr": 0.000861,
+     "va": 0.929435,
+     "cpm": 8.806615,
+     "contratos": [
+      {
+       "tipo": "CPM",
+       "contratado": 750000,
+       "entregue": 11741174,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 1200,
+     "custoSessao": 86.166667,
+     "ano2025": {
+      "ctr": 0.001144,
+      "va": 0.742685,
+      "impressoes": 3070136
+     },
+     "status": "destaque",
+     "motivos": [
+      "CPM efetivo de R$ 8,81, abaixo da mediana do grupo (R$ 28,68)",
+      "viewability de 93% (benchmark 80%)"
+     ],
+     "positivos": [
+      "CPM efetivo de R$ 8,81, abaixo da mediana do grupo (R$ 28,68)",
+      "viewability de 93% (benchmark 80%)"
+     ],
+     "negativos": []
+    },
+    {
+     "chave": "FOLHA DE SAO PAULO",
+     "nome": "Folha de S.Paulo",
+     "categoria": "nacional",
+     "campanhas": [
+      "Capital de Giro",
+      "Custeio Agrícola"
+     ],
+     "periodo": {
+      "inicio": "2026-04-13",
+      "fim": "2026-07-31"
+     },
+     "investimento": 97887.12,
+     "investimentoOrigem": "PROJETOS",
+     "impressoes": 3682480,
+     "cliques": 2589,
+     "viewables": 2468869,
+     "ctr": 0.000703,
+     "va": 0.670436,
+     "cpm": 26.581847,
+     "contratos": [
+      {
+       "tipo": "CPM",
+       "contratado": 1280000,
+       "entregue": 3682480,
+       "pacing": 1
+      },
+      {
+       "tipo": "DIARIA",
+       "contratado": 18,
+       "entregue": 85,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 72,
+     "custoSessao": 1359.543333,
+     "ano2025": null,
+     "status": "regular",
+     "motivos": [
+      "CPM efetivo de R$ 26,58, abaixo da mediana do grupo (R$ 28,68)",
+      "CTR de 0,07% (benchmark 0,16%)"
+     ],
+     "positivos": [
+      "CPM efetivo de R$ 26,58, abaixo da mediana do grupo (R$ 28,68)"
+     ],
+     "negativos": [
+      "CTR de 0,07% (benchmark 0,16%)"
+     ]
+    },
+    {
+     "chave": "EXAME",
+     "nome": "Exame",
+     "categoria": "nacional",
+     "campanhas": [
+      "Capital de Giro",
+      "Custeio Agrícola"
+     ],
+     "periodo": {
+      "inicio": "2026-04-07",
+      "fim": "2026-07-31"
+     },
+     "investimento": 97666,
+     "investimentoOrigem": "PROJETOS",
+     "impressoes": 4154889,
+     "cliques": 2238,
+     "viewables": 3590729,
+     "ctr": 0.000539,
+     "va": 0.864218,
+     "cpm": 23.506284,
+     "contratos": [
+      {
+       "tipo": "CPM",
+       "contratado": 1070019,
+       "entregue": 4154889,
+       "pacing": 1
+      },
+      {
+       "tipo": "DIARIA",
+       "contratado": 24,
+       "entregue": 109,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 3958,
+     "custoSessao": 24.675594,
+     "ano2025": {
+      "ctr": 0.000514,
+      "va": 0.873905,
+      "impressoes": 19635212
+     },
+     "status": "regular",
+     "motivos": [
+      "CPM efetivo de R$ 23,51, abaixo da mediana do grupo (R$ 28,68)",
+      "viewability de 86% (benchmark 80%)",
+      "CTR de 0,05% (benchmark 0,16%)"
+     ],
+     "positivos": [
+      "CPM efetivo de R$ 23,51, abaixo da mediana do grupo (R$ 28,68)",
+      "viewability de 86% (benchmark 80%)"
+     ],
+     "negativos": [
+      "CTR de 0,05% (benchmark 0,16%)"
+     ]
+    },
+    {
+     "chave": "VALOR ECONOMICO",
+     "nome": "Valor Econômico",
+     "categoria": "nacional",
+     "campanhas": [
+      "Capital de Giro",
+      "Custeio Agrícola"
+     ],
+     "periodo": {
+      "inicio": "2026-05-10",
+      "fim": "2026-08-31"
+     },
+     "investimento": 94715.39,
+     "investimentoOrigem": "proposta Escala",
+     "impressoes": 1161936,
+     "cliques": 798,
+     "viewables": 758719,
+     "ctr": 0.000687,
+     "va": 0.652978,
+     "cpm": 81.515152,
+     "contratos": [
+      {
+       "tipo": "CPM",
+       "contratado": 165000,
+       "entregue": 1161936,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 163,
+     "custoSessao": 581.076012,
+     "ano2025": {
+      "ctr": 0.001282,
+      "va": 0.639922,
+      "impressoes": 3309828
+     },
+     "status": "atencao",
+     "motivos": [
+      "CPM efetivo de R$ 81,52, 2,8× a mediana do grupo (R$ 28,68)",
+      "CTR de 0,07% (benchmark 0,16%)"
+     ],
+     "positivos": [],
+     "negativos": [
+      "CPM efetivo de R$ 81,52, 2,8× a mediana do grupo (R$ 28,68)",
+      "CTR de 0,07% (benchmark 0,16%)"
+     ]
+    },
+    {
+     "chave": "ESTADAO",
+     "nome": "Estadão",
+     "categoria": "nacional",
+     "campanhas": [
+      "Capital de Giro",
+      "Custeio Agrícola"
+     ],
+     "periodo": {
+      "inicio": "2026-05-11",
+      "fim": "2026-09-30"
+     },
+     "investimento": 94397.06,
+     "investimentoOrigem": "proposta Escala",
+     "impressoes": 1641361,
+     "cliques": 2322,
+     "viewables": 1092044,
+     "ctr": 0.001415,
+     "va": 0.665328,
+     "cpm": 57.511455,
+     "contratos": [
+      {
+       "tipo": "CPM",
+       "contratado": 540000,
+       "entregue": 1641361,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 768,
+     "custoSessao": 122.912839,
+     "ano2025": null,
+     "status": "regular",
+     "motivos": [
+      "CPM efetivo de R$ 57,51, 2,0× a mediana do grupo (R$ 28,68)"
+     ],
+     "positivos": [],
+     "negativos": [
+      "CPM efetivo de R$ 57,51, 2,0× a mediana do grupo (R$ 28,68)"
+     ]
+    },
+    {
+     "chave": "O GLOBO",
+     "nome": "O Globo",
+     "categoria": "nacional",
+     "campanhas": [
+      "Capital de Giro",
+      "Custeio Agrícola"
+     ],
+     "periodo": {
+      "inicio": "2026-05-10",
+      "fim": "2026-09-30"
+     },
+     "investimento": 94353.49,
+     "investimentoOrigem": "proposta Escala",
+     "impressoes": 1519012,
+     "cliques": 882,
+     "viewables": 1044545,
+     "ctr": 0.000581,
+     "va": 0.687648,
+     "cpm": 62.115039,
+     "contratos": [
+      {
+       "tipo": "CPM",
+       "contratado": 165000,
+       "entregue": 1519012,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 339,
+     "custoSessao": 278.328879,
+     "ano2025": {
+      "ctr": 0.002636,
+      "va": 0.575504,
+      "impressoes": 2740339
+     },
+     "status": "atencao",
+     "motivos": [
+      "CPM efetivo de R$ 62,12, 2,2× a mediana do grupo (R$ 28,68)",
+      "CTR de 0,06% (benchmark 0,16%)"
+     ],
+     "positivos": [],
+     "negativos": [
+      "CPM efetivo de R$ 62,12, 2,2× a mediana do grupo (R$ 28,68)",
+      "CTR de 0,06% (benchmark 0,16%)"
+     ]
+    },
+    {
+     "chave": "TERRA",
+     "nome": "Terra",
+     "categoria": "nacional",
+     "campanhas": [
+      "Capital de Giro",
+      "Custeio Agrícola"
+     ],
+     "periodo": {
+      "inicio": "2026-05-11",
+      "fim": "2026-09-30"
+     },
+     "investimento": 94294.11,
+     "investimentoOrigem": "proposta Escala",
+     "impressoes": 2481322,
+     "cliques": 452,
+     "viewables": 1953995,
+     "ctr": 0.000182,
+     "va": 0.787481,
+     "cpm": 38.001561,
+     "contratos": [
+      {
+       "tipo": "CPM",
+       "contratado": 855000,
+       "entregue": 2481322,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 616,
+     "custoSessao": 153.074854,
+     "ano2025": {
+      "ctr": 0.014021,
+      "va": 0.864647,
+      "impressoes": 1211098
+     },
+     "status": "regular",
+     "motivos": [
+      "CTR de 0,02% (benchmark 0,16%)"
+     ],
+     "positivos": [],
+     "negativos": [
+      "CTR de 0,02% (benchmark 0,16%)"
+     ]
+    },
+    {
+     "chave": "METROPOLES",
+     "nome": "Metrópoles",
+     "categoria": "nacional",
+     "campanhas": [
+      "Capital de Giro",
+      "Custeio Agrícola"
+     ],
+     "periodo": {
+      "inicio": "2026-05-11",
+      "fim": "2026-08-31"
+     },
+     "investimento": 94000.04,
+     "investimentoOrigem": "proposta Escala",
+     "impressoes": 3557083,
+     "cliques": 4060,
+     "viewables": 2666067,
+     "ctr": 0.001141,
+     "va": 0.749509,
+     "cpm": 26.426159,
+     "contratos": [
+      {
+       "tipo": "CPM",
+       "contratado": 600000,
+       "entregue": 3557083,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 1235,
+     "custoSessao": 76.113393,
+     "ano2025": {
+      "ctr": 0.001861,
+      "va": 0.765446,
+      "impressoes": 14626604
+     },
+     "status": "regular",
+     "motivos": [
+      "CPM efetivo de R$ 26,43, abaixo da mediana do grupo (R$ 28,68)"
+     ],
+     "positivos": [
+      "CPM efetivo de R$ 26,43, abaixo da mediana do grupo (R$ 28,68)"
+     ],
+     "negativos": []
+    },
+    {
+     "chave": "CNN",
+     "nome": "CNN Brasil",
+     "categoria": "nacional",
+     "campanhas": [
+      "Capital de Giro",
+      "Custeio Agrícola"
+     ],
+     "periodo": {
+      "inicio": "2026-05-10",
+      "fim": "2026-09-30"
+     },
+     "investimento": 94000.01,
+     "investimentoOrigem": "proposta Escala",
+     "impressoes": 2832358,
+     "cliques": 1835,
+     "viewables": 2375146,
+     "ctr": 0.000648,
+     "va": 0.838575,
+     "cpm": 33.187899,
+     "contratos": [
+      {
+       "tipo": "CPM",
+       "contratado": 750000,
+       "entregue": 2832358,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 507,
+     "custoSessao": 185.404359,
+     "ano2025": null,
+     "status": "regular",
+     "motivos": [
+      "viewability de 84% (benchmark 80%)",
+      "CTR de 0,06% (benchmark 0,16%)"
+     ],
+     "positivos": [
+      "viewability de 84% (benchmark 80%)"
+     ],
+     "negativos": [
+      "CTR de 0,06% (benchmark 0,16%)"
+     ]
+    },
+    {
+     "chave": "PEGN",
+     "nome": "PEGN",
+     "categoria": "nacional",
+     "campanhas": [
+      "Capital de Giro",
+      "Custeio Agrícola"
+     ],
+     "periodo": {
+      "inicio": "2026-04-14",
+      "fim": "2026-09-26"
+     },
+     "investimento": 94000,
+     "investimentoOrigem": "PROJETOS",
+     "impressoes": 11933568,
+     "cliques": 30118,
+     "viewables": 7715065,
+     "ctr": 0.002524,
+     "va": 0.646501,
+     "cpm": 7.87694,
+     "contratos": [
+      {
+       "tipo": "CPM",
+       "contratado": 3242504,
+       "entregue": 11933568,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 0,
+     "custoSessao": null,
+     "ano2025": null,
+     "status": "destaque",
+     "motivos": [
+      "CPM efetivo de R$ 7,88, abaixo da mediana do grupo (R$ 28,68)",
+      "CTR de 0,25% (benchmark 0,16%)"
+     ],
+     "positivos": [
+      "CPM efetivo de R$ 7,88, abaixo da mediana do grupo (R$ 28,68)",
+      "CTR de 0,25% (benchmark 0,16%)"
+     ],
+     "negativos": []
+    },
+    {
+     "chave": "R7",
+     "nome": "R7",
+     "categoria": "nacional",
+     "campanhas": [
+      "Capital de Giro",
+      "Custeio Agrícola"
+     ],
+     "periodo": {
+      "inicio": "2026-04-10",
+      "fim": "2026-07-31"
+     },
+     "investimento": 94000,
+     "investimentoOrigem": "PROJETOS",
+     "impressoes": 7213100,
+     "cliques": 14348,
+     "viewables": 5517442,
+     "ctr": 0.001989,
+     "va": 0.76492,
+     "cpm": 13.031845,
+     "contratos": [
+      {
+       "tipo": "CPM",
+       "contratado": 3410800,
+       "entregue": 7213100,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 984,
+     "custoSessao": 95.528455,
+     "ano2025": null,
+     "status": "destaque",
+     "motivos": [
+      "CPM efetivo de R$ 13,03, abaixo da mediana do grupo (R$ 28,68)",
+      "CTR de 0,20% (benchmark 0,16%)"
+     ],
+     "positivos": [
+      "CPM efetivo de R$ 13,03, abaixo da mediana do grupo (R$ 28,68)",
+      "CTR de 0,20% (benchmark 0,16%)"
+     ],
+     "negativos": []
+    },
+    {
+     "chave": "INFOMONEY",
+     "nome": "InfoMoney",
+     "categoria": "nacional",
+     "campanhas": [
+      "Capital de Giro",
+      "Custeio Agrícola"
+     ],
+     "periodo": {
+      "inicio": "2026-05-11",
+      "fim": "2026-09-30"
+     },
+     "investimento": 94000,
+     "investimentoOrigem": "proposta Escala",
+     "impressoes": 5618654,
+     "cliques": 6023,
+     "viewables": 4347751,
+     "ctr": 0.001072,
+     "va": 0.773807,
+     "cpm": 16.729986,
+     "contratos": [
+      {
+       "tipo": "CPM",
+       "contratado": 1500000,
+       "entregue": 5618654,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 2564,
+     "custoSessao": 36.661466,
+     "ano2025": null,
+     "status": "regular",
+     "motivos": [
+      "CPM efetivo de R$ 16,73, abaixo da mediana do grupo (R$ 28,68)"
+     ],
+     "positivos": [
+      "CPM efetivo de R$ 16,73, abaixo da mediana do grupo (R$ 28,68)"
+     ],
+     "negativos": []
+    },
+    {
+     "chave": "GLOBO",
+     "nome": "Globo.com",
+     "categoria": "nacional",
+     "campanhas": [
+      "Capital de Giro",
+      "Custeio Agrícola"
+     ],
+     "periodo": {
+      "inicio": "2026-05-10",
+      "fim": "2026-09-24"
+     },
+     "investimento": 94000,
+     "investimentoOrigem": "PROJETOS",
+     "impressoes": 2011596,
+     "cliques": 1580,
+     "viewables": 1168912,
+     "ctr": 0.000785,
+     "va": 0.581087,
+     "cpm": 46.729065,
+     "contratos": [
+      {
+       "tipo": "CPM",
+       "contratado": 3242504,
+       "entregue": 2011596,
+       "pacing": 0.620384
+      }
+     ],
+     "pacing": 0.620384,
+     "sessoes": 1070,
+     "custoSessao": 87.850467,
+     "ano2025": null,
+     "status": "atencao",
+     "motivos": [
+      "entregou 62% das impressões contratadas",
+      "CTR de 0,08% (benchmark 0,16%)"
+     ],
+     "positivos": [],
+     "negativos": [
+      "entregou 62% das impressões contratadas",
+      "CTR de 0,08% (benchmark 0,16%)"
+     ],
+     "observacao": "PEGN, vendido no mesmo pacote da Globo, entregou 3,7× o contratado, e a soma dos dois passa do total comprado."
+    },
+    {
+     "chave": "VEJA",
+     "nome": "Veja",
+     "categoria": "nacional",
+     "campanhas": [
+      "Capital de Giro",
+      "Custeio Agrícola"
+     ],
+     "periodo": {
+      "inicio": "2026-04-10",
+      "fim": "2026-07-31"
+     },
+     "investimento": 93999.96,
+     "investimentoOrigem": "PROJETOS",
+     "impressoes": 3054583,
+     "cliques": 6111,
+     "viewables": 2683844,
+     "ctr": 0.002001,
+     "va": 0.878629,
+     "cpm": 30.773418,
+     "contratos": [
+      {
+       "tipo": "CPM",
+       "contratado": 1824282,
+       "entregue": 3054583,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 328,
+     "custoSessao": 286.585244,
+     "ano2025": {
+      "ctr": 0.003001,
+      "va": 0.884273,
+      "impressoes": 1417375
+     },
+     "status": "destaque",
+     "motivos": [
+      "viewability de 88% (benchmark 80%)",
+      "CTR de 0,20% (benchmark 0,16%)"
+     ],
+     "positivos": [
+      "viewability de 88% (benchmark 80%)",
+      "CTR de 0,20% (benchmark 0,16%)"
+     ],
+     "negativos": []
+    }
+   ]
+  },
+  "regional": {
+   "benchmark": {
+    "ctr": 0.001441,
+    "va": 0.205484,
+    "impressoes2025": 28617752
+   },
+   "medianaCpm": 19.534937,
+   "kpis": {
+    "veiculos": 20,
+    "investimento": 269730.56,
+    "impressoes": 27836406,
+    "cliques": 18014,
+    "ctr": 0.000647,
+    "va": 0.37092,
+    "cpm": 9.704076,
+    "sessoes": 2040,
+    "destaques": 2,
+    "atencao": 8
+   },
+   "linhas": [
+    {
+     "chave": "BRASIL NA PONTA",
+     "nome": "Brasil na Ponta",
+     "categoria": "regional",
+     "campanhas": [
+      "Capital de Giro"
+     ],
+     "periodo": {
+      "inicio": "2026-04-10",
+      "fim": "2026-07-30"
+     },
+     "investimento": 65800,
+     "investimentoOrigem": "PROJETOS",
+     "impressoes": 5188412,
+     "cliques": 894,
+     "viewables": 4902987,
+     "ctr": 0.000172,
+     "va": 0.944988,
+     "cpm": 12.682108,
+     "contratos": [
+      {
+       "tipo": "CPM",
+       "contratado": 511111,
+       "entregue": 5188412,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 16,
+     "custoSessao": 4112.5,
+     "ano2025": null,
+     "status": "regular",
+     "motivos": [
+      "CPM efetivo de R$ 12,68, abaixo da mediana do grupo (R$ 19,53)",
+      "viewability de 94% (benchmark 21%)",
+      "CTR de 0,02% (benchmark 0,14%)"
+     ],
+     "positivos": [
+      "CPM efetivo de R$ 12,68, abaixo da mediana do grupo (R$ 19,53)",
+      "viewability de 94% (benchmark 21%)"
+     ],
+     "negativos": [
+      "CTR de 0,02% (benchmark 0,14%)"
+     ]
+    },
+    {
+     "chave": "MIDIANEWS",
+     "nome": "MidiaNews",
+     "categoria": "regional",
+     "campanhas": [
+      "Capital de Giro"
+     ],
+     "periodo": {
+      "inicio": "2026-04-13",
+      "fim": "2026-07-21"
+     },
+     "investimento": 21121.8,
+     "investimentoOrigem": "PROJETOS",
+     "impressoes": 1284059,
+     "cliques": 8095,
+     "viewables": 359653,
+     "ctr": 0.006304,
+     "va": 0.280091,
+     "cpm": 16.449244,
+     "contratos": [
+      {
+       "tipo": "DIARIA",
+       "contratado": 15,
+       "entregue": 52,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 43,
+     "custoSessao": 491.204651,
+     "ano2025": {
+      "ctr": 0.000057,
+      "va": 0.316468,
+      "impressoes": 735595
+     },
+     "status": "destaque",
+     "motivos": [
+      "CPM efetivo de R$ 16,45, abaixo da mediana do grupo (R$ 19,53)",
+      "viewability de 28% (benchmark 21%)",
+      "CTR de 0,63% (benchmark 0,14%)"
+     ],
+     "positivos": [
+      "CPM efetivo de R$ 16,45, abaixo da mediana do grupo (R$ 19,53)",
+      "viewability de 28% (benchmark 21%)",
+      "CTR de 0,63% (benchmark 0,14%)"
+     ],
+     "negativos": []
+    },
+    {
+     "chave": "GAZETA DO CERRADO",
+     "nome": "Gazeta do Cerrado",
+     "categoria": "regional",
+     "campanhas": [
+      "Capital de Giro"
+     ],
+     "periodo": {
+      "inicio": "2026-04-10",
+      "fim": "2026-08-10"
+     },
+     "investimento": 19447.16,
+     "investimentoOrigem": "PROJETOS",
+     "impressoes": 397142,
+     "cliques": 485,
+     "viewables": 103458,
+     "ctr": 0.001221,
+     "va": 0.260506,
+     "cpm": 48.967775,
+     "contratos": [
+      {
+       "tipo": "DIARIA",
+       "contratado": 56,
+       "entregue": 99,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 58,
+     "custoSessao": 335.295862,
+     "ano2025": {
+      "ctr": 0.000536,
+      "va": 0.470722,
+      "impressoes": 87729
+     },
+     "status": "regular",
+     "motivos": [
+      "viewability de 26% (benchmark 21%)",
+      "CPM efetivo de R$ 48,97, 2,5× a mediana do grupo (R$ 19,53)"
+     ],
+     "positivos": [
+      "viewability de 26% (benchmark 21%)"
+     ],
+     "negativos": [
+      "CPM efetivo de R$ 48,97, 2,5× a mediana do grupo (R$ 19,53)"
+     ]
+    },
+    {
+     "chave": "RONDONIA AO VIVO",
+     "nome": "Rondônia ao Vivo",
+     "categoria": "regional",
+     "campanhas": [
+      "Capital de Giro"
+     ],
+     "periodo": {
+      "inicio": "2026-04-10",
+      "fim": "2026-07-21"
+     },
+     "investimento": 17465.52,
+     "investimentoOrigem": "PROJETOS",
+     "impressoes": 6548230,
+     "cliques": 3803,
+     "viewables": 1293578,
+     "ctr": 0.000581,
+     "va": 0.197546,
+     "cpm": 2.667212,
+     "contratos": [
+      {
+       "tipo": "DIARIA",
+       "contratado": 21,
+       "entregue": 52,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 298,
+     "custoSessao": 58.609128,
+     "ano2025": {
+      "ctr": 0.0001,
+      "va": 0.092128,
+      "impressoes": 10338201
+     },
+     "status": "regular",
+     "motivos": [
+      "CPM efetivo de R$ 2,67, abaixo da mediana do grupo (R$ 19,53)",
+      "CTR de 0,06% (benchmark 0,14%)"
+     ],
+     "positivos": [
+      "CPM efetivo de R$ 2,67, abaixo da mediana do grupo (R$ 19,53)"
+     ],
+     "negativos": [
+      "CTR de 0,06% (benchmark 0,14%)"
+     ]
+    },
+    {
+     "chave": "PORTAL IMIRANTE",
+     "nome": "Imirante",
+     "categoria": "regional",
+     "campanhas": [
+      "Capital de Giro"
+     ],
+     "periodo": {
+      "inicio": "2026-05-25",
+      "fim": "2026-08-23"
+     },
+     "investimento": 13048.72,
+     "investimentoOrigem": "PROJETOS",
+     "impressoes": 211605,
+     "cliques": 334,
+     "viewables": 92076,
+     "ctr": 0.001578,
+     "va": 0.435131,
+     "cpm": 61.665462,
+     "contratos": [
+      {
+       "tipo": "DIARIA",
+       "contratado": 21,
+       "entregue": 42,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 105,
+     "custoSessao": 124.273524,
+     "ano2025": {
+      "ctr": 0.001012,
+      "va": 0.390027,
+      "impressoes": 1066808
+     },
+     "status": "atencao",
+     "motivos": [
+      "CPM efetivo de R$ 61,67, 3,2× a mediana do grupo (R$ 19,53)"
+     ],
+     "positivos": [
+      "viewability de 44% (benchmark 21%)",
+      "CTR de 0,16% (benchmark 0,14%)"
+     ],
+     "negativos": [
+      "CPM efetivo de R$ 61,67, 3,2× a mediana do grupo (R$ 19,53)"
+     ]
+    },
+    {
+     "chave": "REPORTER MT",
+     "nome": "Repórter MT",
+     "categoria": "regional",
+     "campanhas": [
+      "Capital de Giro"
+     ],
+     "periodo": {
+      "inicio": "2026-04-13",
+      "fim": "2026-07-16"
+     },
+     "investimento": 12823.48,
+     "investimentoOrigem": "PROJETOS",
+     "impressoes": 593980,
+     "cliques": 154,
+     "viewables": 183886,
+     "ctr": 0.000259,
+     "va": 0.309583,
+     "cpm": 21.589077,
+     "contratos": [
+      {
+       "tipo": "DIARIA",
+       "contratado": 15,
+       "entregue": 30,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 153,
+     "custoSessao": 83.813595,
+     "ano2025": {
+      "ctr": 0.000041,
+      "va": 0.039878,
+      "impressoes": 1771714
+     },
+     "status": "regular",
+     "motivos": [
+      "viewability de 31% (benchmark 21%)",
+      "CTR de 0,03% (benchmark 0,14%)"
+     ],
+     "positivos": [
+      "viewability de 31% (benchmark 21%)"
+     ],
+     "negativos": [
+      "CTR de 0,03% (benchmark 0,14%)"
+     ]
+    },
+    {
+     "chave": "O IMPARCIAL",
+     "nome": "O Imparcial (MA)",
+     "categoria": "regional",
+     "campanhas": [
+      "Capital de Giro"
+     ],
+     "periodo": {
+      "inicio": "2026-04-14",
+      "fim": "2026-07-21"
+     },
+     "investimento": 12791.52,
+     "investimentoOrigem": "PROJETOS",
+     "impressoes": 731747,
+     "cliques": 607,
+     "viewables": 482188,
+     "ctr": 0.00083,
+     "va": 0.658955,
+     "cpm": 17.480796,
+     "contratos": [
+      {
+       "tipo": "DIARIA",
+       "contratado": 21,
+       "entregue": 54,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 91,
+     "custoSessao": 140.566154,
+     "ano2025": {
+      "ctr": 0.000902,
+      "va": 0.426394,
+      "impressoes": 794092
+     },
+     "status": "destaque",
+     "motivos": [
+      "CPM efetivo de R$ 17,48, abaixo da mediana do grupo (R$ 19,53)",
+      "viewability de 66% (benchmark 21%)"
+     ],
+     "positivos": [
+      "CPM efetivo de R$ 17,48, abaixo da mediana do grupo (R$ 19,53)",
+      "viewability de 66% (benchmark 21%)"
+     ],
+     "negativos": []
+    },
+    {
+     "chave": "NEWS RONDONIA",
+     "nome": "News Rondônia",
+     "categoria": "regional",
+     "campanhas": [
+      "Capital de Giro"
+     ],
+     "periodo": {
+      "inicio": "2026-04-10",
+      "fim": "2026-08-19"
+     },
+     "investimento": 12408,
+     "investimentoOrigem": "PROJETOS",
+     "impressoes": 3571731,
+     "cliques": 384,
+     "viewables": 280431,
+     "ctr": 0.000108,
+     "va": 0.078514,
+     "cpm": 3.473946,
+     "contratos": [
+      {
+       "tipo": "DIARIA",
+       "contratado": 36,
+       "entregue": 108,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 142,
+     "custoSessao": 87.380282,
+     "ano2025": {
+      "ctr": 0.000696,
+      "va": 0.342988,
+      "impressoes": 549046
+     },
+     "status": "atencao",
+     "motivos": [
+      "viewability de 8% (benchmark 21%)",
+      "CTR de 0,01% (benchmark 0,14%)"
+     ],
+     "positivos": [
+      "CPM efetivo de R$ 3,47, abaixo da mediana do grupo (R$ 19,53)"
+     ],
+     "negativos": [
+      "viewability de 8% (benchmark 21%)",
+      "CTR de 0,01% (benchmark 0,14%)"
+     ]
+    },
+    {
+     "chave": "CONEXAO TOCANTINS",
+     "nome": "Conexão Tocantins",
+     "categoria": "regional",
+     "campanhas": [
+      "Capital de Giro"
+     ],
+     "periodo": {
+      "inicio": "2026-04-10",
+      "fim": "2026-08-06"
+     },
+     "investimento": 11280,
+     "investimentoOrigem": "PROJETOS",
+     "impressoes": 382033,
+     "cliques": 21,
+     "viewables": 32255,
+     "ctr": 0.000055,
+     "va": 0.08443,
+     "cpm": 29.526245,
+     "contratos": [
+      {
+       "tipo": "CPM",
+       "contratado": 175000,
+       "entregue": 382033,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 4,
+     "custoSessao": 2820,
+     "ano2025": {
+      "ctr": 0.00005,
+      "va": 0.100174,
+      "impressoes": 1978154
+     },
+     "status": "atencao",
+     "motivos": [
+      "viewability de 8% (benchmark 21%)",
+      "CTR de 0,01% (benchmark 0,14%)"
+     ],
+     "positivos": [],
+     "negativos": [
+      "viewability de 8% (benchmark 21%)",
+      "CTR de 0,01% (benchmark 0,14%)"
+     ]
+    },
+    {
+     "chave": "O PEQUENO",
+     "nome": "O Pequeno",
+     "categoria": "regional",
+     "campanhas": [
+      "Capital de Giro"
+     ],
+     "periodo": {
+      "inicio": "2026-04-13",
+      "fim": "2026-07-26"
+     },
+     "investimento": 11129.6,
+     "investimentoOrigem": "PROJETOS",
+     "impressoes": 201928,
+     "cliques": 498,
+     "viewables": 40797,
+     "ctr": 0.002466,
+     "va": 0.202037,
+     "cpm": 55.116675,
+     "contratos": [
+      {
+       "tipo": "DIARIA",
+       "contratado": 26,
+       "entregue": 73,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 71,
+     "custoSessao": 156.75493,
+     "ano2025": {
+      "ctr": 0.005797,
+      "va": 0.525623,
+      "impressoes": 426777
+     },
+     "status": "regular",
+     "motivos": [
+      "CTR de 0,25% (benchmark 0,14%)",
+      "CPM efetivo de R$ 55,12, 2,8× a mediana do grupo (R$ 19,53)"
+     ],
+     "positivos": [
+      "CTR de 0,25% (benchmark 0,14%)"
+     ],
+     "negativos": [
+      "CPM efetivo de R$ 55,12, 2,8× a mediana do grupo (R$ 19,53)"
+     ]
+    },
+    {
+     "chave": "DIARIO DA AMAZONIA",
+     "nome": "Diário da Amazônia",
+     "categoria": "regional",
+     "campanhas": [
+      "Capital de Giro"
+     ],
+     "periodo": {
+      "inicio": "2026-04-15",
+      "fim": "2026-08-19"
+     },
+     "investimento": 10152,
+     "investimentoOrigem": "PROJETOS",
+     "impressoes": 152506,
+     "cliques": 70,
+     "viewables": 30147,
+     "ctr": 0.000459,
+     "va": 0.197677,
+     "cpm": 66.567873,
+     "contratos": [
+      {
+       "tipo": "DIARIA",
+       "contratado": 36,
+       "entregue": 117,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 0,
+     "custoSessao": null,
+     "ano2025": {
+      "ctr": 0.000664,
+      "va": 0.099848,
+      "impressoes": 348038
+     },
+     "status": "atencao",
+     "motivos": [
+      "CPM efetivo de R$ 66,57, 3,4× a mediana do grupo (R$ 19,53)",
+      "CTR de 0,05% (benchmark 0,14%)"
+     ],
+     "positivos": [],
+     "negativos": [
+      "CPM efetivo de R$ 66,57, 3,4× a mediana do grupo (R$ 19,53)",
+      "CTR de 0,05% (benchmark 0,14%)"
+     ]
+    },
+    {
+     "chave": "BNC AMAZONAS",
+     "nome": "BNC Amazonas",
+     "categoria": "regional",
+     "campanhas": [
+      "Capital de Giro"
+     ],
+     "periodo": {
+      "inicio": "2026-04-13",
+      "fim": "2026-07-14"
+     },
+     "investimento": 9833.2,
+     "investimentoOrigem": "PROJETOS",
+     "impressoes": 77448,
+     "cliques": 198,
+     "viewables": 47060,
+     "ctr": 0.002557,
+     "va": 0.607634,
+     "cpm": 126.96519,
+     "contratos": [
+      {
+       "tipo": "DIARIA",
+       "contratado": 8,
+       "entregue": 23,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 56,
+     "custoSessao": 175.592857,
+     "ano2025": {
+      "ctr": 0.003266,
+      "va": 0.699219,
+      "impressoes": 101958
+     },
+     "status": "atencao",
+     "motivos": [
+      "CPM efetivo de R$ 127, 6,5× a mediana do grupo (R$ 19,53)"
+     ],
+     "positivos": [
+      "viewability de 61% (benchmark 21%)",
+      "CTR de 0,26% (benchmark 0,14%)"
+     ],
+     "negativos": [
+      "CPM efetivo de R$ 127, 6,5× a mediana do grupo (R$ 19,53)"
+     ]
+    },
+    {
+     "chave": "PORTAL FOLHA DA BOA VISTA",
+     "nome": "Folha de Boa Vista",
+     "categoria": "regional",
+     "campanhas": [
+      "Capital de Giro"
+     ],
+     "periodo": {
+      "inicio": "2026-04-10",
+      "fim": "2026-08-18"
+     },
+     "investimento": 9760.96,
+     "investimentoOrigem": "PROJETOS",
+     "impressoes": 2836368,
+     "cliques": 900,
+     "viewables": 1003123,
+     "ctr": 0.000317,
+     "va": 0.353665,
+     "cpm": 3.441359,
+     "contratos": [
+      {
+       "tipo": "DIARIA",
+       "contratado": 30,
+       "entregue": 99,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 140,
+     "custoSessao": 69.721143,
+     "ano2025": {
+      "ctr": 0.000138,
+      "va": 0.176171,
+      "impressoes": 812574
+     },
+     "status": "regular",
+     "motivos": [
+      "CPM efetivo de R$ 3,44, abaixo da mediana do grupo (R$ 19,53)",
+      "viewability de 35% (benchmark 21%)",
+      "CTR de 0,03% (benchmark 0,14%)"
+     ],
+     "positivos": [
+      "CPM efetivo de R$ 3,44, abaixo da mediana do grupo (R$ 19,53)",
+      "viewability de 35% (benchmark 21%)"
+     ],
+     "negativos": [
+      "CTR de 0,03% (benchmark 0,14%)"
+     ]
+    },
+    {
+     "chave": "A CRITICA",
+     "nome": "A Crítica",
+     "categoria": "regional",
+     "campanhas": [
+      "Capital de Giro"
+     ],
+     "periodo": {
+      "inicio": "2026-04-10",
+      "fim": "2026-07-30"
+     },
+     "investimento": 9475.2,
+     "investimentoOrigem": "PROJETOS",
+     "impressoes": 398688,
+     "cliques": 249,
+     "viewables": 219400,
+     "ctr": 0.000625,
+     "va": 0.550305,
+     "cpm": 23.765952,
+     "contratos": [
+      {
+       "tipo": "CPM",
+       "contratado": 70000,
+       "entregue": 398688,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 303,
+     "custoSessao": 31.271287,
+     "ano2025": {
+      "ctr": 0.002622,
+      "va": 0.55034,
+      "impressoes": 934290
+     },
+     "status": "regular",
+     "motivos": [
+      "viewability de 55% (benchmark 21%)",
+      "CTR de 0,06% (benchmark 0,14%)"
+     ],
+     "positivos": [
+      "viewability de 55% (benchmark 21%)"
+     ],
+     "negativos": [
+      "CTR de 0,06% (benchmark 0,14%)"
+     ]
+    },
+    {
+     "chave": "CONTILNET NOTICIAS",
+     "nome": "ContilNet",
+     "categoria": "regional",
+     "campanhas": [
+      "Capital de Giro"
+     ],
+     "periodo": {
+      "inicio": "2026-04-10",
+      "fim": "2026-08-14"
+     },
+     "investimento": 9409.4,
+     "investimentoOrigem": "PROJETOS",
+     "impressoes": 634743,
+     "cliques": 318,
+     "viewables": 150070,
+     "ctr": 0.000501,
+     "va": 0.236426,
+     "cpm": 14.823952,
+     "contratos": [
+      {
+       "tipo": "DIARIA",
+       "contratado": 30,
+       "entregue": 120,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 99,
+     "custoSessao": 95.044444,
+     "ano2025": {
+      "ctr": 0.000095,
+      "va": 0.113506,
+      "impressoes": 2027069
+     },
+     "status": "regular",
+     "motivos": [
+      "CPM efetivo de R$ 14,82, abaixo da mediana do grupo (R$ 19,53)",
+      "viewability de 24% (benchmark 21%)",
+      "CTR de 0,05% (benchmark 0,14%)"
+     ],
+     "positivos": [
+      "CPM efetivo de R$ 14,82, abaixo da mediana do grupo (R$ 19,53)",
+      "viewability de 24% (benchmark 21%)"
+     ],
+     "negativos": [
+      "CTR de 0,05% (benchmark 0,14%)"
+     ]
+    },
+    {
+     "chave": "D24 AM",
+     "nome": "D24AM",
+     "categoria": "regional",
+     "campanhas": [
+      "Capital de Giro"
+     ],
+     "periodo": {
+      "inicio": "2026-04-11",
+      "fim": "2026-07-21"
+     },
+     "investimento": 9023.76,
+     "investimentoOrigem": "PROJETOS",
+     "impressoes": 913385,
+     "cliques": 242,
+     "viewables": 100909,
+     "ctr": 0.000265,
+     "va": 0.110478,
+     "cpm": 9.87947,
+     "contratos": [
+      {
+       "tipo": "DIARIA",
+       "contratado": 15,
+       "entregue": 62,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 27,
+     "custoSessao": 334.213333,
+     "ano2025": {
+      "ctr": 0.000787,
+      "va": 0.541023,
+      "impressoes": 812242
+     },
+     "status": "atencao",
+     "motivos": [
+      "viewability de 11% (benchmark 21%)",
+      "CTR de 0,03% (benchmark 0,14%)"
+     ],
+     "positivos": [
+      "CPM efetivo de R$ 9,88, abaixo da mediana do grupo (R$ 19,53)"
+     ],
+     "negativos": [
+      "viewability de 11% (benchmark 21%)",
+      "CTR de 0,03% (benchmark 0,14%)"
+     ]
+    },
+    {
+     "chave": "OLHAR DIRETO",
+     "nome": "Olhar Direto",
+     "categoria": "regional",
+     "campanhas": [
+      "Capital de Giro"
+     ],
+     "periodo": {
+      "inicio": "2026-04-10",
+      "fim": "2026-07-30"
+     },
+     "investimento": 7896,
+     "investimentoOrigem": "PROJETOS",
+     "impressoes": 3585445,
+     "cliques": 697,
+     "viewables": 956718,
+     "ctr": 0.000194,
+     "va": 0.266834,
+     "cpm": 2.202237,
+     "contratos": [
+      {
+       "tipo": "CPM",
+       "contratado": 300000,
+       "entregue": 3585445,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 216,
+     "custoSessao": 36.555556,
+     "ano2025": {
+      "ctr": 0.000108,
+      "va": 0.524446,
+      "impressoes": 931127
+     },
+     "status": "regular",
+     "motivos": [
+      "CPM efetivo de R$ 2,20, abaixo da mediana do grupo (R$ 19,53)",
+      "viewability de 27% (benchmark 21%)",
+      "CTR de 0,02% (benchmark 0,14%)"
+     ],
+     "positivos": [
+      "CPM efetivo de R$ 2,20, abaixo da mediana do grupo (R$ 19,53)",
+      "viewability de 27% (benchmark 21%)"
+     ],
+     "negativos": [
+      "CTR de 0,02% (benchmark 0,14%)"
+     ]
+    },
+    {
+     "chave": "GAZETA DIGITAL",
+     "nome": "Gazeta Digital",
+     "categoria": "regional",
+     "campanhas": [
+      "Capital de Giro"
+     ],
+     "periodo": {
+      "inicio": "2026-04-13",
+      "fim": "2026-05-15"
+     },
+     "investimento": 3856.08,
+     "investimentoOrigem": "PROJETOS",
+     "impressoes": 8,
+     "cliques": 0,
+     "viewables": 1,
+     "ctr": 0,
+     "va": 0.125,
+     "cpm": null,
+     "contratos": [
+      {
+       "tipo": "CPM",
+       "contratado": 100000,
+       "entregue": 8,
+       "pacing": 0.00008
+      }
+     ],
+     "pacing": 0.00008,
+     "sessoes": 0,
+     "custoSessao": null,
+     "ano2025": {
+      "ctr": 0.000132,
+      "va": 0.338651,
+      "impressoes": 258003
+     },
+     "status": "atencao",
+     "motivos": [
+      "praticamente não veiculou (8 impressões medidas)"
+     ],
+     "positivos": [],
+     "negativos": [
+      "praticamente não veiculou (8 impressões medidas)"
+     ]
+    },
+    {
+     "chave": "AMAPA DIGITAL",
+     "nome": "Amapá Digital",
+     "categoria": "regional",
+     "campanhas": [
+      "Capital de Giro"
+     ],
+     "periodo": {
+      "inicio": "2026-04-13",
+      "fim": "2026-08-14"
+     },
+     "investimento": 3008.16,
+     "investimentoOrigem": "PROJETOS",
+     "impressoes": 86136,
+     "cliques": 34,
+     "viewables": 16037,
+     "ctr": 0.000395,
+     "va": 0.186182,
+     "cpm": 34.923377,
+     "contratos": [
+      {
+       "tipo": "DIARIA",
+       "contratado": 30,
+       "entregue": 120,
+       "pacing": 1
+      }
+     ],
+     "pacing": 1,
+     "sessoes": 19,
+     "custoSessao": 158.324211,
+     "ano2025": {
+      "ctr": 0.001422,
+      "va": 0.104479,
+      "impressoes": 61180
+     },
+     "status": "regular",
+     "motivos": [
+      "CTR de 0,04% (benchmark 0,14%)"
+     ],
+     "positivos": [],
+     "negativos": [
+      "CTR de 0,04% (benchmark 0,14%)"
+     ]
+    },
+    {
+     "chave": "ROMA NEWS",
+     "nome": "Roma News",
+     "categoria": "regional",
+     "campanhas": [
+      "Capital de Giro"
+     ],
+     "periodo": {
+      "inicio": "2026-04-07",
+      "fim": "2026-04-30"
+     },
+     "investimento": 0,
+     "investimentoOrigem": "",
+     "impressoes": 40812,
+     "cliques": 31,
+     "viewables": 30305,
+     "ctr": 0.00076,
+     "va": 0.742551,
+     "cpm": null,
+     "contratos": [
+      {
+       "tipo": "DIARIA",
+       "contratado": 30,
+       "entregue": 20,
+       "pacing": 0.666667
+      }
+     ],
+     "pacing": 0.666667,
+     "sessoes": 199,
+     "custoSessao": null,
+     "ano2025": null,
+     "status": "atencao",
+     "motivos": [
+      "20 dias com entrega para 30 diárias contratadas"
+     ],
+     "positivos": [],
+     "negativos": [
+      "20 dias com entrega para 30 diárias contratadas"
+     ]
+    }
+   ]
+  },
+  "outros": []
+ },
+ "programatica": [
+  {
+   "chave": "GO ON",
+   "nome": "GO ON",
+   "campanha": "Capital de Giro",
+   "formato": "Display programático",
+   "investimento": 124394.9,
+   "investimentoOrigem": "Plano de mídia",
+   "pendente": false,
+   "semMedicao": false,
+   "impressoes": 12718475,
+   "cliques": 3561,
+   "ctr": 0.00028,
+   "va": 0.745747,
+   "vtr": null,
+   "inicios": 0,
+   "completos": 0,
+   "contratos": [
+    {
+     "tipo": "CPM",
+     "contratado": 10000000,
+     "entregue": 12718475,
+     "pacing": 1
+    },
+    {
+     "tipo": "CPC",
+     "contratado": 1225,
+     "entregue": 3561,
+     "pacing": 1
+    }
+   ],
+   "pacing": 1,
+   "cpcContratado": null,
+   "custo": {
+    "rotulo": "CPM efetivo",
+    "valor": 9.780646
+   },
+   "sessoes": 2769,
+   "custoSessao": 44.924124,
+   "observacao": "As sessões no GA4 somam as duas etapas da Capital de Giro (mesma UTM).",
+   "status": "regular",
+   "motivos": [
+    "CPM efetivo de R$ 9,78, abaixo da mediana do grupo (R$ 16,84)",
+    "CTR de 0,03% (benchmark 0,14%)"
+   ],
+   "positivos": [
+    "CPM efetivo de R$ 9,78, abaixo da mediana do grupo (R$ 16,84)"
+   ],
+   "negativos": [
+    "CTR de 0,03% (benchmark 0,14%)"
+   ]
+  },
+  {
+   "chave": "GO ON",
+   "nome": "GO ON",
+   "campanha": "Capital de Giro · Etapa 2",
+   "formato": "Display programático",
+   "investimento": 124394.9,
+   "investimentoOrigem": "Plano de mídia da Etapa 2",
+   "pendente": true,
+   "semMedicao": true,
+   "impressoes": 0,
+   "cliques": 0,
+   "ctr": null,
+   "va": null,
+   "vtr": null,
+   "inicios": 0,
+   "completos": 0,
+   "contratos": [
+    {
+     "tipo": "CPM",
+     "contratado": 9950000,
+     "entregue": null,
+     "pacing": null
+    }
+   ],
+   "pacing": null,
+   "cpcContratado": null,
+   "custo": null,
+   "sessoes": null,
+   "custoSessao": null,
+   "status": "pendente",
+   "motivos": [
+    "aguardando a API do AdServer (00px) voltar"
+   ]
+  },
+  {
+   "chave": "ALRIGHT",
+   "nome": "Alright",
+   "campanha": "Custeio Agrícola",
+   "formato": "Display + vídeo",
+   "investimento": 180341.71,
+   "investimentoOrigem": "Plano de mídia",
+   "pendente": false,
+   "semMedicao": false,
+   "impressoes": 8177854,
+   "cliques": 6103,
+   "ctr": 0.000746,
+   "va": 0.861763,
+   "vtr": null,
+   "inicios": 0,
+   "completos": 0,
+   "contratos": [
+    {
+     "tipo": "CPM",
+     "contratado": 5076414,
+     "entregue": 8177854,
+     "pacing": 1
+    },
+    {
+     "tipo": "CPV",
+     "contratado": 700000,
+     "entregue": 8177854,
+     "pacing": 1
+    }
+   ],
+   "pacing": 1,
+   "cpcContratado": null,
+   "custo": {
+    "rotulo": "CPM efetivo",
+    "valor": 22.052449
+   },
+   "sessoes": 4608,
+   "custoSessao": 39.136656,
+   "status": "regular",
+   "motivos": [
+    "viewability de 86% (benchmark 82%)"
+   ],
+   "positivos": [
+    "viewability de 86% (benchmark 82%)"
+   ],
+   "negativos": []
+  },
+  {
+   "chave": "SPOTIFY",
+   "nome": "Spotify",
+   "campanha": "Custeio Agrícola",
+   "formato": "Áudio + display",
+   "investimento": 64930.5,
+   "investimentoOrigem": "Plano de mídia",
+   "pendente": false,
+   "semMedicao": false,
+   "impressoes": 3855395,
+   "cliques": 1942,
+   "ctr": 0.000504,
+   "va": null,
+   "vtr": null,
+   "inicios": 2,
+   "completos": 0,
+   "contratos": [
+    {
+     "tipo": "CPM",
+     "contratado": 2500000,
+     "entregue": 3855395,
+     "pacing": 1
+    }
+   ],
+   "pacing": 1,
+   "cpcContratado": null,
+   "custo": {
+    "rotulo": "CPM efetivo",
+    "valor": 16.841465
+   },
+   "sessoes": 121,
+   "custoSessao": 536.615702,
+   "observacao": "O AdServer não registrou conclusões de áudio para o Spotify.",
+   "status": "regular",
+   "motivos": [
+    "CPM efetivo de R$ 16,84, na mediana do grupo (R$ 16,84)"
+   ],
+   "positivos": [
+    "CPM efetivo de R$ 16,84, na mediana do grupo (R$ 16,84)"
+   ],
+   "negativos": []
+  },
+  {
+   "chave": "DEEZER",
+   "nome": "Deezer",
+   "campanha": "Custeio Agrícola",
+   "formato": "Áudio + display",
+   "investimento": 46060,
+   "investimentoOrigem": "Plano de mídia",
+   "pendente": false,
+   "semMedicao": false,
+   "impressoes": 6045844,
+   "cliques": 0,
+   "ctr": 0,
+   "va": null,
+   "vtr": 0.851553,
+   "inicios": 698137,
+   "completos": 594501,
+   "contratos": [
+    {
+     "tipo": "CPM",
+     "contratado": 700000,
+     "entregue": 6045844,
+     "pacing": 1
+    }
+   ],
+   "pacing": 1,
+   "cpcContratado": null,
+   "custo": {
+    "rotulo": "CPM efetivo",
+    "valor": 7.618457
+   },
+   "sessoes": 0,
+   "custoSessao": null,
+   "status": "destaque",
+   "motivos": [
+    "CPM efetivo de R$ 7,62, abaixo da mediana do grupo (R$ 16,84)",
+    "85% das peças ouvidas ou vistas até o fim"
+   ],
+   "positivos": [
+    "CPM efetivo de R$ 7,62, abaixo da mediana do grupo (R$ 16,84)",
+    "85% das peças ouvidas ou vistas até o fim"
+   ],
+   "negativos": []
+  },
+  {
+   "chave": "ZAP MEDIA",
+   "nome": "Zap Media",
+   "campanha": "Custeio Agrícola",
+   "formato": "Mídia por clique",
+   "investimento": 150940.5,
+   "investimentoOrigem": "Plano de mídia",
+   "pendente": false,
+   "semMedicao": false,
+   "impressoes": 0,
+   "cliques": 19053,
+   "ctr": null,
+   "va": null,
+   "vtr": null,
+   "inicios": 0,
+   "completos": 0,
+   "contratos": [
+    {
+     "tipo": "CPC",
+     "contratado": 32115,
+     "entregue": 19053,
+     "pacing": 0.593274
+    }
+   ],
+   "pacing": 0.593274,
+   "cpcContratado": 4.7,
+   "custo": {
+    "rotulo": "CPC efetivo",
+    "valor": 7.922138
+   },
+   "sessoes": 3381,
+   "custoSessao": 44.643744,
+   "status": "atencao",
+   "motivos": [
+    "19.053 cliques de 32.115 contratados (59%)",
+    "CPC efetivo de R$ 7,92 contra R$ 4,70 contratado"
+   ],
+   "positivos": [],
+   "negativos": [
+    "19.053 cliques de 32.115 contratados (59%)",
+    "CPC efetivo de R$ 7,92 contra R$ 4,70 contratado"
+   ]
+  },
+  {
+   "chave": "ZAP MEDIA",
+   "nome": "Zap Media",
+   "campanha": "Capital de Giro",
+   "formato": "Mídia por clique",
+   "investimento": 0,
+   "investimentoOrigem": "sem valor próprio no plano",
+   "pendente": false,
+   "semMedicao": false,
+   "impressoes": 369,
+   "cliques": 20243,
+   "ctr": null,
+   "va": null,
+   "vtr": null,
+   "inicios": 0,
+   "completos": 0,
+   "contratos": [
+    {
+     "tipo": "CPC",
+     "contratado": 18000,
+     "entregue": 20243,
+     "pacing": 1
+    }
+   ],
+   "pacing": 1,
+   "cpcContratado": null,
+   "custo": null,
+   "sessoes": 2,
+   "custoSessao": null,
+   "observacao": "Sem valor próprio no plano (entra no pacote da campanha).",
+   "status": "atencao",
+   "motivos": [
+    "20.243 cliques reportados para 2 sessões no GA4"
+   ],
+   "positivos": [],
+   "negativos": [
+    "20.243 cliques reportados para 2 sessões no GA4"
+   ]
+  },
+  {
+   "chave": "IDEAL",
+   "nome": "IDEAL",
+   "campanha": "Custeio Agrícola · 2ª fase",
+   "formato": "Display programático",
+   "investimento": 299999.16,
+   "investimentoOrigem": "Proposta \"Internet Programática\" (Escala)",
+   "pendente": false,
+   "semMedicao": false,
+   "impressoes": 6800791,
+   "cliques": 2468,
+   "ctr": 0.000363,
+   "va": 0.86312,
+   "vtr": null,
+   "inicios": 0,
+   "completos": 0,
+   "contratos": [
+    {
+     "tipo": "CPM",
+     "contratado": 6501164,
+     "entregue": 6800791,
+     "pacing": 1
+    }
+   ],
+   "pacing": 1,
+   "cpcContratado": null,
+   "custo": {
+    "rotulo": "CPM efetivo",
+    "valor": 44.112392
+   },
+   "sessoes": 817,
+   "custoSessao": 367.196034,
+   "observacao": "Valor da proposta \"Internet Programática\" da Escala: é a única proposta sem veículo nomeado, e a IDEAL é o único veículo da Escala na planilha de projetos sem proposta própria.",
+   "status": "atencao",
+   "motivos": [
+    "CPM efetivo de R$ 44,11, 2,6× a mediana do grupo (R$ 16,84)",
+    "CTR de 0,04% (benchmark 0,14%)"
+   ],
+   "positivos": [
+    "viewability de 86% (benchmark 82%)"
+   ],
+   "negativos": [
+    "CPM efetivo de R$ 44,11, 2,6× a mediana do grupo (R$ 16,84)",
+    "CTR de 0,04% (benchmark 0,14%)"
+   ]
+  },
+  {
+   "chave": "IDEAL",
+   "nome": "IDEAL",
+   "campanha": "Círio 2026",
+   "formato": "Display programático",
+   "investimento": 35000,
+   "investimentoOrigem": "Plano de mídia do Círio",
+   "pendente": true,
+   "semMedicao": true,
+   "impressoes": 0,
+   "cliques": 0,
+   "ctr": null,
+   "va": null,
+   "vtr": null,
+   "inicios": 0,
+   "completos": 0,
+   "contratos": [
+    {
+     "tipo": "CPM",
+     "contratado": 758471,
+     "entregue": null,
+     "pacing": null
+    }
+   ],
+   "pacing": null,
+   "cpcContratado": null,
+   "custo": null,
+   "sessoes": null,
+   "custoSessao": null,
+   "status": "pendente",
+   "motivos": [
+    "aguardando a API do AdServer (00px) voltar"
+   ]
+  },
+  {
+   "chave": "ZOOX",
+   "nome": "Zoox",
+   "campanha": "Círio 2026",
+   "formato": "Vídeo em Wi-Fi público (CPV)",
+   "investimento": 90265.57,
+   "investimentoOrigem": "Plano de mídia do Círio",
+   "pendente": true,
+   "semMedicao": true,
+   "impressoes": 0,
+   "cliques": 0,
+   "ctr": null,
+   "va": null,
+   "vtr": null,
+   "inicios": 0,
+   "completos": 0,
+   "contratos": [
+    {
+     "tipo": "CPV",
+     "contratado": 60017,
+     "entregue": null,
+     "pacing": null
+    }
+   ],
+   "pacing": null,
+   "cpcContratado": null,
+   "custo": null,
+   "sessoes": null,
+   "custoSessao": null,
+   "observacao": "No CPV a entrega é o vídeo completo, como na página do Círio.",
+   "status": "pendente",
+   "motivos": [
+    "aguardando a API do AdServer (00px) voltar"
+   ]
+  },
+  {
+   "chave": "MIDIA MINDS",
+   "nome": "Mídia Minds",
+   "campanha": "Custeio Agrícola · 2ª fase",
+   "formato": "Display programático",
+   "investimento": 186496.94,
+   "investimentoOrigem": "Controle de investimentos",
+   "pendente": false,
+   "semMedicao": true,
+   "impressoes": 0,
+   "cliques": 0,
+   "ctr": null,
+   "va": null,
+   "vtr": null,
+   "inicios": 0,
+   "completos": 0,
+   "contratos": [
+    {
+     "tipo": "CPM",
+     "contratado": 1490336,
+     "entregue": null,
+     "pacing": null
+    }
+   ],
+   "pacing": null,
+   "cpcContratado": null,
+   "custo": null,
+   "sessoes": 28373,
+   "custoSessao": 6.573043,
+   "observacao": "Sem relatório de AdServer: a única medição é o tráfego no GA4.",
+   "status": "sem-medicao",
+   "motivos": [
+    "28.373 sessões no site (R$ 6,57 por sessão)"
+   ]
+  },
+  {
+   "chave": "UBER",
+   "nome": "Uber",
+   "campanha": "Projetos 2026 (Escala)",
+   "formato": "Mídia no app",
+   "investimento": 199937.98,
+   "investimentoOrigem": "Controle de investimentos",
+   "pendente": false,
+   "semMedicao": true,
+   "impressoes": 0,
+   "cliques": 0,
+   "ctr": null,
+   "va": null,
+   "vtr": null,
+   "inicios": 0,
+   "completos": 0,
+   "contratos": [],
+   "pacing": null,
+   "cpcContratado": null,
+   "custo": null,
+   "sessoes": 0,
+   "custoSessao": null,
+   "observacao": "Sem relatório de entrega em nenhuma fonte do dashboard.",
+   "status": "sem-medicao",
+   "motivos": [
+    "nenhum relatório de entrega"
+   ]
+  }
+ ],
+ "redes": {
+  "plataformas": [
+   {
+    "plataforma": "Meta",
+    "k2025": {
+     "investimento": 804417.72,
+     "impressoes": 365074169,
+     "cliques": 1242190,
+     "views": 227436613,
+     "completos": 784575,
+     "engajamentos": 22292915,
+     "cpm": 2.203436,
+     "ctr": 0.003403,
+     "cpc": 0.64758,
+     "vtr": 0.00345,
+     "cpv": 1.025291,
+     "cpe": 0.036084
+    },
+    "k2026": {
+     "investimento": 623072.29,
+     "impressoes": 143281430,
+     "cliques": 517855,
+     "views": 86014359,
+     "completos": 909557,
+     "engajamentos": 21964225,
+     "cpm": 4.348591,
+     "ctr": 0.003614,
+     "cpc": 1.203179,
+     "vtr": 0.010574,
+     "cpv": 0.685028,
+     "cpe": 0.028368
+    },
+    "tipos": [
+     {
+      "tipo": "CPM",
+      "k2026": {
+       "investimento": 103599.46,
+       "impressoes": 43361327,
+       "cliques": 77308,
+       "views": 15609079,
+       "completos": 76399,
+       "engajamentos": 2285101,
+       "cpm": 2.389213,
+       "ctr": 0.001783,
+       "cpc": 1.340087,
+       "vtr": 0.004895,
+       "cpv": 1.356032,
+       "cpe": 0.045337
+      },
+      "k2025": {
+       "investimento": 267783.88,
+       "impressoes": 85475808,
+       "cliques": 561247,
+       "views": 41774408,
+       "completos": 278486,
+       "engajamentos": 5563791,
+       "cpm": 3.132862,
+       "ctr": 0.006566,
+       "cpc": 0.477123,
+       "vtr": 0.006666,
+       "cpv": 0.96157,
+       "cpe": 0.04813
+      },
+      "leituras": [
+       {
+        "kpi": "cpm",
+        "rotulo": "CPM",
+        "v2025": 3.132862,
+        "v2026": 2.389213,
+        "delta": -0.23737,
+        "sentido": "melhor"
+       },
+       {
+        "kpi": "ctr",
+        "rotulo": "CTR",
+        "v2025": 0.006566,
+        "v2026": 0.001783,
+        "delta": -0.728474,
+        "sentido": "pior"
+       }
+      ]
+     },
+     {
+      "tipo": "CPC",
+      "k2026": {
+       "investimento": 195360.56,
+       "impressoes": 59357608,
+       "cliques": 282418,
+       "views": 40127834,
+       "completos": 168794,
+       "engajamentos": 6000432,
+       "cpm": 3.291247,
+       "ctr": 0.004758,
+       "cpc": 0.691743,
+       "vtr": 0.004206,
+       "cpv": 1.15739,
+       "cpe": 0.032558
+      },
+      "k2025": {
+       "investimento": 434787.34,
+       "impressoes": 228781580,
+       "cliques": 557977,
+       "views": 152487170,
+       "completos": 436533,
+       "engajamentos": 13105754,
+       "cpm": 1.900447,
+       "ctr": 0.002439,
+       "cpc": 0.779221,
+       "vtr": 0.002863,
+       "cpv": 0.996001,
+       "cpe": 0.033175
+      },
+      "leituras": [
+       {
+        "kpi": "cpc",
+        "rotulo": "CPC",
+        "v2025": 0.779221,
+        "v2026": 0.691743,
+        "delta": -0.112264,
+        "sentido": "melhor"
+       },
+       {
+        "kpi": "ctr",
+        "rotulo": "CTR",
+        "v2025": 0.002439,
+        "v2026": 0.004758,
+        "delta": 0.950836,
+        "sentido": "melhor"
+       }
+      ]
+     },
+     {
+      "tipo": "CPV",
+      "k2026": {
+       "investimento": 151355.47,
+       "impressoes": 27746861,
+       "cliques": 30546,
+       "views": 27549884,
+       "completos": 586797,
+       "engajamentos": 13029858,
+       "cpm": 5.454868,
+       "ctr": 0.001101,
+       "cpc": 4.955001,
+       "vtr": 0.021299,
+       "cpv": 0.257935,
+       "cpe": 0.011616
+      },
+      "k2025": null,
+      "leituras": []
+     },
+     {
+      "tipo": "CPE",
+      "k2026": {
+       "investimento": 16371.26,
+       "impressoes": 3338722,
+       "cliques": 37841,
+       "views": 1498192,
+       "completos": 69517,
+       "engajamentos": 345674,
+       "cpm": 4.903451,
+       "ctr": 0.011334,
+       "cpc": 0.432633,
+       "vtr": 0.046401,
+       "cpv": 0.2355,
+       "cpe": 0.04736
+      },
+      "k2025": {
+       "investimento": 101846.5,
+       "impressoes": 50816781,
+       "cliques": 122966,
+       "views": 33175035,
+       "completos": 69556,
+       "engajamentos": 3623370,
+       "cpm": 2.00419,
+       "ctr": 0.00242,
+       "cpc": 0.828249,
+       "vtr": 0.002097,
+       "cpv": 1.464237,
+       "cpe": 0.028108
+      },
+      "leituras": [
+       {
+        "kpi": "cpe",
+        "rotulo": "custo por engajamento",
+        "v2025": 0.028108,
+        "v2026": 0.04736,
+        "delta": 0.68493,
+        "sentido": "pior"
+       },
+       {
+        "kpi": "ctr",
+        "rotulo": "CTR",
+        "v2025": 0.00242,
+        "v2026": 0.011334,
+        "delta": 3.683866,
+        "sentido": "melhor"
+       }
+      ]
+     },
+     {
+      "tipo": "CPL",
+      "k2026": {
+       "investimento": 156385.54,
+       "impressoes": 9476912,
+       "cliques": 89742,
+       "views": 1229370,
+       "completos": 8050,
+       "engajamentos": 303160,
+       "cpm": 16.50174,
+       "ctr": 0.00947,
+       "cpc": 1.742613,
+       "vtr": 0.006548,
+       "cpv": 19.426775,
+       "cpe": 0.515851
+      },
+      "k2025": null,
+      "leituras": []
+     }
+    ],
+    "comparavel": 0.506091,
+    "indice": 0.674865,
+    "veredito": "melhorou",
+    "ressalva": null
+   },
+   {
+    "plataforma": "Google",
+    "k2025": {
+     "investimento": 324170.42,
+     "impressoes": 178048358,
+     "cliques": 6435,
+     "views": 2674464,
+     "completos": 67413,
+     "engajamentos": 7247442,
+     "cpm": 1.820688,
+     "ctr": 0.000036,
+     "cpc": 50.376134,
+     "vtr": 0.025206,
+     "cpv": 4.808723,
+     "cpe": 0.044729
+    },
+    "k2026": {
+     "investimento": 52586.33,
+     "impressoes": 12042744,
+     "cliques": 61937,
+     "views": 2294219,
+     "completos": 825233,
+     "engajamentos": 3270175,
+     "cpm": 4.36664,
+     "ctr": 0.005143,
+     "cpc": 0.849029,
+     "vtr": 0.359701,
+     "cpv": 0.063723,
+     "cpe": 0.016081
+    },
+    "tipos": [
+     {
+      "tipo": "CPM",
+      "k2026": {
+       "investimento": 37839.83,
+       "impressoes": 8261415,
+       "cliques": 6076,
+       "views": 1223851,
+       "completos": 218531,
+       "engajamentos": 1823006,
+       "cpm": 4.580309,
+       "ctr": 0.000735,
+       "cpc": 6.227753,
+       "vtr": 0.17856,
+       "cpv": 0.173155,
+       "cpe": 0.020757
+      },
+      "k2025": {
+       "investimento": 324170.42,
+       "impressoes": 178048358,
+       "cliques": 6435,
+       "views": 2674464,
+       "completos": 67413,
+       "engajamentos": 7247442,
+       "cpm": 1.820688,
+       "ctr": 0.000036,
+       "cpc": 50.376134,
+       "vtr": 0.025206,
+       "cpv": 4.808723,
+       "cpe": 0.044729
+      },
+      "leituras": [
+       {
+        "kpi": "cpm",
+        "rotulo": "CPM",
+        "v2025": 1.820688,
+        "v2026": 4.580309,
+        "delta": 1.515703,
+        "sentido": "pior"
+       },
+       {
+        "kpi": "vtr",
+        "rotulo": "VTR",
+        "v2025": 0.025206,
+        "v2026": 0.17856,
+        "delta": 6.083985,
+        "sentido": "melhor"
+       }
+      ]
+     },
+     {
+      "tipo": "CPC",
+      "k2026": {
+       "investimento": 3337.39,
+       "impressoes": 1881199,
+       "cliques": 55805,
+       "views": 11150,
+       "completos": 850,
+       "engajamentos": 80097,
+       "cpm": 1.774076,
+       "ctr": 0.029665,
+       "cpc": 0.059804,
+       "vtr": 0.076233,
+       "cpv": 3.926341,
+       "cpe": 0.041667
+      },
+      "k2025": null,
+      "leituras": []
+     },
+     {
+      "tipo": "CPV",
+      "k2026": {
+       "investimento": 11409.11,
+       "impressoes": 1900130,
+       "cliques": 56,
+       "views": 1059218,
+       "completos": 605852,
+       "engajamentos": 1367072,
+       "cpm": 6.004384,
+       "ctr": 0.000029,
+       "cpc": 203.734107,
+       "vtr": 0.57198,
+       "cpv": 0.018832,
+       "cpe": 0.008346
+      },
+      "k2025": null,
+      "leituras": []
+     }
+    ],
+    "comparavel": 0.719575,
+    "indice": -0.2,
+    "veredito": "misto",
+    "ressalva": "Em 2025 o Google da base era só YouTube de alcance; em 2026 o vídeo é de visualização. Busca e PMax, que levaram a maior parte da verba do Google em 2026, não têm histórico na base e são avaliados pelo custo por lead."
+   },
+   {
+    "plataforma": "LinkedIn",
+    "k2025": {
+     "investimento": 213624.46,
+     "impressoes": 6868324,
+     "cliques": 121304,
+     "views": 3592601,
+     "completos": 1247162,
+     "engajamentos": 134822,
+     "cpm": 31.102851,
+     "ctr": 0.017661,
+     "cpc": 1.761067,
+     "vtr": 0.347147,
+     "cpv": 0.171288,
+     "cpe": 1.584493
+    },
+    "k2026": {
+     "investimento": 26547.3,
+     "impressoes": 2290679,
+     "cliques": 3611,
+     "views": 1562835,
+     "completos": 561480,
+     "engajamentos": 5794,
+     "cpm": 11.589271,
+     "ctr": 0.001576,
+     "cpc": 7.351786,
+     "vtr": 0.35927,
+     "cpv": 0.047281,
+     "cpe": 4.581861
+    },
+    "tipos": [
+     {
+      "tipo": "CPM",
+      "k2026": {
+       "investimento": 26547.3,
+       "impressoes": 2290679,
+       "cliques": 3611,
+       "views": 1562835,
+       "completos": 561480,
+       "engajamentos": 5794,
+       "cpm": 11.589271,
+       "ctr": 0.001576,
+       "cpc": 7.351786,
+       "vtr": 0.35927,
+       "cpv": 0.047281,
+       "cpe": 4.581861
+      },
+      "k2025": {
+       "investimento": 213624.46,
+       "impressoes": 6868324,
+       "cliques": 121304,
+       "views": 3592601,
+       "completos": 1247162,
+       "engajamentos": 134822,
+       "cpm": 31.102851,
+       "ctr": 0.017661,
+       "cpc": 1.761067,
+       "vtr": 0.347147,
+       "cpv": 0.171288,
+       "cpe": 1.584493
+      },
+      "leituras": [
+       {
+        "kpi": "cpm",
+        "rotulo": "CPM",
+        "v2025": 31.102851,
+        "v2026": 11.589271,
+        "delta": -0.627389,
+        "sentido": "melhor"
+       },
+       {
+        "kpi": "ctr",
+        "rotulo": "CTR",
+        "v2025": 0.017661,
+        "v2026": 0.001576,
+        "delta": -0.910744,
+        "sentido": "pior"
+       }
+      ]
+     }
+    ],
+    "comparavel": 1,
+    "indice": 0.2,
+    "veredito": "misto",
+    "ressalva": "O custo por mil caiu, mas os cliques caíram mais: em 2026 o LinkedIn rodou vídeo (Maquininha e Capital de Giro), com boa conclusão e pouco clique."
+   }
+  ],
+  "semInvestimento2026": [
+   {
+    "plataforma": "TikTok",
+    "investimento2025": 226863.46
+   },
+   {
+    "plataforma": "Kwai",
+    "investimento2025": 132767.03
+   }
+  ],
+  "campanhas2026": [
+   {
+    "campanha": "Always On",
+    "plataforma": "Meta",
+    "investimento": 203141.08,
+    "impressoes": 36275821,
+    "cliques": 151592,
+    "views": 30712795,
+    "completos": 482066,
+    "engajamentos": 13452476,
+    "cpm": 5.599903,
+    "ctr": 0.004179,
+    "cpc": 1.340051,
+    "vtr": 0.015696,
+    "cpv": 0.421397,
+    "cpe": 0.015101
+   },
+   {
+    "campanha": "Custeio Agrícola 2026",
+    "plataforma": "Meta",
+    "investimento": 123572.62,
+    "impressoes": 16702565,
+    "cliques": 115809,
+    "views": 6248616,
+    "completos": 71255,
+    "engajamentos": 1583611,
+    "cpm": 7.398422,
+    "ctr": 0.006934,
+    "cpc": 1.067038,
+    "vtr": 0.011403,
+    "cpv": 1.734231,
+    "cpe": 0.078032
+   },
+   {
+    "campanha": "CCBA",
+    "plataforma": "Meta",
+    "investimento": 89654.03,
+    "impressoes": 24468801,
+    "cliques": 107354,
+    "views": 12507616,
+    "completos": 170532,
+    "engajamentos": 3391989,
+    "cpm": 3.664014,
+    "ctr": 0.004387,
+    "cpc": 0.835125,
+    "vtr": 0.013634,
+    "cpv": 0.525731,
+    "cpe": 0.026431
+   },
+   {
+    "campanha": "Capital de Giro",
+    "plataforma": "Meta",
+    "investimento": 83307.86,
+    "impressoes": 6325443,
+    "cliques": 71671,
+    "views": 1398334,
+    "completos": 53467,
+    "engajamentos": 416478,
+    "cpm": 13.170281,
+    "ctr": 0.011331,
+    "cpc": 1.162365,
+    "vtr": 0.038236,
+    "cpv": 1.558117,
+    "cpe": 0.200029
+   },
+   {
+    "campanha": "Custeio Agrícola 2026",
+    "plataforma": "Google",
+    "investimento": 41177.22,
+    "impressoes": 10142614,
+    "cliques": 61881,
+    "views": 1235001,
+    "completos": 219381,
+    "engajamentos": 1903103,
+    "cpm": 4.059823,
+    "ctr": 0.006101,
+    "cpc": 0.665426,
+    "vtr": 0.177636,
+    "cpv": 0.187697,
+    "cpe": 0.021637
+   },
+   {
+    "campanha": "MAQUININHA",
+    "plataforma": "Meta",
+    "investimento": 27284.44,
+    "impressoes": 7452851,
+    "cliques": 10553,
+    "views": 5919224,
+    "completos": 16268,
+    "engajamentos": 224941,
+    "cpm": 3.66094,
+    "ctr": 0.001416,
+    "cpc": 2.585468,
+    "vtr": 0.002748,
+    "cpv": 1.677185,
+    "cpe": 0.121296
+   },
+   {
+    "campanha": "CÍRIO 2026",
+    "plataforma": "Meta",
+    "investimento": 19978.67,
+    "impressoes": 6107478,
+    "cliques": 18101,
+    "views": 1901167,
+    "completos": 76463,
+    "engajamentos": 648897,
+    "cpm": 3.271182,
+    "ctr": 0.002964,
+    "cpc": 1.103733,
+    "vtr": 0.040219,
+    "cpv": 0.261285,
+    "cpe": 0.030789
+   },
+   {
+    "campanha": "FIM DE ANO 2025",
+    "plataforma": "Meta",
+    "investimento": 18028,
+    "impressoes": 20955285,
+    "cliques": 5725,
+    "views": 15131102,
+    "completos": 17682,
+    "engajamentos": 680987,
+    "cpm": 0.860308,
+    "ctr": 0.000273,
+    "cpc": 3.148996,
+    "vtr": 0.001169,
+    "cpv": 1.019568,
+    "cpe": 0.026473
+   },
+   {
+    "campanha": "MICROCRÉDITO",
+    "plataforma": "Meta",
+    "investimento": 13368.87,
+    "impressoes": 11034035,
+    "cliques": 1682,
+    "views": 8626500,
+    "completos": 2989,
+    "engajamentos": 642070,
+    "cpm": 1.211603,
+    "ctr": 0.000152,
+    "cpc": 7.948199,
+    "vtr": 0.000346,
+    "cpv": 4.47269,
+    "cpe": 0.020822
+   },
+   {
+    "campanha": "Intermodal SP",
+    "plataforma": "Meta",
+    "investimento": 11499.26,
+    "impressoes": 2619399,
+    "cliques": 18396,
+    "views": 231257,
+    "completos": 1280,
+    "engajamentos": 74378,
+    "cpm": 4.390038,
+    "ctr": 0.007023,
+    "cpc": 0.625096,
+    "vtr": 0.005535,
+    "cpv": 8.983797,
+    "cpe": 0.154606
+   },
+   {
+    "campanha": "CÍRIO 2026",
+    "plataforma": "Google",
+    "investimento": 11409.11,
+    "impressoes": 1900130,
+    "cliques": 56,
+    "views": 1059218,
+    "completos": 605852,
+    "engajamentos": 1367072,
+    "cpm": 6.004384,
+    "ctr": 0.000029,
+    "cpc": 203.734107,
+    "vtr": 0.57198,
+    "cpv": 0.018832,
+    "cpe": 0.008346
+   },
+   {
+    "campanha": "MAQUININHA",
+    "plataforma": "LinkedIn",
+    "investimento": 11268.64,
+    "impressoes": 263870,
+    "cliques": 105,
+    "views": 78294,
+    "completos": 7637,
+    "engajamentos": 1420,
+    "cpm": 42.705272,
+    "ctr": 0.000398,
+    "cpc": 107.320381,
+    "vtr": 0.097543,
+    "cpv": 1.475532,
+    "cpe": 7.935662
+   },
+   {
+    "campanha": "Febraban 2026",
+    "plataforma": "Meta",
+    "investimento": 10345.5,
+    "impressoes": 5353523,
+    "cliques": 4529,
+    "views": 0,
+    "completos": 0,
+    "engajamentos": 4588,
+    "cpm": 1.932466,
+    "ctr": 0.000846,
+    "cpc": 2.284279,
+    "vtr": null,
+    "cpv": null,
+    "cpe": 2.254904
+   },
+   {
+    "campanha": "Capital de Giro",
+    "plataforma": "LinkedIn",
+    "investimento": 10000,
+    "impressoes": 981803,
+    "cliques": 1772,
+    "views": 750016,
+    "completos": 208291,
+    "engajamentos": 2524,
+    "cpm": 10.185343,
+    "ctr": 0.001805,
+    "cpc": 5.643341,
+    "vtr": 0.277715,
+    "cpv": 0.04801,
+    "cpe": 3.961965
+   },
+   {
+    "campanha": "Sustentabilidade",
+    "plataforma": "Meta",
+    "investimento": 8361.35,
+    "impressoes": 1432163,
+    "cliques": 2994,
+    "views": 1231086,
+    "completos": 10193,
+    "engajamentos": 622179,
+    "cpm": 5.838267,
+    "ctr": 0.002091,
+    "cpc": 2.792702,
+    "vtr": 0.00828,
+    "cpv": 0.820303,
+    "cpe": 0.013439
+   },
+   {
+    "campanha": "CARTÃO VERDINHO",
+    "plataforma": "Meta",
+    "investimento": 7532.07,
+    "impressoes": 2169193,
+    "cliques": 2576,
+    "views": 386100,
+    "completos": 979,
+    "engajamentos": 18379,
+    "cpm": 3.472291,
+    "ctr": 0.001188,
+    "cpc": 2.92394,
+    "vtr": 0.002536,
+    "cpv": 7.693636,
+    "cpe": 0.409819
+   },
+   {
+    "campanha": "FIM DE ANO 2025",
+    "plataforma": "LinkedIn",
+    "investimento": 5278.66,
+    "impressoes": 1045006,
+    "cliques": 1734,
+    "views": 734525,
+    "completos": 345552,
+    "engajamentos": 1850,
+    "cpm": 5.05132,
+    "ctr": 0.001659,
+    "cpc": 3.04421,
+    "vtr": 0.470443,
+    "cpv": 0.015276,
+    "cpe": 2.85333
+   },
+   {
+    "campanha": "ACREDITA",
+    "plataforma": "Meta",
+    "investimento": 2000,
+    "impressoes": 1462193,
+    "cliques": 199,
+    "views": 1143270,
+    "completos": 357,
+    "engajamentos": 82842,
+    "cpm": 1.367808,
+    "ctr": 0.000136,
+    "cpc": 10.050251,
+    "vtr": 0.000312,
+    "cpv": 5.602241,
+    "cpe": 0.024142
+   },
+   {
+    "campanha": "CIRCUITO DAS ESTAÇÕES",
+    "plataforma": "Meta",
+    "investimento": 2000,
+    "impressoes": 285959,
+    "cliques": 3388,
+    "views": 279594,
+    "completos": 1486,
+    "engajamentos": 32868,
+    "cpm": 6.99401,
+    "ctr": 0.011848,
+    "cpc": 0.590319,
+    "vtr": 0.005315,
+    "cpv": 1.345895,
+    "cpe": 0.060849
+   },
+   {
+    "campanha": "CONSÓRCIO",
+    "plataforma": "Meta",
+    "investimento": 1998.8,
+    "impressoes": 301017,
+    "cliques": 841,
+    "views": 297698,
+    "completos": 4540,
+    "engajamentos": 85020,
+    "cpm": 6.640157,
+    "ctr": 0.002794,
+    "cpc": 2.376694,
+    "vtr": 0.01525,
+    "cpv": 0.440264,
+    "cpe": 0.02351
+   }
+  ],
+  "kpiPorTipo": {
+   "CPM": [
+    "CPM",
+    "CTR"
+   ],
+   "CPC": [
+    "CPC",
+    "CTR"
+   ],
+   "CPV": [
+    "custo por view completa",
+    "VTR"
+   ],
+   "CPE": [
+    "custo por engajamento",
+    "CTR"
+   ]
+  }
+ },
+ "conversao": {
+  "campanhas": [
+   {
+    "campanha": "Capital de Giro",
+    "investimentoDigital": 190314.87,
+    "leads": 40549,
+    "regra": "Leads das plataformas sem os do Google (que já caem na landing page) + conversões da LP no RD Station.",
+    "cpl": 4.693454
+   },
+   {
+    "campanha": "Capital de Giro · Etapa 2",
+    "investimentoDigital": 124450.83,
+    "leads": 14046,
+    "regra": "Leads registrados nas plataformas (a LP da Etapa 2 não tem RD).",
+    "cpl": 8.860233
+   },
+   {
+    "campanha": "Custeio Agrícola",
+    "investimentoDigital": 429220.55,
+    "leads": 28287,
+    "regra": "Conversões da LP no RD Station + leads de formulário fora do Google.",
+    "cpl": 15.173774
+   }
+  ],
+  "plataformas": [
+   {
+    "plataforma": "Google · busca e PMax",
+    "custo": 468080.84,
+    "leads": 55065,
+    "cpl": 8.500515,
+    "cliques": 333432,
+    "cpc": 1.403827,
+    "porCampanha": [
+     {
+      "campanha": "Capital de Giro",
+      "custo": 97007.01,
+      "leads": 12538,
+      "cpl": 7.73704
+     },
+     {
+      "campanha": "Capital de Giro · Etapa 2",
+      "custo": 90129.4,
+      "leads": 4835,
+      "cpl": 18.641034
+     },
+     {
+      "campanha": "Custeio Agrícola",
+      "custo": 280944.43,
+      "leads": 37692,
+      "cpl": 7.453689
+     }
+    ]
+   },
+   {
+    "plataforma": "Meta",
+    "custo": 159408.23,
+    "leads": 29559,
+    "cpl": 5.392883,
+    "cliques": 135980,
+    "cpc": 1.172292,
+    "porCampanha": [
+     {
+      "campanha": "Capital de Giro",
+      "custo": 75236.51,
+      "leads": 18346,
+      "cpl": 4.100976
+     },
+     {
+      "campanha": "Custeio Agrícola",
+      "custo": 84171.72,
+      "leads": 11213,
+      "cpl": 7.506619
+     }
+    ]
+   },
+   {
+    "plataforma": "Google · vídeo",
+    "custo": 41177.28,
+    "leads": 9,
+    "cpl": null,
+    "cliques": 61881,
+    "cpc": 0.665427,
+    "porCampanha": [
+     {
+      "campanha": "Custeio Agrícola",
+      "custo": 41177.28,
+      "leads": 9,
+      "cpl": 4575.253333
+     }
+    ]
+   },
+   {
+    "plataforma": "LinkedIn",
+    "custo": 10000,
+    "leads": 0,
+    "cpl": null,
+    "cliques": 1772,
+    "cpc": 5.643341,
+    "porCampanha": [
+     {
+      "campanha": "Capital de Giro",
+      "custo": 10000,
+      "leads": 0,
+      "cpl": null
+     }
+    ]
+   }
+  ],
+  "rd": {
+   "capitalDeGiro": 19733,
+   "custeio": 15350
+  }
+ },
+ "offline": {
+  "tv": {
+   "insercoes": 2796,
+   "investimento": 1266543.56,
+   "porCampanha": [
+    {
+     "campanha": "Custeio Agrícola",
+     "insercoes": 2058,
+     "investimento": 731936.64
+    },
+    {
+     "campanha": "Capital de Giro",
+     "insercoes": 526,
+     "investimento": 281588.25
+    },
+    {
+     "campanha": "Capital de Giro · Etapa 2",
+     "insercoes": 40,
+     "investimento": 94000
+    },
+    {
+     "campanha": "Círio 2026",
+     "insercoes": 172,
+     "investimento": 159018.67
+    }
+   ],
+   "linhas": [
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "tv",
+     "meio": "TV aberta",
+     "veiculo": "Globo",
+     "pracas": [
+      "Altamira",
+      "Araguaína",
+      "Ariquemes",
+      "Belém",
+      "Boa Vista",
+      "Brasília",
+      "C. do Sul",
+      "Cacoal",
+      "Castanhal",
+      "Cuiabá",
+      "Gurupi",
+      "Imperatriz",
+      "Itacoatiara",
+      "Ji - Paraná",
+      "Macapá",
+      "Manaus",
+      "Marabá",
+      "Palmas",
+      "Paragominas",
+      "Parauapebas",
+      "Parintins",
+      "Porto Velho",
+      "Redenção",
+      "Rio Branco",
+      "Rondonópolis",
+      "Santarém",
+      "São Luis",
+      "São Paulo",
+      "Sinop",
+      "Tangará da Serra",
+      "Vilhena"
+     ],
+     "quantidade": 1429,
+     "unidade": "insercoes",
+     "investimento": 485515.91,
+     "execucao": 0,
+     "total": 485515.91,
+     "custoUnitario": 339.759209
+    },
+    {
+     "campanha": "Capital de Giro",
+     "familia": "tv",
+     "meio": "TV aberta",
+     "veiculo": "Globo",
+     "pracas": [
+      "Belém",
+      "Boa Vista",
+      "Castanhal",
+      "Cuiabá",
+      "Distrito Federal",
+      "Macapá",
+      "Manaus",
+      "Marabá",
+      "Palmas",
+      "Paragominas",
+      "Paraupebas",
+      "Porto Velho",
+      "Redenção",
+      "Rio Branco",
+      "Santarém",
+      "São Luis"
+     ],
+     "quantidade": 122,
+     "unidade": "insercoes",
+     "investimento": 127352.25,
+     "execucao": 0,
+     "total": 127352.25,
+     "custoUnitario": 1043.870902
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "tv",
+     "meio": "TV aberta",
+     "veiculo": "SBT",
+     "pracas": [
+      "Ariquemes",
+      "Belém",
+      "Boa Vista",
+      "Cacoal",
+      "Ji Paraná",
+      "Macapá",
+      "Manaus",
+      "Palmas",
+      "Pimenta Bueno",
+      "Porto Velho",
+      "Rio Branco",
+      "Vilhena"
+     ],
+     "quantidade": 347,
+     "unidade": "insercoes",
+     "investimento": 115978.24,
+     "execucao": 0,
+     "total": 115978.24,
+     "custoUnitario": 334.231239
+    },
+    {
+     "campanha": "Capital de Giro · Etapa 2",
+     "familia": "tv",
+     "meio": "TV fechada",
+     "veiculo": "Times Brasil",
+     "pracas": [
+      "Nacional"
+     ],
+     "quantidade": 40,
+     "unidade": "insercoes",
+     "investimento": 0,
+     "execucao": 94000,
+     "total": 94000,
+     "custoUnitario": 2350
+    },
+    {
+     "campanha": "Círio 2026",
+     "familia": "tv",
+     "meio": "TV aberta",
+     "veiculo": "Globo",
+     "pracas": [
+      "PA"
+     ],
+     "quantidade": 18,
+     "unidade": "insercoes",
+     "investimento": 88518.67,
+     "execucao": 0,
+     "total": 88518.67,
+     "custoUnitario": 4917.703889
+    },
+    {
+     "campanha": "Círio 2026",
+     "familia": "tv",
+     "meio": "TV aberta",
+     "veiculo": "Record",
+     "pracas": [
+      "PA"
+     ],
+     "quantidade": 154,
+     "unidade": "insercoes",
+     "investimento": 70500,
+     "execucao": 0,
+     "total": 70500,
+     "custoUnitario": 457.792208
+    },
+    {
+     "campanha": "Capital de Giro",
+     "familia": "tv",
+     "meio": "TV aberta",
+     "veiculo": "Record",
+     "pracas": [
+      "Belém",
+      "Boa Vista",
+      "Cuiabá",
+      "Distrito Federal",
+      "Macapá",
+      "Manaus",
+      "Palmas",
+      "Porto Velho",
+      "Rio Branco",
+      "São Luis"
+     ],
+     "quantidade": 100,
+     "unidade": "insercoes",
+     "investimento": 62723.32,
+     "execucao": 0,
+     "total": 62723.32,
+     "custoUnitario": 627.2332
+    },
+    {
+     "campanha": "Capital de Giro",
+     "familia": "tv",
+     "meio": "TV aberta",
+     "veiculo": "SBT",
+     "pracas": [
+      "Belém",
+      "Boa Vista - Capital",
+      "Cuiabá",
+      "Distrito Federal",
+      "Macapá",
+      "Manaus",
+      "Palmas",
+      "Porto Velho",
+      "Rio Branco",
+      "São Luis"
+     ],
+     "quantidade": 100,
+     "unidade": "insercoes",
+     "investimento": 44509.01,
+     "execucao": 0,
+     "total": 44509.01,
+     "custoUnitario": 445.0901
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "tv",
+     "meio": "TV segmentada",
+     "veiculo": "Amazon Sat",
+     "pracas": [
+      "Manaus"
+     ],
+     "quantidade": 117,
+     "unidade": "insercoes",
+     "investimento": 38276.56,
+     "execucao": 0,
+     "total": 38276.56,
+     "custoUnitario": 327.150085
+    },
+    {
+     "campanha": "Capital de Giro",
+     "familia": "tv",
+     "meio": "TV aberta",
+     "veiculo": "Band",
+     "pracas": [
+      "Araguaina",
+      "Belem",
+      "Boa Vista",
+      "Cuiabá",
+      "Distrito Federal",
+      "Gurupi",
+      "Macapá",
+      "Manaus",
+      "Porto Velho",
+      "Rio Branco",
+      "São Luis"
+     ],
+     "quantidade": 107,
+     "unidade": "insercoes",
+     "investimento": 32079.26,
+     "execucao": 0,
+     "total": 32079.26,
+     "custoUnitario": 299.806168
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "tv",
+     "meio": "TV fechada",
+     "veiculo": "Canal Rural",
+     "pracas": [
+      "Nacional"
+     ],
+     "quantidade": 15,
+     "unidade": "insercoes",
+     "investimento": 26108.62,
+     "execucao": 0,
+     "total": 26108.62,
+     "custoUnitario": 1740.574667
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "tv",
+     "meio": "TV fechada",
+     "veiculo": "Agromais",
+     "pracas": [
+      "Nacional"
+     ],
+     "quantidade": 22,
+     "unidade": "insercoes",
+     "investimento": 16251.38,
+     "execucao": 0,
+     "total": 16251.38,
+     "custoUnitario": 738.699091
+    },
+    {
+     "campanha": "Capital de Giro",
+     "familia": "tv",
+     "meio": "TV aberta",
+     "veiculo": "RedeTV!",
+     "pracas": [
+      "Belém",
+      "Boa Vista",
+      "Cuiabá",
+      "Distrito Federal",
+      "Macapá",
+      "Manaus",
+      "Palmas",
+      "Porto Velho",
+      "São Luis"
+     ],
+     "quantidade": 97,
+     "unidade": "insercoes",
+     "investimento": 14924.41,
+     "execucao": 0,
+     "total": 14924.41,
+     "custoUnitario": 153.859897
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "tv",
+     "meio": "TV fechada",
+     "veiculo": "Terra Viva",
+     "pracas": [
+      "Nacional"
+     ],
+     "quantidade": 24,
+     "unidade": "insercoes",
+     "investimento": 14070.67,
+     "execucao": 0,
+     "total": 14070.67,
+     "custoUnitario": 586.277917
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "tv",
+     "meio": "TV fechada",
+     "veiculo": "Agrocanal",
+     "pracas": [
+      "Nacional"
+     ],
+     "quantidade": 52,
+     "unidade": "insercoes",
+     "investimento": 13309.42,
+     "execucao": 0,
+     "total": 13309.42,
+     "custoUnitario": 255.950385
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "tv",
+     "meio": "TV fechada",
+     "veiculo": "Canal do Boi",
+     "pracas": [
+      "Nacional"
+     ],
+     "quantidade": 26,
+     "unidade": "insercoes",
+     "investimento": 11547.9,
+     "execucao": 0,
+     "total": 11547.9,
+     "custoUnitario": 444.15
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "tv",
+     "meio": "TV fechada",
+     "veiculo": "Record News",
+     "pracas": [
+      "Nacional"
+     ],
+     "quantidade": 26,
+     "unidade": "insercoes",
+     "investimento": 10877.94,
+     "execucao": 0,
+     "total": 10877.94,
+     "custoUnitario": 418.382308
+    }
+   ]
+  },
+  "radio": {
+   "emissoras": 43,
+   "insercoes": 1320,
+   "investimento": 345039.92,
+   "medianaInsercao": 225.6,
+   "faixa": {
+    "min": 35.25,
+    "max": 665.068667
+   },
+   "maiores": [
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Radio Curima",
+     "pracas": [
+      "MA"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 19952.06,
+     "execucao": 0,
+     "total": 19952.06,
+     "custoUnitario": 665.068667,
+     "status": "acima"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Correio FM Parauapebas",
+     "pracas": [
+      "PA"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 17907.68,
+     "execucao": 0,
+     "total": 17907.68,
+     "custoUnitario": 596.922667,
+     "status": "acima"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Radio Correio FM Maraba 92,1",
+     "pracas": [
+      "PA"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 17907.68,
+     "execucao": 0,
+     "total": 17907.68,
+     "custoUnitario": 596.922667,
+     "status": "acima"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Radio Lideranca FM",
+     "pracas": [
+      "PA"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 17907.68,
+     "execucao": 0,
+     "total": 17907.68,
+     "custoUnitario": 596.922667,
+     "status": "acima"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Rd. Alvorada 1380 AM - Parintins/AM",
+     "pracas": [
+      "AM"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 17420.83,
+     "execucao": 0,
+     "total": 17420.83,
+     "custoUnitario": 580.694333,
+     "status": "acima"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Rádio Alvorada 100.1 FM Parintins",
+     "pracas": [
+      "AM"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 16549.79,
+     "execucao": 0,
+     "total": 16549.79,
+     "custoUnitario": 551.659667,
+     "status": "acima"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Gazeta FM Tangara",
+     "pracas": [
+      "MT"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 16116.3,
+     "execucao": 0,
+     "total": 16116.3,
+     "custoUnitario": 537.21,
+     "status": "acima"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Rádio 91 FM",
+     "pracas": [
+      "PA"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 13761.6,
+     "execucao": 0,
+     "total": 13761.6,
+     "custoUnitario": 458.72,
+     "status": "acima"
+    }
+   ],
+   "acimaDaFaixa": [
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Radio Curima",
+     "pracas": [
+      "MA"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 19952.06,
+     "execucao": 0,
+     "total": 19952.06,
+     "custoUnitario": 665.068667,
+     "status": "acima"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Correio FM Parauapebas",
+     "pracas": [
+      "PA"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 17907.68,
+     "execucao": 0,
+     "total": 17907.68,
+     "custoUnitario": 596.922667,
+     "status": "acima"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Radio Correio FM Maraba 92,1",
+     "pracas": [
+      "PA"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 17907.68,
+     "execucao": 0,
+     "total": 17907.68,
+     "custoUnitario": 596.922667,
+     "status": "acima"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Radio Lideranca FM",
+     "pracas": [
+      "PA"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 17907.68,
+     "execucao": 0,
+     "total": 17907.68,
+     "custoUnitario": 596.922667,
+     "status": "acima"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Rd. Alvorada 1380 AM - Parintins/AM",
+     "pracas": [
+      "AM"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 17420.83,
+     "execucao": 0,
+     "total": 17420.83,
+     "custoUnitario": 580.694333,
+     "status": "acima"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Rádio Alvorada 100.1 FM Parintins",
+     "pracas": [
+      "AM"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 16549.79,
+     "execucao": 0,
+     "total": 16549.79,
+     "custoUnitario": 551.659667,
+     "status": "acima"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Gazeta FM Tangara",
+     "pracas": [
+      "MT"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 16116.3,
+     "execucao": 0,
+     "total": 16116.3,
+     "custoUnitario": 537.21,
+     "status": "acima"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Rádio 91 FM",
+     "pracas": [
+      "PA"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 13761.6,
+     "execucao": 0,
+     "total": 13761.6,
+     "custoUnitario": 458.72,
+     "status": "acima"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Radio Clube de Maraba FM",
+     "pracas": [
+      "PA"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 13761.6,
+     "execucao": 0,
+     "total": 13761.6,
+     "custoUnitario": 458.72,
+     "status": "acima"
+    }
+   ],
+   "linhas": [
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Radio Curima",
+     "pracas": [
+      "MA"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 19952.06,
+     "execucao": 0,
+     "total": 19952.06,
+     "custoUnitario": 665.068667,
+     "status": "acima"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Correio FM Parauapebas",
+     "pracas": [
+      "PA"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 17907.68,
+     "execucao": 0,
+     "total": 17907.68,
+     "custoUnitario": 596.922667,
+     "status": "acima"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Radio Correio FM Maraba 92,1",
+     "pracas": [
+      "PA"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 17907.68,
+     "execucao": 0,
+     "total": 17907.68,
+     "custoUnitario": 596.922667,
+     "status": "acima"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Radio Lideranca FM",
+     "pracas": [
+      "PA"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 17907.68,
+     "execucao": 0,
+     "total": 17907.68,
+     "custoUnitario": 596.922667,
+     "status": "acima"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Rd. Alvorada 1380 AM - Parintins/AM",
+     "pracas": [
+      "AM"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 17420.83,
+     "execucao": 0,
+     "total": 17420.83,
+     "custoUnitario": 580.694333,
+     "status": "acima"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Rádio Alvorada 100.1 FM Parintins",
+     "pracas": [
+      "AM"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 16549.79,
+     "execucao": 0,
+     "total": 16549.79,
+     "custoUnitario": 551.659667,
+     "status": "acima"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Gazeta FM Tangara",
+     "pracas": [
+      "MT"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 16116.3,
+     "execucao": 0,
+     "total": 16116.3,
+     "custoUnitario": 537.21,
+     "status": "acima"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Rádio 91 FM",
+     "pracas": [
+      "PA"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 13761.6,
+     "execucao": 0,
+     "total": 13761.6,
+     "custoUnitario": 458.72,
+     "status": "acima"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Radio Clube de Maraba FM",
+     "pracas": [
+      "PA"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 13761.6,
+     "execucao": 0,
+     "total": 13761.6,
+     "custoUnitario": 458.72,
+     "status": "acima"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Mix FM - Santarem/PA",
+     "pracas": [
+      "PA"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 11280,
+     "execucao": 0,
+     "total": 11280,
+     "custoUnitario": 376,
+     "status": "faixa"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Rd. FM Monte Roraima - Boa Vista",
+     "pracas": [
+      "RR"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 11068.39,
+     "execucao": 0,
+     "total": 11068.39,
+     "custoUnitario": 368.946333,
+     "status": "faixa"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Nativa - Rondonópolis / MT",
+     "pracas": [
+      "MT"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 10050.48,
+     "execucao": 0,
+     "total": 10050.48,
+     "custoUnitario": 335.016,
+     "status": "faixa"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Boas Novas - Parintins - Rtr",
+     "pracas": [
+      "AM"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 9745.92,
+     "execucao": 0,
+     "total": 9745.92,
+     "custoUnitario": 324.864,
+     "status": "faixa"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Imperial 95.9 FM - Imperatriz",
+     "pracas": [
+      "MA"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 9588,
+     "execucao": 0,
+     "total": 9588,
+     "custoUnitario": 319.6,
+     "status": "faixa"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Massa FM - Vilhena",
+     "pracas": [
+      "RO"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 8967.6,
+     "execucao": 0,
+     "total": 8967.6,
+     "custoUnitario": 298.92,
+     "status": "faixa"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Band FM Sinop / MT",
+     "pracas": [
+      "MT"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 8893.15,
+     "execucao": 0,
+     "total": 8893.15,
+     "custoUnitario": 296.438333,
+     "status": "faixa"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "102 FM",
+     "pracas": [
+      "AP"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 8347.2,
+     "execucao": 0,
+     "total": 8347.2,
+     "custoUnitario": 278.24,
+     "status": "faixa"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "91 FM a Rural de Santarém",
+     "pracas": [
+      "PA"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 7790.25,
+     "execucao": 0,
+     "total": 7790.25,
+     "custoUnitario": 259.675,
+     "status": "faixa"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Band FM - Tangará da Serra/MT",
+     "pracas": [
+      "MT"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 7248.53,
+     "execucao": 0,
+     "total": 7248.53,
+     "custoUnitario": 241.617667,
+     "status": "faixa"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Liberal FM - Castanhal",
+     "pracas": [
+      "PA"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 7122.19,
+     "execucao": 0,
+     "total": 7122.19,
+     "custoUnitario": 237.406333,
+     "status": "faixa"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Radio Equatorial FM 94,5",
+     "pracas": [
+      "AP"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 6869.52,
+     "execucao": 0,
+     "total": 6869.52,
+     "custoUnitario": 228.984,
+     "status": "faixa"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Mix FM - Ji-Parana/RO",
+     "pracas": [
+      "RO"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 6768,
+     "execucao": 0,
+     "total": 6768,
+     "custoUnitario": 225.6,
+     "status": "faixa"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Radio Difusora de Cáceres",
+     "pracas": [
+      "MT"
+     ],
+     "quantidade": 60,
+     "unidade": "insercoes",
+     "investimento": 6768,
+     "execucao": 0,
+     "total": 6768,
+     "custoUnitario": 112.8,
+     "status": "faixa"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Radio Clube",
+     "pracas": [
+      "MT"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 6444.26,
+     "execucao": 0,
+     "total": 6444.26,
+     "custoUnitario": 214.808667,
+     "status": "faixa"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Roma FM Castanhal",
+     "pracas": [
+      "PA"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 6429.6,
+     "execucao": 0,
+     "total": 6429.6,
+     "custoUnitario": 214.32,
+     "status": "faixa"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Radio Nova 107,9 FM",
+     "pracas": [
+      "AP"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 6378.84,
+     "execucao": 0,
+     "total": 6378.84,
+     "custoUnitario": 212.628,
+     "status": "faixa"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Boas Novas - Itacoatiara - Rtr",
+     "pracas": [
+      "AM"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 6316.8,
+     "execucao": 0,
+     "total": 6316.8,
+     "custoUnitario": 210.56,
+     "status": "faixa"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Band FM Vilhena / RO",
+     "pracas": [
+      "RO"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 5463.81,
+     "execucao": 0,
+     "total": 5463.81,
+     "custoUnitario": 182.127,
+     "status": "faixa"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Rádio Tocantins FM",
+     "pracas": [
+      "TO"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 5390.71,
+     "execucao": 0,
+     "total": 5390.71,
+     "custoUnitario": 179.690333,
+     "status": "faixa"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Rádio Juruá 100,9",
+     "pracas": [
+      "AC"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 4091.26,
+     "execucao": 0,
+     "total": 4091.26,
+     "custoUnitario": 136.375333,
+     "status": "faixa"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Radio Folha",
+     "pracas": [
+      "RR"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 3758.5,
+     "execucao": 0,
+     "total": 3758.5,
+     "custoUnitario": 125.283333,
+     "status": "faixa"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Equatorial 93 FM",
+     "pracas": [
+      "RR"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 3708.86,
+     "execucao": 0,
+     "total": 3708.86,
+     "custoUnitario": 123.628667,
+     "status": "faixa"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Radio Clube FM Imperatriz 102.9",
+     "pracas": [
+      "MA"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 3666,
+     "execucao": 0,
+     "total": 3666,
+     "custoUnitario": 122.2,
+     "status": "faixa"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Radio Planalto 89,7 FM",
+     "pracas": [
+      "RO"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 3592.68,
+     "execucao": 0,
+     "total": 3592.68,
+     "custoUnitario": 119.756,
+     "status": "faixa"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Radio Cidade FM",
+     "pracas": [
+      "TO"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 3033.87,
+     "execucao": 0,
+     "total": 3033.87,
+     "custoUnitario": 101.129,
+     "status": "abaixo"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Band FM Ariquemes / RO",
+     "pracas": [
+      "RO"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 2801.95,
+     "execucao": 0,
+     "total": 2801.95,
+     "custoUnitario": 93.398333,
+     "status": "abaixo"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Tocantins 97,9 FM",
+     "pracas": [
+      "TO"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 2649.67,
+     "execucao": 0,
+     "total": 2649.67,
+     "custoUnitario": 88.322333,
+     "status": "abaixo"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Clube FM Jí-Paraná",
+     "pracas": [
+      "RO"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 2631.4,
+     "execucao": 0,
+     "total": 2631.4,
+     "custoUnitario": 87.713333,
+     "status": "abaixo"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Fc FM",
+     "pracas": [
+      "MA"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 1974,
+     "execucao": 0,
+     "total": 1974,
+     "custoUnitario": 65.8,
+     "status": "abaixo"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Clube FM Ariquemes",
+     "pracas": [
+      "RO"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 1319.76,
+     "execucao": 0,
+     "total": 1319.76,
+     "custoUnitario": 43.992,
+     "status": "abaixo"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Boas Novas - Cruzeiro do Sul - Rtrfm",
+     "pracas": [
+      "AC"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 1269,
+     "execucao": 0,
+     "total": 1269,
+     "custoUnitario": 42.3,
+     "status": "abaixo"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Boas Novas - Tarauaca - Rtrfm",
+     "pracas": [
+      "AC"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 1269,
+     "execucao": 0,
+     "total": 1269,
+     "custoUnitario": 42.3,
+     "status": "abaixo"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "radio",
+     "meio": "Rádio",
+     "veiculo": "Rádio Rondônia AM",
+     "pracas": [
+      "RO"
+     ],
+     "quantidade": 30,
+     "unidade": "insercoes",
+     "investimento": 1057.5,
+     "execucao": 0,
+     "total": 1057.5,
+     "custoUnitario": 35.25,
+     "status": "abaixo"
+    }
+   ]
+  },
+  "dooh": {
+   "investimento": 2430529.73,
+   "medianaImpactos": 20.813271,
+   "medianaInsercao": 2.84899,
+   "impactos": 91633751,
+   "insercoes": 506244,
+   "linhas": [
+    {
+     "campanha": "Capital de Giro",
+     "familia": "dooh",
+     "meio": "MUB (mobiliário urbano)",
+     "veiculo": "Eletromidia",
+     "pracas": [
+      "Belém",
+      "São Paulo"
+     ],
+     "quantidade": 9553142,
+     "unidade": "impactos",
+     "investimento": 0,
+     "execucao": 281985.54,
+     "total": 281985.54,
+     "custoUnitario": 29.51757,
+     "status": "regular",
+     "motivo": "CPM de impactos de R$ 29,52 (mediana R$ 20,81)"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "dooh",
+     "meio": "DOOH (painéis)",
+     "veiculo": "NEOOH",
+     "pracas": [
+      "Brasília"
+     ],
+     "quantidade": 4,
+     "unidade": "periodos",
+     "investimento": 256751,
+     "execucao": 0,
+     "total": 256751,
+     "custoUnitario": 64187.75,
+     "status": "regular",
+     "motivo": "lançado como período de exibição: sem base de comparação"
+    },
+    {
+     "campanha": "Capital de Giro",
+     "familia": "dooh",
+     "meio": "DOOH aeroporto",
+     "veiculo": "Gol Mídia",
+     "pracas": [
+      "Altamira",
+      "Carajás",
+      "Cuiabá",
+      "Marabá"
+     ],
+     "quantidade": 115524,
+     "unidade": "insercoes",
+     "investimento": 0,
+     "execucao": 256017.65,
+     "total": 256017.65,
+     "custoUnitario": 2.216143,
+     "status": "regular",
+     "motivo": "custo por inserção de R$ 2,22 (mediana R$ 2,85)"
+    },
+    {
+     "campanha": "Capital de Giro",
+     "familia": "dooh",
+     "meio": "DOOH (painéis)",
+     "veiculo": "Bureau de Mídia",
+     "pracas": [
+      "AC",
+      "AP",
+      "PA",
+      "RO"
+     ],
+     "quantidade": 70800,
+     "unidade": "insercoes",
+     "investimento": 217071.34,
+     "execucao": 0,
+     "total": 217071.34,
+     "custoUnitario": 3.065979,
+     "status": "regular",
+     "motivo": "custo por inserção de R$ 3,07 (mediana R$ 2,85)"
+    },
+    {
+     "campanha": "Capital de Giro · Etapa 2",
+     "familia": "dooh",
+     "meio": "DOOH (painéis)",
+     "veiculo": "Bureau de Mídia",
+     "pracas": [
+      "Belém",
+      "Macapá",
+      "Porto Velho",
+      "Rio Branco"
+     ],
+     "quantidade": 54060,
+     "unidade": "insercoes",
+     "investimento": 190682.76,
+     "execucao": 0,
+     "total": 190682.76,
+     "custoUnitario": 3.527243,
+     "status": "regular",
+     "motivo": "custo por inserção de R$ 3,53 (mediana R$ 2,85)"
+    },
+    {
+     "campanha": "Capital de Giro",
+     "familia": "dooh",
+     "meio": "DOOH shopping",
+     "veiculo": "Helloo",
+     "pracas": [
+      "Manaus",
+      "São Luís",
+      "Cuiabá",
+      "Belém"
+     ],
+     "quantidade": 7082610,
+     "unidade": "impactos",
+     "investimento": 147412.28,
+     "execucao": 0,
+     "total": 147412.28,
+     "custoUnitario": 20.813271,
+     "status": "regular",
+     "motivo": "CPM de impactos de R$ 20,81 (mediana R$ 20,81)"
+    },
+    {
+     "campanha": "Capital de Giro",
+     "familia": "dooh",
+     "meio": "MUB (mobiliário urbano)",
+     "veiculo": "JCDecaux",
+     "pracas": [
+      "Belém"
+     ],
+     "quantidade": 51011064,
+     "unidade": "impactos",
+     "investimento": 0,
+     "execucao": 141708.13,
+     "total": 141708.13,
+     "custoUnitario": 2.777988,
+     "status": "destaque",
+     "motivo": "CPM de impactos de R$ 2,78 (mediana R$ 20,81)"
+    },
+    {
+     "campanha": "Capital de Giro",
+     "familia": "dooh",
+     "meio": "DOOH aeroporto",
+     "veiculo": "Kallas",
+     "pracas": [
+      "Belém",
+      "Boa Vista",
+      "Cuiabá",
+      "Macapá",
+      "Manaus",
+      "Palmas",
+      "Porto Velho",
+      "Rio Branco",
+      "Santarém",
+      "São Luís"
+     ],
+     "quantidade": 2733830,
+     "unidade": "impactos",
+     "investimento": 0,
+     "execucao": 136141.53,
+     "total": 136141.53,
+     "custoUnitario": 49.798828,
+     "status": "atencao",
+     "motivo": "CPM de impactos de R$ 49,80 (mediana R$ 20,81)"
+    },
+    {
+     "campanha": "Capital de Giro · Etapa 2",
+     "familia": "dooh",
+     "meio": "DOOH (painéis)",
+     "veiculo": "Aze Mídia",
+     "pracas": [
+      "Brasília",
+      "Manaus",
+      "Porto Velho"
+     ],
+     "quantidade": 38400,
+     "unidade": "insercoes",
+     "investimento": 123628.8,
+     "execucao": 0,
+     "total": 123628.8,
+     "custoUnitario": 3.2195,
+     "status": "regular",
+     "motivo": "custo por inserção de R$ 3,22 (mediana R$ 2,85)"
+    },
+    {
+     "campanha": "Círio 2026",
+     "familia": "dooh",
+     "meio": "DOOH (painéis)",
+     "veiculo": "Favela e Perifa",
+     "pracas": [
+      "Belém"
+     ],
+     "quantidade": 44,
+     "unidade": "faces",
+     "investimento": 95715.31,
+     "execucao": 0,
+     "total": 95715.31,
+     "custoUnitario": 2175.347955,
+     "status": "regular",
+     "motivo": "compra por faces: sem base de comparação"
+    },
+    {
+     "campanha": "Capital de Giro · Etapa 2",
+     "familia": "dooh",
+     "meio": "DOOH (painéis)",
+     "veiculo": "LedMe",
+     "pracas": [
+      "Brasília"
+     ],
+     "quantidade": 9900,
+     "unidade": "insercoes",
+     "investimento": 66527.75,
+     "execucao": 0,
+     "total": 66527.75,
+     "custoUnitario": 6.719975,
+     "status": "atencao",
+     "motivo": "custo por inserção de R$ 6,72 (mediana R$ 2,85)"
+    },
+    {
+     "campanha": "Capital de Giro · Etapa 2",
+     "familia": "dooh",
+     "meio": "DOOH (painéis)",
+     "veiculo": "We Super OOH",
+     "pracas": [
+      "Belém",
+      "Cuiaba",
+      "São Luis"
+     ],
+     "quantidade": 43200,
+     "unidade": "insercoes",
+     "investimento": 63240.84,
+     "execucao": 0,
+     "total": 63240.84,
+     "custoUnitario": 1.463908,
+     "status": "regular",
+     "motivo": "custo por inserção de R$ 1,46 (mediana R$ 2,85)"
+    },
+    {
+     "campanha": "Capital de Giro · Etapa 2",
+     "familia": "dooh",
+     "meio": "DOOH (painéis)",
+     "veiculo": "Majestic",
+     "pracas": [
+      "Brasília"
+     ],
+     "quantidade": 22440,
+     "unidade": "insercoes",
+     "investimento": 59062.08,
+     "execucao": 0,
+     "total": 59062.08,
+     "custoUnitario": 2.632,
+     "status": "regular",
+     "motivo": "custo por inserção de R$ 2,63 (mediana R$ 2,85)"
+    },
+    {
+     "campanha": "Capital de Giro · Etapa 2",
+     "familia": "dooh",
+     "meio": "DOOH (painéis)",
+     "veiculo": "Via Direta",
+     "pracas": [
+      "Manaus"
+     ],
+     "quantidade": 15960,
+     "unidade": "insercoes",
+     "investimento": 51485.86,
+     "execucao": 0,
+     "total": 51485.86,
+     "custoUnitario": 3.225931,
+     "status": "regular",
+     "motivo": "custo por inserção de R$ 3,23 (mediana R$ 2,85)"
+    },
+    {
+     "campanha": "Capital de Giro",
+     "familia": "dooh",
+     "meio": "DOOH shopping",
+     "veiculo": "Eletromidia",
+     "pracas": [
+      "Belém",
+      "Porto Velho"
+     ],
+     "quantidade": 3305306,
+     "unidade": "impactos",
+     "investimento": 49766.46,
+     "execucao": 0,
+     "total": 49766.46,
+     "custoUnitario": 15.056536,
+     "status": "regular",
+     "motivo": "CPM de impactos de R$ 15,06 (mediana R$ 20,81)"
+    },
+    {
+     "campanha": "Capital de Giro",
+     "familia": "dooh",
+     "meio": "DOOH (painéis)",
+     "veiculo": "We Super OOH",
+     "pracas": [
+      "MA",
+      "MT"
+     ],
+     "quantidade": 32400,
+     "unidade": "insercoes",
+     "investimento": 47430.63,
+     "execucao": 0,
+     "total": 47430.63,
+     "custoUnitario": 1.463908,
+     "status": "regular",
+     "motivo": "custo por inserção de R$ 1,46 (mediana R$ 2,85)"
+    },
+    {
+     "campanha": "Capital de Giro · Etapa 2",
+     "familia": "dooh",
+     "meio": "DOOH (painéis)",
+     "veiculo": "Doors Painéis",
+     "pracas": [
+      "Palmas"
+     ],
+     "quantidade": 12960,
+     "unidade": "insercoes",
+     "investimento": 42714.54,
+     "execucao": 0,
+     "total": 42714.54,
+     "custoUnitario": 3.295875,
+     "status": "regular",
+     "motivo": "custo por inserção de R$ 3,30 (mediana R$ 2,85)"
+    },
+    {
+     "campanha": "Capital de Giro",
+     "familia": "dooh",
+     "meio": "DOOH (painéis)",
+     "veiculo": "Doors Painéis",
+     "pracas": [
+      "TO"
+     ],
+     "quantidade": 17700,
+     "unidade": "insercoes",
+     "investimento": 41953.14,
+     "execucao": 0,
+     "total": 41953.14,
+     "custoUnitario": 2.370234,
+     "status": "regular",
+     "motivo": "custo por inserção de R$ 2,37 (mediana R$ 2,85)"
+    },
+    {
+     "campanha": "Capital de Giro",
+     "familia": "dooh",
+     "meio": "DOOH (painéis)",
+     "veiculo": "Via Direta",
+     "pracas": [
+      "AM"
+     ],
+     "quantidade": 17700,
+     "unidade": "insercoes",
+     "investimento": 41808.48,
+     "execucao": 0,
+     "total": 41808.48,
+     "custoUnitario": 2.362061,
+     "status": "regular",
+     "motivo": "custo por inserção de R$ 2,36 (mediana R$ 2,85)"
+    },
+    {
+     "campanha": "Capital de Giro",
+     "familia": "dooh",
+     "meio": "DOOH (painéis)",
+     "veiculo": "LedMe",
+     "pracas": [
+      "DF"
+     ],
+     "quantidade": 8100,
+     "unidade": "insercoes",
+     "investimento": 0,
+     "execucao": 39916.65,
+     "total": 39916.65,
+     "custoUnitario": 4.927981,
+     "status": "regular",
+     "motivo": "custo por inserção de R$ 4,93 (mediana R$ 2,85)"
+    },
+    {
+     "campanha": "Capital de Giro",
+     "familia": "dooh",
+     "meio": "DOOH (painéis)",
+     "veiculo": "UltraOOH",
+     "pracas": [
+      "PA"
+     ],
+     "quantidade": 32400,
+     "unidade": "insercoes",
+     "investimento": 0,
+     "execucao": 34163.36,
+     "total": 34163.36,
+     "custoUnitario": 1.054425,
+     "status": "destaque",
+     "motivo": "custo por inserção de R$ 1,05 (mediana R$ 2,85)"
+    },
+    {
+     "campanha": "Capital de Giro",
+     "familia": "dooh",
+     "meio": "DOOH (painéis)",
+     "veiculo": "Aze Mídia",
+     "pracas": [
+      "DF"
+     ],
+     "quantidade": 9900,
+     "unidade": "insercoes",
+     "investimento": 33501.6,
+     "execucao": 0,
+     "total": 33501.6,
+     "custoUnitario": 3.384,
+     "status": "regular",
+     "motivo": "custo por inserção de R$ 3,38 (mediana R$ 2,85)"
+    },
+    {
+     "campanha": "Capital de Giro",
+     "familia": "dooh",
+     "meio": "DOOH (painéis)",
+     "veiculo": "Majestic",
+     "pracas": [
+      "DF"
+     ],
+     "quantidade": 4500,
+     "unidade": "insercoes",
+     "investimento": 11844,
+     "execucao": 0,
+     "total": 11844,
+     "custoUnitario": 2.632,
+     "status": "regular",
+     "motivo": "custo por inserção de R$ 2,63 (mediana R$ 2,85)"
+    },
+    {
+     "campanha": "Capital de Giro",
+     "familia": "dooh",
+     "meio": "DOOH aeroporto",
+     "veiculo": "NEOOH",
+     "pracas": [
+      "Brasilia"
+     ],
+     "quantidade": 17947799,
+     "unidade": "impactos",
+     "investimento": 0,
+     "execucao": 0,
+     "total": 0,
+     "custoUnitario": null,
+     "status": "sem-valor",
+     "motivo": "sem valor lançado na planilha"
+    },
+    {
+     "campanha": "Custeio Agrícola",
+     "familia": "dooh",
+     "meio": "DOOH (painéis)",
+     "veiculo": "Legacy",
+     "pracas": [
+      "Manaus",
+      "Porto Velho",
+      "Palmas",
+      "Boa Vista",
+      "Rio Branco",
+      "Macapá"
+     ],
+     "quantidade": 300,
+     "unidade": "insercoes",
+     "investimento": 0,
+     "execucao": 0,
+     "total": 0,
+     "custoUnitario": null,
+     "status": "sem-valor",
+     "motivo": "sem valor lançado na planilha"
+    }
+   ]
+  }
+ },
+ "trafego": {
+  "sessoes": 1076808,
+  "visualizacoes": 1764781,
+  "novosUsuarios": 1139525,
+  "sessoesEngajadas": 716768,
+  "taxaEngajamento": 0.411945,
+  "duracaoMedia": 138.433805,
+  "conversoes": 1858,
+  "sessoesPagas": 369152,
+  "participacaoPaga": 0.342821,
+  "porOrigem": [
+   {
+    "grupo": "Mídia paga",
+    "sessoes": 369152
+   },
+   {
+    "grupo": "Busca orgânica",
+    "sessoes": 347595
+   },
+   {
+    "grupo": "Direto",
+    "sessoes": 295362
+   },
+   {
+    "grupo": "Referência",
+    "sessoes": 47374
+   },
+   {
+    "grupo": "Outros não pagos",
+    "sessoes": 17325
+   }
+  ],
+  "porCanal": [
+   {
+    "canal": "Google Ads",
+    "sessoes": 188866,
+    "investimento": 520667.23,
+    "custoSessao": 2.756808,
+    "principais": [
+     {
+      "nome": "Google Ads",
+      "sessoes": 188866
+     }
+    ]
+   },
+   {
+    "canal": "Meta",
+    "sessoes": 79866,
+    "investimento": 623072.29,
+    "custoSessao": 7.801471,
+    "principais": [
+     {
+      "nome": "Meta",
+      "sessoes": 79866
+     }
+    ]
+   },
+   {
+    "canal": "Programática e áudio",
+    "sessoes": 40093,
+    "investimento": 1007103.71,
+    "custoSessao": 25.119191,
+    "principais": [
+     {
+      "nome": "Mídia Minds",
+      "sessoes": 28373
+     },
+     {
+      "nome": "Alright",
+      "sessoes": 4608
+     },
+     {
+      "nome": "Zap Media",
+      "sessoes": 3385
+     },
+     {
+      "nome": "GO ON",
+      "sessoes": 2789
+     },
+     {
+      "nome": "IDEAL",
+      "sessoes": 817
+     },
+     {
+      "nome": "Spotify",
+      "sessoes": 121
+     }
+    ]
+   },
+   {
+    "canal": "Portais",
+    "sessoes": 20155,
+    "investimento": 2032521.6,
+    "custoSessao": 100.844535,
+    "principais": [
+     {
+      "nome": "O Liberal",
+      "sessoes": 4254
+     },
+     {
+      "nome": "Exame",
+      "sessoes": 3958
+     },
+     {
+      "nome": "InfoMoney",
+      "sessoes": 2564
+     },
+     {
+      "nome": "Metrópoles",
+      "sessoes": 1235
+     },
+     {
+      "nome": "UOL",
+      "sessoes": 1200
+     },
+     {
+      "nome": "Globo.com",
+      "sessoes": 1070
+     }
+    ]
+   },
+   {
+    "canal": "Outros parceiros",
+    "sessoes": 4636,
+    "investimento": null,
+    "custoSessao": null,
+    "principais": [
+     {
+      "nome": "Serasa",
+      "sessoes": 2955
+     },
+     {
+      "nome": "Eleven",
+      "sessoes": 1239
+     },
+     {
+      "nome": "Times Brasil",
+      "sessoes": 148
+     },
+     {
+      "nome": "Organico",
+      "sessoes": 66
+     },
+     {
+      "nome": "Aeroporto",
+      "sessoes": 43
+     },
+     {
+      "nome": "Chatgpt",
+      "sessoes": 24
+     }
+    ]
+   },
+   {
+    "canal": "Sem origem identificada",
+    "sessoes": 214,
+    "investimento": null,
+    "custoSessao": null,
+    "principais": [
+     {
+      "nome": "Sem Origem",
+      "sessoes": 214
+     }
+    ]
+   },
+   {
+    "canal": "TikTok",
+    "sessoes": 37,
+    "investimento": null,
+    "custoSessao": null,
+    "principais": [
+     {
+      "nome": "Tiktok",
+      "sessoes": 37
+     }
+    ]
+   },
+   {
+    "canal": "LinkedIn",
+    "sessoes": 7,
+    "investimento": 26547.3,
+    "custoSessao": 3792.471429,
+    "principais": [
+     {
+      "nome": "Linkedin",
+      "sessoes": 7
+     }
+    ]
+   },
+   {
+    "canal": "Campanhas de 2025 (janeiro)",
+    "sessoes": 35278,
+    "investimento": null,
+    "custoSessao": null,
+    "principais": []
+   }
+  ],
+  "custoPorSessaoVeiculos": [
+   {
+    "nome": "Mídia Minds",
+    "sessoes": 28373,
+    "investimento": 186496.94,
+    "custoSessao": 6.573043
+   },
+   {
+    "nome": "Exame",
+    "sessoes": 3958,
+    "investimento": 97666,
+    "custoSessao": 24.675594
+   },
+   {
+    "nome": "A Crítica",
+    "sessoes": 303,
+    "investimento": 9475.2,
+    "custoSessao": 31.271287
+   },
+   {
+    "nome": "Olhar Direto",
+    "sessoes": 216,
+    "investimento": 7896,
+    "custoSessao": 36.555556
+   },
+   {
+    "nome": "InfoMoney",
+    "sessoes": 2564,
+    "investimento": 94000,
+    "custoSessao": 36.661466
+   },
+   {
+    "nome": "Alright",
+    "sessoes": 4608,
+    "investimento": 180341.71,
+    "custoSessao": 39.136656
+   },
+   {
+    "nome": "Zap Media",
+    "sessoes": 3381,
+    "investimento": 150940.5,
+    "custoSessao": 44.643744
+   },
+   {
+    "nome": "GO ON",
+    "sessoes": 2769,
+    "investimento": 124394.9,
+    "custoSessao": 44.924124
+   },
+   {
+    "nome": "O Liberal",
+    "sessoes": 4254,
+    "investimento": 194194.98,
+    "custoSessao": 45.649972
+   },
+   {
+    "nome": "Rondônia ao Vivo",
+    "sessoes": 298,
+    "investimento": 17465.52,
+    "custoSessao": 58.609128
+   },
+   {
+    "nome": "Folha de Boa Vista",
+    "sessoes": 140,
+    "investimento": 9760.96,
+    "custoSessao": 69.721143
+   },
+   {
+    "nome": "Metrópoles",
+    "sessoes": 1235,
+    "investimento": 94000.04,
+    "custoSessao": 76.113393
+   },
+   {
+    "nome": "Repórter MT",
+    "sessoes": 153,
+    "investimento": 12823.48,
+    "custoSessao": 83.813595
+   },
+   {
+    "nome": "UOL",
+    "sessoes": 1200,
+    "investimento": 103400,
+    "custoSessao": 86.166667
+   },
+   {
+    "nome": "News Rondônia",
+    "sessoes": 142,
+    "investimento": 12408,
+    "custoSessao": 87.380282
+   },
+   {
+    "nome": "Globo.com",
+    "sessoes": 1070,
+    "investimento": 94000,
+    "custoSessao": 87.850467
+   },
+   {
+    "nome": "ContilNet",
+    "sessoes": 99,
+    "investimento": 9409.4,
+    "custoSessao": 95.044444
+   },
+   {
+    "nome": "R7",
+    "sessoes": 984,
+    "investimento": 94000,
+    "custoSessao": 95.528455
+   },
+   {
+    "nome": "Estadão",
+    "sessoes": 768,
+    "investimento": 94397.06,
+    "custoSessao": 122.912839
+   },
+   {
+    "nome": "Imirante",
+    "sessoes": 105,
+    "investimento": 13048.72,
+    "custoSessao": 124.273524
+   },
+   {
+    "nome": "O Imparcial (MA)",
+    "sessoes": 91,
+    "investimento": 12791.52,
+    "custoSessao": 140.566154
+   },
+   {
+    "nome": "Terra",
+    "sessoes": 616,
+    "investimento": 94294.11,
+    "custoSessao": 153.074854
+   },
+   {
+    "nome": "O Pequeno",
+    "sessoes": 71,
+    "investimento": 11129.6,
+    "custoSessao": 156.75493
+   },
+   {
+    "nome": "Amapá Digital",
+    "sessoes": 19,
+    "investimento": 3008.16,
+    "custoSessao": 158.324211
+   },
+   {
+    "nome": "BNC Amazonas",
+    "sessoes": 56,
+    "investimento": 9833.2,
+    "custoSessao": 175.592857
+   },
+   {
+    "nome": "CNN Brasil",
+    "sessoes": 507,
+    "investimento": 94000.01,
+    "custoSessao": 185.404359
+   },
+   {
+    "nome": "O Globo",
+    "sessoes": 339,
+    "investimento": 94353.49,
+    "custoSessao": 278.328879
+   },
+   {
+    "nome": "Veja",
+    "sessoes": 328,
+    "investimento": 93999.96,
+    "custoSessao": 286.585244
+   },
+   {
+    "nome": "D24AM",
+    "sessoes": 27,
+    "investimento": 9023.76,
+    "custoSessao": 334.213333
+   },
+   {
+    "nome": "Gazeta do Cerrado",
+    "sessoes": 58,
+    "investimento": 19447.16,
+    "custoSessao": 335.295862
+   },
+   {
+    "nome": "IDEAL",
+    "sessoes": 817,
+    "investimento": 299999.16,
+    "custoSessao": 367.196034
+   },
+   {
+    "nome": "MidiaNews",
+    "sessoes": 43,
+    "investimento": 21121.8,
+    "custoSessao": 491.204651
+   },
+   {
+    "nome": "Spotify",
+    "sessoes": 121,
+    "investimento": 64930.5,
+    "custoSessao": 536.615702
+   },
+   {
+    "nome": "Valor Econômico",
+    "sessoes": 163,
+    "investimento": 94715.39,
+    "custoSessao": 581.076012
+   },
+   {
+    "nome": "Folha de S.Paulo",
+    "sessoes": 72,
+    "investimento": 97887.12,
+    "custoSessao": 1359.543333
+   },
+   {
+    "nome": "Conexão Tocantins",
+    "sessoes": 4,
+    "investimento": 11280,
+    "custoSessao": 2820
+   },
+   {
+    "nome": "DOL (Diário do Pará)",
+    "sessoes": 57,
+    "investimento": 233882.88,
+    "custoSessao": 4103.208421
+   },
+   {
+    "nome": "Brasil na Ponta",
+    "sessoes": 16,
+    "investimento": 65800,
+    "custoSessao": 4112.5
+   }
+  ]
+ },
+ "campanhas": [
+  {
+   "nome": "Capital de Giro",
+   "agencia": "Cálix",
+   "periodo": {
+    "inicio": "2026-04-06",
+    "fim": "2026-10-31"
+   },
+   "investimentoDigital": 190314.87,
+   "investimentoOffline": 1762309.04,
+   "impressoesRedes": 9191883,
+   "impressoesAdServer": 76062296,
+   "leads": 40549,
+   "cpl": 4.693454,
+   "meios": [
+    "Redes",
+    "Google",
+    "Portais",
+    "Programática",
+    "TV aberta",
+    "DOOH",
+    "MUB",
+    "Aeroportos"
+   ]
+  },
+  {
+   "nome": "Capital de Giro · Etapa 2",
+   "agencia": "Cálix",
+   "periodo": {
+    "inicio": "2026-08-18",
+    "fim": "2026-10-31"
+   },
+   "investimentoDigital": 124450.83,
+   "investimentoPlano": 1084988.78,
+   "investimentoOffline": 691342.63,
+   "impressoesRedes": 2904655,
+   "impressoesAdServer": null,
+   "leads": 14046,
+   "cpl": 8.860233,
+   "meios": [
+    "Google",
+    "Meta",
+    "LinkedIn",
+    "GO ON",
+    "Portais regionais",
+    "DOOH",
+    "TV fechada"
+   ]
+  },
+  {
+   "nome": "Custeio Agrícola",
+   "agencia": "Escala",
+   "periodo": {
+    "inicio": "2026-05-12",
+    "fim": "2026-10-02"
+   },
+   "investimentoDigital": 429220.55,
+   "investimentoOffline": 1333727.56,
+   "impressoesRedes": 25645297,
+   "impressoesAdServer": 60645736,
+   "leads": 28287,
+   "cpl": 15.173774,
+   "meios": [
+    "Google PMax",
+    "Meta",
+    "YouTube",
+    "Portais",
+    "Programática e áudio",
+    "TV",
+    "Rádio",
+    "DOOH"
+   ]
+  },
+  {
+   "nome": "Círio 2026",
+   "agencia": "Escala",
+   "periodo": {
+    "inicio": "2026-09-23",
+    "fim": "2026-10-18"
+   },
+   "investimentoDigital": 31387.77,
+   "investimentoPlano": 379999.55,
+   "investimentoOffline": 254733.98,
+   "impressoesRedes": 8007608,
+   "views": 2960385,
+   "completos": 682315,
+   "vtr": 0.230482,
+   "leads": null,
+   "cpl": null,
+   "meios": [
+    "Meta",
+    "YouTube",
+    "IDEAL",
+    "Zoox",
+    "TV aberta",
+    "DOOH"
+   ]
+  },
+  {
+   "nome": "Centro Cultural (CCBA)",
+   "agencia": "—",
+   "periodo": null,
+   "investimentoDigital": 89654.03,
+   "impressoesRedes": 24468801,
+   "cpm": 3.664014,
+   "ctr": 0.004387,
+   "vtr": 0.013634,
+   "leads": null,
+   "cpl": null,
+   "meios": [
+    "Meta"
+   ]
+  },
+  {
+   "nome": "Always On",
+   "agencia": "Cálix",
+   "periodo": null,
+   "investimentoDigital": 203141.08,
+   "impressoesRedes": 36275821,
+   "cpm": 5.599903,
+   "ctr": 0.004179,
+   "vtr": 0.015696,
+   "leads": null,
+   "cpl": null,
+   "meios": [
+    "Meta",
+    "LinkedIn"
+   ]
+  }
+ ],
+ "sintese": {
+  "destaques": [
+   {
+    "meio": "Redes sociais",
+    "nome": "Meta",
+    "motivo": "melhorou em relação a 2025: CPM caiu 24% na compra CPM, CPC caiu 11% na compra CPC e custo por engajamento subiu 68% na compra CPE",
+    "investimento": 623072.29
+   },
+   {
+    "meio": "DOOH e OOH",
+    "nome": "JCDecaux · MUB (mobiliário urbano)",
+    "motivo": "CPM de impactos de R$ 2,78 (mediana R$ 20,81)",
+    "investimento": 141708.13
+   },
+   {
+    "meio": "Portais nacionais",
+    "nome": "UOL",
+    "motivo": "CPM efetivo de R$ 8,81, abaixo da mediana do grupo (R$ 28,68) e viewability de 93% (benchmark 80%)",
+    "investimento": 103400
+   },
+   {
+    "meio": "Portais nacionais",
+    "nome": "PEGN",
+    "motivo": "CPM efetivo de R$ 7,88, abaixo da mediana do grupo (R$ 28,68) e CTR de 0,25% (benchmark 0,16%)",
+    "investimento": 94000
+   },
+   {
+    "meio": "Portais nacionais",
+    "nome": "R7",
+    "motivo": "CPM efetivo de R$ 13,03, abaixo da mediana do grupo (R$ 28,68) e CTR de 0,20% (benchmark 0,16%)",
+    "investimento": 94000
+   },
+   {
+    "meio": "Portais nacionais",
+    "nome": "Veja",
+    "motivo": "viewability de 88% (benchmark 80%) e CTR de 0,20% (benchmark 0,16%)",
+    "investimento": 93999.96
+   },
+   {
+    "meio": "Programática e áudio",
+    "nome": "Deezer · Custeio Agrícola",
+    "motivo": "CPM efetivo de R$ 7,62, abaixo da mediana do grupo (R$ 16,84) e 85% das peças ouvidas ou vistas até o fim",
+    "investimento": 46060
+   },
+   {
+    "meio": "DOOH e OOH",
+    "nome": "UltraOOH · DOOH (painéis)",
+    "motivo": "custo por inserção de R$ 1,05 (mediana R$ 2,85)",
+    "investimento": 34163.36
+   },
+   {
+    "meio": "Portais regionais",
+    "nome": "MidiaNews",
+    "motivo": "CPM efetivo de R$ 16,45, abaixo da mediana do grupo (R$ 19,53) e viewability de 28% (benchmark 21%)",
+    "investimento": 21121.8
+   },
+   {
+    "meio": "Portais regionais",
+    "nome": "O Imparcial (MA)",
+    "motivo": "CPM efetivo de R$ 17,48, abaixo da mediana do grupo (R$ 19,53) e viewability de 66% (benchmark 21%)",
+    "investimento": 12791.52
+   }
+  ],
+  "atencao": [
+   {
+    "meio": "Programática e áudio",
+    "nome": "IDEAL · Custeio Agrícola · 2ª fase",
+    "motivo": "CPM efetivo de R$ 44,11, 2,6× a mediana do grupo (R$ 16,84) e CTR de 0,04% (benchmark 0,14%)",
+    "investimento": 299999.16
+   },
+   {
+    "meio": "Portais nacionais",
+    "nome": "DOL (Diário do Pará)",
+    "motivo": "65 dias com entrega para 177 diárias contratadas e CPM efetivo de R$ 303, 10,6× a mediana do grupo (R$ 28,68)",
+    "investimento": 233882.88
+   },
+   {
+    "meio": "Programática e áudio",
+    "nome": "Uber",
+    "motivo": "R$ 199.938 sem nenhum relatório de entrega",
+    "investimento": 199937.98
+   },
+   {
+    "meio": "Portais nacionais",
+    "nome": "O Liberal",
+    "motivo": "viewability de 43% (benchmark 80%) e CTR de 0,03% (benchmark 0,16%)",
+    "investimento": 194194.98
+   },
+   {
+    "meio": "Programática e áudio",
+    "nome": "Zap Media · Custeio Agrícola",
+    "motivo": "19.053 cliques de 32.115 contratados (59%) e CPC efetivo de R$ 7,92 contra R$ 4,70 contratado",
+    "investimento": 150940.5
+   },
+   {
+    "meio": "DOOH e OOH",
+    "nome": "Kallas · DOOH aeroporto",
+    "motivo": "CPM de impactos de R$ 49,80 (mediana R$ 20,81)",
+    "investimento": 136141.53
+   },
+   {
+    "meio": "Portais nacionais",
+    "nome": "Valor Econômico",
+    "motivo": "CPM efetivo de R$ 81,52, 2,8× a mediana do grupo (R$ 28,68) e CTR de 0,07% (benchmark 0,16%)",
+    "investimento": 94715.39
+   },
+   {
+    "meio": "Portais nacionais",
+    "nome": "O Globo",
+    "motivo": "CPM efetivo de R$ 62,12, 2,2× a mediana do grupo (R$ 28,68) e CTR de 0,06% (benchmark 0,16%)",
+    "investimento": 94353.49
+   },
+   {
+    "meio": "Portais nacionais",
+    "nome": "Globo.com",
+    "motivo": "entregou 62% das impressões contratadas e CTR de 0,08% (benchmark 0,16%)",
+    "investimento": 94000
+   },
+   {
+    "meio": "DOOH e OOH",
+    "nome": "LedMe · DOOH (painéis)",
+    "motivo": "custo por inserção de R$ 6,72 (mediana R$ 2,85)",
+    "investimento": 66527.75
+   },
+   {
+    "meio": "Portais regionais",
+    "nome": "Imirante",
+    "motivo": "CPM efetivo de R$ 61,67, 3,2× a mediana do grupo (R$ 19,53)",
+    "investimento": 13048.72
+   },
+   {
+    "meio": "Portais regionais",
+    "nome": "News Rondônia",
+    "motivo": "viewability de 8% (benchmark 21%) e CTR de 0,01% (benchmark 0,14%)",
+    "investimento": 12408
+   },
+   {
+    "meio": "Portais regionais",
+    "nome": "Conexão Tocantins",
+    "motivo": "viewability de 8% (benchmark 21%) e CTR de 0,01% (benchmark 0,14%)",
+    "investimento": 11280
+   },
+   {
+    "meio": "Portais regionais",
+    "nome": "Diário da Amazônia",
+    "motivo": "CPM efetivo de R$ 66,57, 3,4× a mediana do grupo (R$ 19,53) e CTR de 0,05% (benchmark 0,14%)",
+    "investimento": 10152
+   },
+   {
+    "meio": "Portais regionais",
+    "nome": "BNC Amazonas",
+    "motivo": "CPM efetivo de R$ 127, 6,5× a mediana do grupo (R$ 19,53)",
+    "investimento": 9833.2
+   },
+   {
+    "meio": "Portais regionais",
+    "nome": "D24AM",
+    "motivo": "viewability de 11% (benchmark 21%) e CTR de 0,03% (benchmark 0,14%)",
+    "investimento": 9023.76
+   },
+   {
+    "meio": "Portais regionais",
+    "nome": "Gazeta Digital",
+    "motivo": "praticamente não veiculou (8 impressões medidas)",
+    "investimento": 3856.08
+   },
+   {
+    "meio": "Portais regionais",
+    "nome": "Roma News",
+    "motivo": "20 dias com entrega para 30 diárias contratadas",
+    "investimento": 0
+   },
+   {
+    "meio": "Programática e áudio",
+    "nome": "Zap Media · Capital de Giro",
+    "motivo": "20.243 cliques reportados para 2 sessões no GA4",
+    "investimento": 0
+   }
+  ]
+ }
+}
