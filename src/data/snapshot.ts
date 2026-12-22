@@ -7,7 +7,149 @@
  */
 import bruto from './snapshot.json'
 
-export type Status = 'destaque' | 'regular' | 'atencao' | 'sem-medicao' | 'pendente'
+export type Status = 'destaque' | 'regular' | 'atencao' | 'sem-medicao' | 'pendente' | 'em-veiculacao'
+
+/** O que o deck recomenda fazer com o veículo (o rótulo do selo é editável). */
+export type Recomendacao = 'continuar' | 'avaliar' | 'nao-recomendado' | 'solicitar-metricas' | 'aguardando-dados' | 'em-veiculacao'
+
+export type MeioId = 'internet' | 'exterior' | 'tv' | 'impressos' | 'radio'
+
+/** Número de um cartão; `tipo` decide a formatação. */
+export interface Kpi {
+  rotulo: string
+  valor: number | null
+  tipo: 'qtd' | 'brl' | 'pct' | 'pct2'
+}
+
+export interface CampanhaBase {
+  chave: string
+  nome: string
+  investimento: number
+  agencias: string[]
+  meios: MeioId[]
+  rubrica: string
+  inicio: string | null
+  fim: string | null
+  pis: number
+  emVeiculacao: boolean
+}
+
+export interface Financeiro {
+  fonte: string
+  erro: string | null
+  /** AÇÕES MÍDIA do controle (valor 94%) */
+  aprovado: number
+  /** PIs de 2026 na base consolidada, sem o saldo de 2025 (valor desembolso) */
+  investido: number
+  saldo: number
+  executadoControle: number
+  emConstrucaoControle: number
+  emVeiculacao: number
+  campanhasEmVeiculacao: { nome: string; investimento: number; fim: string | null }[]
+  projetos: number
+  projetosOnline: number
+  projetosOffline: number
+  pis: number
+  veiculos: number
+  porAgencia: { agencia: string; aprovado: number; investido: number; saldo: number }[]
+  porRubrica: { rubrica: string; investimento: number }[]
+  saldoPorAcao: { acao: string; agencia: string; aprovado: number; executado: number; saldo: number }[]
+  saldo2025: { campanha: string; investimento: number }[]
+  saldo2025Total: number
+  campanhas: CampanhaBase[]
+}
+
+/** Uma barra de gráfico. `valor` na unidade do gráfico; em 'variacao', de −1 (pior) a 1 (melhor). */
+export interface LinhaGrafico {
+  rotulo: string
+  valor: number
+  /** texto no fim da barra; sem ele, o valor formatado */
+  texto?: string
+  /** complemento do rótulo, em letra menor */
+  detalhe?: string
+  /** bom/ruim = cor de status; neutro = o veículo sem status; fraco = contexto (pares) */
+  tom: 'bom' | 'ruim' | 'neutro' | 'fraco'
+  /** a barra do próprio veículo, entre os pares */
+  proprio?: boolean
+}
+
+export interface Grafico {
+  titulo: string
+  /** barras a partir do zero, ou variação em torno do zero (pior ← → melhor) */
+  tipo: 'barras' | 'variacao'
+  unidade: 'brl' | 'qtd' | 'pct'
+  linhas: LinhaGrafico[]
+  /** linha tracejada de referência (mediana, benchmark) */
+  referencia?: { rotulo: string; valor: number } | null
+  nota?: string
+}
+
+/** Sinal da avaliação em forma de dado (o texto da leitura sai dos mesmos números). */
+export interface Sinal {
+  lado: 'pos' | 'neg' | 'neutro'
+  kpi: string
+  rotulo?: string
+  valor: number | null
+  referencia: number | null
+  curto: string
+}
+
+export interface Veiculo {
+  id: string
+  chave: string
+  nome: string
+  meio: MeioId
+  meioRotulo: string
+  investimento: number
+  /** parte da PI com entrega medida em alguma fonte */
+  investimentoMedido: number
+  /** investimentoMedido ÷ (investimento − em veiculação) */
+  cobertura: number
+  emVeiculacao: number
+  campanhas: { nome: string; investimento: number; emVeiculacao: boolean }[]
+  agencias: string[]
+  periodo: { inicio: string | null; fim: string | null }
+  fonte: 'AdServer' | 'Plataforma' | 'Plano de mídia' | null
+  kpis: Kpi[]
+  status: Status
+  grave: boolean
+  motivos: string[]
+  texto: string
+  recomendacao: Recomendacao
+  /** cartão próprio na seção "Por veículo" */
+  noDeck: boolean
+  sinais: Sinal[]
+  grafico: Grafico | null
+  /** só em atenção: o ponto principal e o que pedir na renovação */
+  revisao: { ponto: string; pedir: string } | null
+}
+
+export interface Meio {
+  id: MeioId
+  rotulo: string
+  investimento: number
+  participacao: number
+  veiculos: number
+  campanhas: number
+  medido: number
+  cobertura: number
+  emVeiculacao: number
+  entrega: Kpi[]
+  contagem: { destaque: number; regular: number; atencao: number; semMedicao: number; pendente: number; emVeiculacao: number }
+  principais: { id: string; nome: string; investimento: number; status: Status | null }[]
+  outros: number
+  /** investimento por campanha */
+  grafico: Grafico
+  texto: string
+}
+
+export interface ItemDestaque {
+  id: string
+  titulo: string
+  texto: string
+  valor: number | null
+  grafico?: Grafico | null
+}
 
 export interface Contrato {
   tipo: 'CPM' | 'CPV' | 'CPC' | 'DIARIA' | string
@@ -165,6 +307,12 @@ export interface Snapshot {
   fontes: { nome: string; estado: 'ok' | 'cache' | 'erro'; detalhe: string }[]
   avisos: string[]
   lacunas: { tema: string; texto: string }[]
+  financeiro: Financeiro
+  resultados: { id: string; rotulo: string; valor: number; nota: string }[]
+  positivos: ItemDestaque[]
+  alertas: ItemDestaque[]
+  meios: Meio[]
+  veiculos: Veiculo[]
   investimento: {
     total: number
     executado: number

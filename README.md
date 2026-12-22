@@ -1,8 +1,25 @@
 # Mídias contratadas em 2026 | Banco da Amazônia
 
-Deck web (19 slides) que avalia, por meio e por veículo, se cada mídia contratada
-em 2026 entregou o que custou. Usa só fontes que o dashboard do Núcleo de Mídia
-já lê: planilhas, AdServer, GA4 e RD Station.
+Deck web (33 slides) que cruza o investimento de 2026 com a execução e avalia,
+por meio e por veículo, se cada mídia contratada entregou o que custou. O
+investimento vem da base consolidada Cálix + Escala (xlsx na raiz do projeto);
+a entrega, das fontes que o dashboard do Núcleo de Mídia já lê: planilhas,
+AdServer, GA4 e RD Station.
+
+A sequência segue o deck de 2025, mais curta e direta:
+
+1. capa;
+2. o ano em três números (projetos, investido, saldo);
+3. saldo por agência e por ação;
+4. investimento por meio;
+5. resultados gerais;
+6. resultados positivos (dois por slide) e alerta dos veículos em atenção;
+7. divisor "Por meio" e um slide por meio (internet, mídia exterior, TV, jornal
+   e revista, rádio);
+8. divisor "Por veículo" e dois veículos por slide, cada um com leitura e
+   recomendação;
+9. próximos passos (rever os veículos em atenção, fechar o Fim de Ano);
+10. obrigado.
 
 A casca (navegação, PDF, grade de slides, identidade visual) veio da
 apresentação COPAC.
@@ -37,14 +54,15 @@ API 00px exige um proxy, então `scripts/extrair-dados.mjs` faz tudo uma vez:
 4. grava o JSON.
 
 O deck só desenha o JSON. Se uma fonte falhar, a extração usa o último cache e
-avisa. Se não houver cache, a fonte entra como lacuna no slide "Limites desta
-leitura" e a pílula de status fica vermelha.
+avisa. Se não houver cache, a fonte aparece na nota do slide "Próximos passos"
+e a pílula de status fica vermelha.
 
 **Para atualizar os números:** rode `npm run dados` e recarregue o deck.
 
 Ao fim, a extração imprime uma conferência contra valores conhecidos do
 dashboard: off-line do Custeio, plano da Etapa 2, sessões GA4 e totais de
-portais. Leia-a antes de apresentar.
+portais. Também imprime o bloco "Base consolidada", com investido, saldo,
+meios e veículos. Leia a conferência antes de apresentar.
 
 ## Fontes
 
@@ -53,7 +71,8 @@ IDs estão em `scripts/fontes.mjs`.
 
 | Fonte | Para quê |
 |---|---|
-| Controle de investimentos (AÇÕES MÍDIA, RESUMO, PROJETOS) | aprovado, executado, investimento dos portais |
+| Base consolidada Cálix + Escala (xlsx local, aba Base Detalhada) | investimento de 2026 por PI, meio, veículo e campanha |
+| Controle de investimentos (AÇÕES MÍDIA, RESUMO, PROJETOS) | aprovado e executado por ação, saldo |
 | Base · Consolidado / Plano / AdServer 2025 | redes 2025×2026, benchmark de portais |
 | GA4 (origem/mídia, consolidado, eventos) | sessões pagas e custo por sessão |
 | Capital de Giro, Etapa 2, Custeio, Círio | consolidado de redes, leads, plano e off-line |
@@ -69,6 +88,62 @@ A extração **não** lê a aba de formulários de leads, que tem dados pessoais
 deck usa só contagens.
 
 ## Regras de leitura
+
+### Investimento e execução
+
+- **Investido**: valor desembolso das PIs de 2026 na base consolidada. A
+  extração confere o total com R$ 14.795.612.
+- **Fora da conta**: o saldo de 2025 veiculado entre janeiro e março (PROJETOS
+  O LIBERAL 2025, PORTAIS REGIONAIS / PROJETO PORTAIS REGIONAIS, LIBTALKS).
+- **Saldo**: aprovado no controle (valor 94%) menos o investido.
+- **Em veiculação**: campanha que termina depois da data dos dados e começou
+  há no máximo 45 dias (hoje, Fim de Ano · Manifesto). Entra no investido, mas
+  não na avaliação.
+- **Veículo**: em TV, rádio e jornal, o grupo comercial; em internet e mídia
+  exterior, o próprio veículo. O cruzamento com a entrega é pelo veículo.
+- **Cobertura**: parte da PI fora do Fim de Ano com entrega medida.
+
+### Recomendação por veículo
+
+| Status | Recomendação |
+|---|---|
+| Destaque | Recomendado continuar |
+| No esperado | Avaliar |
+| Atenção | Não recomendado |
+| Sem medição | Necessário solicitar métricas |
+
+- **Recomendado continuar** só sai com pelo menos metade da PI medida. Abaixo
+  disso, um destaque vira "Avaliar".
+- **Com menos de 1/4 da PI medida**, a recomendação é solicitar métricas.
+- **Plataformas** (Meta, Google, LinkedIn): abaixo de 50% de gasto reportado
+  sobre a PI, ficam sem medição. Acima disso, o veredito vem da comparação com
+  2025.
+- **Cartão próprio no deck**: veículos com PI de R$ 140 mil ou mais, fora os
+  que estão só em veiculação. A rádio é lida no slide do meio.
+
+### Gráficos
+
+Cada gráfico sai dos mesmos números da leitura (`sinais` e `grafico` no
+snapshot, montados em `extrair-dados.mjs`). O componente que desenha é
+`src/slides/Grafico.tsx`.
+
+| Onde | Gráfico |
+|---|---|
+| Portais e programática | CPM efetivo do veículo entre os maiores pares do grupo, com a mediana tracejada |
+| Mídia exterior | Custo por impacto ou por inserção entre quem compra na mesma unidade, com a mediana |
+| TV | Custo médio por inserção entre os canais, com a mediana |
+| Plataformas | Variação de cada KPI em relação a 2025 (pior ← → melhor) |
+| Sem medição | PI por campanha, ou PI × entrega medida |
+| Positivos | Variação da Meta, leads por campanha, quanto o CPM ficou abaixo da mediana |
+| Alerta | PI de cada veículo em atenção e o ponto principal |
+| Próximos passos | Ponto principal e o que pedir na renovação; Fim de Ano em veiculação por meio |
+
+Regras dos gráficos:
+- **Pares**: um par acima de 4× a mediana fica de fora, para não achatar os
+  demais. O próprio veículo aparece sempre.
+- **Cores**: lima = bom, salmão = ruim, areia = o veículo sem status, cinza =
+  pares de contexto.
+- **Rótulos**: todo valor vem escrito na ponta da barra.
 
 ### Portais e programática
 
@@ -145,6 +220,36 @@ O DOOH é comparado dentro da mesma unidade, contra a mediana do grupo:
 - **Custo por sessão**: investimento ÷ sessões com a UTM do veículo.
 - Sessões de campanhas de 2025 que rodaram em janeiro ficam fora do cálculo.
 
+## Edição de textos
+
+Todo texto do deck abre um modal de edição com o **botão direito**.
+
+- **Restaurar padrão** volta ao texto gerado pela extração.
+- **Asteriscos** (`*assim*`) marcam o trecho em destaque.
+- **Onde grava**:
+  - sem configuração, os textos ficam só no `localStorage` do navegador;
+  - com planilha, cada edição grava uma linha na aba **Textos** pela
+    `nmbcoamazonia-api` (rotas `GET` e `POST /textos/:planilha`). A aba é
+    criada sozinha, com as colunas ID, SLIDE, CAMPO, TEXTO PADRÃO, TEXTO
+    EDITADO e ATUALIZADO EM.
+
+Para ligar a planilha:
+
+1. Crie a planilha e compartilhe como **Editor** com a conta de serviço da API.
+2. Na Vercel da API, defina:
+   - `TEXTOS_CHAVE_EDICAO`: chave de edição; sem ela, a gravação fica desligada;
+   - `TEXTOS_PLANILHAS`: ids liberados, separados por vírgula.
+3. No deck, crie um `.env.local`:
+
+   ```
+   VITE_TEXTOS_PLANILHA=<id da planilha>
+   VITE_TEXTOS_API=https://nmbcoamazonia-api.vercel.app   # opcional
+   ```
+
+A chave de edição **não** vai no build, porque variáveis `VITE_` ficam
+públicas no bundle. O modal pede a chave na primeira gravação e a guarda só no
+navegador.
+
 ## Limitações conhecidas (extração de 14/12/2026)
 
 - **API 00px** fora do ar (HTTP 502 até na raiz do servidor). Ficam pendentes:
@@ -154,8 +259,9 @@ O DOOH é comparado dentro da mesma unidade, contra a mediana do grupo:
   Basta rodar `npm run dados` quando ela voltar.
 - **Template 343** (regionais do Custeio) volta vazio.
 - **Sem relatório de entrega**:
-  - Uber (R$ 199.938);
+  - Uber (R$ 329.187 de PI);
   - Google AON 2S (R$ 300.000);
+  - jornais (Grupo RBA e Grupo Liberal);
   - patrocínios e projetos multimeio.
 
   Mídia Minds só aparece no GA4.
@@ -172,12 +278,19 @@ O DOOH é comparado dentro da mesma unidade, contra a mediana do grupo:
 
 ```
 scripts/
-  fontes.mjs          busca e cache de cada fonte
-  util.mjs            números pt-BR, chave de veículo (igual ao dashboard)
-  extrair-dados.mjs   regras e cálculo → src/data/snapshot.json
+  fontes.mjs            busca e cache de cada fonte
+  util.mjs              números pt-BR, chave de veículo (igual ao dashboard)
+  base-consolidada.mjs  leitura do xlsx, chaves e nomes de veículo
+  extrair-dados.mjs     regras e cálculo → src/data/snapshot.json
 src/
-  data/snapshot.ts    tipos do snapshot
-  slides/             Abertura, Digital, Redes, Offline, Fechamento
-  slides/ui.tsx       formatação, selo de status, tabela em grade
-  deck/               motor da apresentação (da casca COPAC)
+  data/snapshot.ts      tipos do snapshot
+  slides/Abertura.tsx   capa, três números, saldo, investimento por meio, resultados
+  slides/Sintese.tsx    positivos, alertas e divisores
+  slides/Meios.tsx      um slide por meio
+  slides/Veiculos.tsx   dois veículos por slide
+  slides/Grafico.tsx    barras horizontais dos slides (pares, variação, quebras)
+  slides/Fechamento.tsx próximos passos e obrigado
+  slides/ui.tsx         formatação, selos de status e de recomendação
+  textos/Textos.tsx     textos editáveis e modal de edição
+  deck/                 motor da apresentação (da casca COPAC)
 ```

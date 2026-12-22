@@ -1,0 +1,108 @@
+/**
+ * Seção "Por veículo": dois veículos por slide, como no deck de 2025. Cada
+ * cartão traz o investimento (base consolidada), os números de entrega, a
+ * leitura e a recomendação. Leitura e rótulo da recomendação são editáveis.
+ */
+import { snapshot, type Veiculo } from '../data/snapshot'
+import { Editavel } from '../textos/Textos'
+import { Assinatura, Eyebrow, MARGEM, Palco } from './editorial'
+import { SECAO } from './Abertura'
+import { Grafico } from './Grafico'
+import { brl, brlCheio, formatarKpi, LINHA, pct, RECOMENDACAO, SeloRecomendacao, TEXTO_FRACO } from './ui'
+
+const s = snapshot
+const LARGURA = 520
+
+function Cartao({ v, left }: { v: Veiculo; left: number }) {
+  const campanhas = v.campanhas.map((c) => c.nome)
+  return (
+    <div style={{ position: 'absolute', left, top: 70, width: LARGURA, height: 580, display: 'flex', flexDirection: 'column' }}>
+      <Eyebrow style={{ fontSize: 12.5 }}>
+        {v.meioRotulo} · {v.agencias.join(' e ')}
+      </Eyebrow>
+      <h2 style={{ margin: '14px 0 0', fontSize: 38, lineHeight: 1.05, fontWeight: 300, letterSpacing: '-0.025em', color: 'var(--areia)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={v.nome}>
+        {v.nome}
+      </h2>
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginTop: 16 }}>
+        <span title={brlCheio(v.investimento)} style={{ fontSize: 40, fontWeight: 700, letterSpacing: '-0.03em', color: 'var(--lima)', fontVariantNumeric: 'tabular-nums' }}>
+          {brl(v.investimento)}
+        </span>
+        <span style={{ fontSize: 14, color: 'rgb(245 240 226 / 62%)' }}>
+          em {campanhas.length} {campanhas.length === 1 ? 'campanha' : 'campanhas'}
+        </span>
+      </div>
+      <div style={{ fontSize: 12.5, lineHeight: 1.4, color: TEXTO_FRACO, marginTop: 4, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+        {campanhas.join(' · ')}
+      </div>
+
+      {v.kpis.length > 0 ? (
+        <div style={{ display: 'grid', gridTemplateColumns: `repeat(${v.kpis.length}, 1fr)`, marginTop: 20, borderTop: LINHA, paddingTop: 12 }}>
+          {v.kpis.map((k, i) => (
+            <div key={k.rotulo} style={{ paddingLeft: i === 0 ? 0 : 16, borderLeft: i === 0 ? undefined : '1px solid rgb(245 240 226 / 14%)' }}>
+              <div style={{ fontSize: 10.5, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--verde-neon)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{k.rotulo}</div>
+              <div style={{ fontSize: 24, fontWeight: 600, color: 'var(--areia)', marginTop: 5, fontVariantNumeric: 'tabular-nums' }}>{formatarKpi(k)}</div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div style={{ marginTop: 20, borderTop: LINHA, paddingTop: 12, fontSize: 14, color: TEXTO_FRACO }}>Sem números de entrega nas fontes do dashboard</div>
+      )}
+
+      <Editavel
+        as="p"
+        id={`veiculo.${v.id}.texto`}
+        campo={`Leitura · ${v.nome}`}
+        padrao={v.texto}
+        style={{ margin: '18px 0 0', fontSize: 15, lineHeight: 1.5, fontWeight: 300, color: 'rgb(245 240 226 / 84%)' }}
+      />
+
+      {v.grafico && (
+        <>
+          {/* empurra o gráfico para baixo, sem nunca encostar no texto */}
+          <div style={{ flex: '1 0 14px' }} />
+          <Grafico g={v.grafico} largura={LARGURA} variante="compacto" maxLinhas={v.texto.length > 230 ? 4 : 5} style={{ paddingTop: 12, borderTop: LINHA }} />
+        </>
+      )}
+
+      <div style={{ marginTop: v.grafico ? 16 : 'auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14 }}>
+        <SeloRecomendacao tipo={v.recomendacao}>
+          <Editavel id={`veiculo.${v.id}.recomendacao`} campo={`Recomendação · ${v.nome}`} padrao={RECOMENDACAO[v.recomendacao].rotulo} />
+        </SeloRecomendacao>
+        {v.fonte && (
+          <span style={{ fontSize: 12, color: TEXTO_FRACO, textAlign: 'right' }}>
+            {pct(v.cobertura, 0)} da PI com entrega medida
+            <br />
+            fonte: {v.fonte === 'Plataforma' ? 'a própria plataforma' : v.fonte === 'AdServer' ? 'AdServer e GA4' : 'planos de mídia'}
+          </span>
+        )}
+      </div>
+    </div>
+  )
+}
+
+export function ParVeiculos({ ids }: { ids: string[] }) {
+  const vs = ids.map((id) => s.veiculos.find((v) => v.id === id)).filter((v): v is Veiculo => !!v)
+  return (
+    <Palco veu="nenhum" textura="/assets/mosaico-5.jpg">
+      {vs[0] && <Cartao v={vs[0]} left={MARGEM} />}
+      {vs[1] && (
+        <>
+          <div aria-hidden="true" style={{ position: 'absolute', left: 640, top: 70, width: 1, height: 560, background: 'rgb(245 240 226 / 14%)' }} />
+          <Cartao v={vs[1]} left={1280 - MARGEM - LARGURA} />
+        </>
+      )}
+      <Assinatura periodo={String(s.ano)} secao={`${SECAO} · Por veículo`} />
+    </Palco>
+  )
+}
+
+/** Veículos com cartão, na ordem do deck (meio, depois investimento), em pares. */
+export function paresDeVeiculos(): { ids: string[]; titulo: string }[] {
+  const lista = s.veiculos.filter((v) => v.noDeck)
+  const pares: { ids: string[]; titulo: string }[] = []
+  for (let i = 0; i < lista.length; i += 2) {
+    const par = lista.slice(i, i + 2)
+    pares.push({ ids: par.map((v) => v.id), titulo: par.map((v) => v.nome).join(' e ') })
+  }
+  return pares
+}

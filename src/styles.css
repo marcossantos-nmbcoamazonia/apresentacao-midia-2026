@@ -299,6 +299,23 @@ body {
   text-align: left;
 }
 
+/* ---------- textos editáveis ------------------------------------------------
+   Botão direito abre o editor. O contorno só aparece com o mouse em cima, e
+   nunca na grade de miniaturas nem no PDF (lá o texto sai sem a classe).
+   --------------------------------------------------------------------------- */
+
+.editavel {
+  border-radius: 4px;
+  transition: outline-color 0.15s ease;
+  outline: 1px dashed transparent;
+  outline-offset: 4px;
+}
+
+.editavel:hover {
+  outline-color: rgb(226 255 106 / 45%);
+  cursor: context-menu;
+}
+
 /* ---------- estados de dados ------------------------------------------------ */
 
 .esqueleto {

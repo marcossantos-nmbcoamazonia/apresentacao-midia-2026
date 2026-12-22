@@ -1,17 +1,20 @@
 import { useMemo } from 'react'
 import { Deck } from './deck/Deck'
 import type { FonteSlide, SlideDef } from './deck/types'
-import { fontesComFalha, snapshot } from './data/snapshot'
-import { Capa, Distribuicao, Metodo, Tese } from './slides/Abertura'
-import { PortaisNacionais, PortaisRegionais, ProgramaticaSlide } from './slides/Digital'
-import { ConversaoSlide, MetaSlide, RedesSlide } from './slides/Redes'
-import { DoohSlide, RadioSlide, TvSlide } from './slides/Offline'
-import { AtencaoSlide, CampanhasSlide, DestaquesSlide, LacunasSlide, ResumoSlide, TrafegoSlide } from './slides/Fechamento'
+import { fontesComFalha, snapshot, type MeioId } from './data/snapshot'
+import { Capa, InvestimentoMeios, Numeros, ResultadosGerais, Saldo } from './slides/Abertura'
+import { DivisorMeios, DivisorVeiculos, paginas } from './slides/Sintese'
+import { MeioSlide } from './slides/Meios'
+import { ParVeiculos, paresDeVeiculos } from './slides/Veiculos'
+import { Obrigado, ProximosPassos } from './slides/Fechamento'
 import { dataCurta } from './slides/ui'
+import { ContextoSlide, ProvedorTextos } from './textos/Textos'
 
 /**
- * O deck desenha o snapshot gerado por `npm run dados`. Para atualizar os
- * números, rode a extração e recarregue a página (R recarrega).
+ * Estrutura enxuta, no formato do deck de 2025: o ano em números, saldo,
+ * investimento por meio, resultados gerais, positivos e alertas, um slide por
+ * meio e dois veículos por slide. O deck desenha o snapshot gerado por
+ * `npm run dados`; os textos são editáveis com o botão direito.
  */
 export default function App() {
   const fonte: FonteSlide = {
@@ -22,31 +25,42 @@ export default function App() {
   }
 
   const slides = useMemo<SlideDef[]>(() => {
-    const def = (id: string, titulo: string, Componente: () => React.ReactNode): SlideDef => ({ id, titulo, fonte, render: () => <Componente /> })
+    const def = (id: string, titulo: string, Componente: () => React.ReactNode): SlideDef => ({
+      id,
+      titulo,
+      fonte,
+      render: () => (
+        <ContextoSlide.Provider value={titulo}>
+          <Componente />
+        </ContextoSlide.Provider>
+      ),
+    })
+    const positivos = paginas('positivos').map((P, i, a) => def(`positivos-${i + 1}`, a.length > 1 ? `Resultados positivos (${i + 1}/${a.length})` : 'Resultados positivos', P))
+    const alertas = paginas('alertas').map((P, i, a) => def(`alertas-${i + 1}`, a.length > 1 ? `Alertas (${i + 1}/${a.length})` : 'Alertas', P))
+    const meios = snapshot.meios.map((m) => def(`meio-${m.id}`, m.rotulo, () => <MeioSlide id={m.id as MeioId} />))
+    const veiculos = paresDeVeiculos().map((p, i) => def(`veiculos-${i + 1}`, p.titulo, () => <ParVeiculos ids={p.ids} />))
     return [
       def('capa', 'Capa', Capa),
-      def('tese', 'A pergunta', Tese),
-      def('metodo', 'Como lemos', Metodo),
-      def('distribuicao', 'Onde foi o investimento', Distribuicao),
-      def('portais-nacionais', 'Portais nacionais', PortaisNacionais),
-      def('portais-regionais', 'Portais regionais', PortaisRegionais),
-      def('programatica', 'Programática e áudio', ProgramaticaSlide),
-      def('redes', 'Redes contra 2025', RedesSlide),
-      def('meta', 'Meta por tipo de compra', MetaSlide),
-      def('conversao', 'Leads e custo por lead', ConversaoSlide),
-      def('tv', 'TV', TvSlide),
-      def('radio', 'Rádio', RadioSlide),
-      def('dooh', 'DOOH e OOH', DoohSlide),
-      def('trafego', 'Tráfego pago', TrafegoSlide),
-      def('campanhas', 'Campanhas', CampanhasSlide),
-      def('destaques', 'O que deu certo', DestaquesSlide),
-      def('atencao', 'O que deixou a desejar', AtencaoSlide),
-      def('lacunas', 'Limites e próximos passos', LacunasSlide),
-      def('resumo', 'Em resumo', ResumoSlide),
+      def('numeros', `${snapshot.ano} em números`, Numeros),
+      def('saldo', 'Saldo', Saldo),
+      def('investimentos', 'Investimento por meio', InvestimentoMeios),
+      def('resultados', 'Resultados gerais', ResultadosGerais),
+      ...positivos,
+      ...alertas,
+      def('divisor-meios', 'Por meio', DivisorMeios),
+      ...meios,
+      def('divisor-veiculos', 'Por veículo', DivisorVeiculos),
+      ...veiculos,
+      def('proximos', 'Próximos passos', ProximosPassos),
+      def('obrigado', 'Obrigado', Obrigado),
     ]
     // o snapshot é estático: a lista não muda durante a sessão
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  return <Deck slides={slides} tituloDocumento={`Midias contratadas ${snapshot.ano} - Banco da Amazonia`} status={fonte} aoRecarregar={() => location.reload()} />
+  return (
+    <ProvedorTextos>
+      <Deck slides={slides} tituloDocumento={`Midias contratadas ${snapshot.ano} - Banco da Amazonia`} status={fonte} aoRecarregar={() => location.reload()} />
+    </ProvedorTextos>
+  )
 }

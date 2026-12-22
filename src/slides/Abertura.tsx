@@ -1,10 +1,15 @@
+/**
+ * Abertura no formato enxuto do deck de 2025: capa, o ano em três números, o
+ * saldo, o investimento por meio e os resultados gerais.
+ */
 import { snapshot } from '../data/snapshot'
-import { Assinatura, Eyebrow, Folhagem, LARGURA_UTIL, MARGEM, Nota, Palco } from './editorial'
-import { brl, Cabecalho, dataCurta, pct, Selo, TEXTO_FRACO } from './ui'
+import { Editavel } from '../textos/Textos'
+import { Assinatura, Eyebrow, Folhagem, LARGURA_UTIL, MARGEM, Nota, NumeroHeroi, Palco } from './editorial'
+import { brl, brlCheio, Cabecalho, dataCurta, inteiro, LINHA, pct, TEXTO_FRACO, Tabela } from './ui'
 
 const s = snapshot
-const destaques = s.sintese.destaques.length
-const atencoes = s.sintese.atencao.length
+const f = s.financeiro
+export const SECAO = 'Mídias contratadas'
 
 export function Capa() {
   return (
@@ -15,17 +20,23 @@ export function Capa() {
         alt="Banco da Amazônia"
         style={{ position: 'absolute', left: MARGEM, top: 62, width: 300, height: 52, objectFit: 'contain' }}
       />
-      <div style={{ position: 'absolute', left: MARGEM, top: 214, width: 700 }}>
-        <Eyebrow>Núcleo de Mídia · Resultados {s.ano}</Eyebrow>
-        <h1 style={{ margin: '22px 0 0', fontSize: 92, lineHeight: 0.96, fontWeight: 300, letterSpacing: '-0.04em', color: 'var(--areia)' }}>
-          Mídias contratadas
-          <br />
-          <span style={{ color: 'var(--lima)', fontWeight: 400 }}>em {s.ano}</span>
-        </h1>
+      <div style={{ position: 'absolute', left: MARGEM, top: 214, width: 720 }}>
+        <Eyebrow>Núcleo de Mídia · {s.ano}</Eyebrow>
+        <Editavel
+          as="h1"
+          id="capa.titulo"
+          campo="Título da capa"
+          padrao={`Mídias contratadas\n*em ${s.ano}*`}
+          style={{ margin: '22px 0 0', fontSize: 92, lineHeight: 0.96, fontWeight: 300, letterSpacing: '-0.04em', color: 'var(--areia)' }}
+        />
         <div style={{ width: 96, height: 3, background: 'var(--verde-neon)', margin: '34px 0 24px' }} />
-        <p style={{ margin: 0, fontSize: 26, fontWeight: 300, color: 'rgb(245 240 226 / 80%)' }}>
-          Performance por meio e por veículo
-        </p>
+        <Editavel
+          as="p"
+          id="capa.subtitulo"
+          campo="Subtítulo da capa"
+          padrao="Investimento e resultados"
+          style={{ margin: 0, fontSize: 26, fontWeight: 300, color: 'rgb(245 240 226 / 80%)' }}
+        />
         <p style={{ margin: '10px 0 0', fontSize: 18, fontWeight: 400, color: 'rgb(245 240 226 / 58%)' }}>
           Janeiro a dezembro · dados até {dataCurta(s.dadosAte)}
         </p>
@@ -37,142 +48,193 @@ export function Capa() {
   )
 }
 
-export function Tese() {
-  const ancoras = [
-    { rotulo: 'Aprovado em mídia', valor: brl(s.investimento.total), detalhe: `${brl(s.investimento.executado)} executados` },
-    { rotulo: 'Com entrega avaliada', valor: brl(s.investimento.avaliado), detalhe: `${pct(s.investimento.avaliado / s.investimento.total, 0)} do aprovado, em 7 meios` },
-    { rotulo: 'Leitura dos veículos', valor: `${destaques} destaques`, detalhe: `e ${atencoes} pontos de atenção` },
+// ------------------------------------------------------------ o ano em números
+
+export function Numeros() {
+  const agencias = f.porAgencia.map((a) => `${a.agencia} ${brl(a.investido)}`).join(' · ')
+  const emVeic = f.campanhasEmVeiculacao
+  const colunas = [
+    { valor: f.projetos, formatar: (n: number) => inteiro(Math.round(n)), rotulo: 'projetos e campanhas', detalhe: `${f.projetosOnline} com mídia on-line · ${f.projetosOffline} com off-line` },
+    { valor: f.investido, formatar: (n: number) => brl(n), rotulo: 'investidos', detalhe: agencias },
+    { valor: f.saldo, formatar: (n: number) => brl(n), rotulo: 'de saldo', detalhe: `aprovado no controle: ${brl(f.aprovado)}` },
   ]
   return (
-    <Palco foto="/assets/produtores.jpg" alt="Produtores rurais trabalhando a lavoura ao entardecer" posicao="center 38%" veu="moldura">
-      <Folhagem lado="esquerda" largura={620} opacidade={0.75} />
-      <div style={{ position: 'absolute', left: MARGEM, top: 92, width: 1000 }}>
-        <Eyebrow>A pergunta</Eyebrow>
-        <p style={{ margin: '24px 0 0', fontSize: 62, lineHeight: 1.08, fontWeight: 300, letterSpacing: '-0.03em', color: 'var(--areia)' }}>
-          Cada veículo contratado em {s.ano} <span style={{ color: 'var(--lima)', fontWeight: 400 }}>devolveu o que custou?</span>
-        </p>
-        <p style={{ margin: '22px 0 0', fontSize: 20, fontWeight: 300, color: 'rgb(245 240 226 / 72%)', maxWidth: 860, lineHeight: 1.4 }}>
-          Reunimos o que o dashboard mede (AdServer, redes, GA4, RD Station e os planos de cada campanha) e
-          comparamos cada veículo com os outros do mesmo grupo e com os números de 2025.
-        </p>
+    <Palco foto="/assets/produtores.jpg" alt="Produtores rurais trabalhando a lavoura ao entardecer" posicao="center 38%" veu="moldura" escurecer={0.25}>
+      <Folhagem lado="esquerda" largura={620} opacidade={0.7} />
+      <div style={{ position: 'absolute', left: MARGEM, top: 78 }}>
+        <Eyebrow>{s.ano} · Mídia</Eyebrow>
+        <Editavel
+          as="p"
+          id="numeros.titulo"
+          campo="Título"
+          padrao={`O ano em *três números*`}
+          style={{ margin: '18px 0 0', fontSize: 50, lineHeight: 1.08, fontWeight: 300, letterSpacing: '-0.03em', color: 'var(--areia)' }}
+        />
       </div>
-      <div style={{ position: 'absolute', left: MARGEM, right: MARGEM, bottom: 70, display: 'flex' }}>
-        {ancoras.map((a, i) => (
-          <div key={a.rotulo} style={{ flex: 1, paddingLeft: i === 0 ? 0 : 36, borderLeft: i === 0 ? undefined : '1px solid rgb(245 240 226 / 18%)' }}>
-            <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--verde-neon)', marginBottom: 10 }}>{a.rotulo}</div>
-            <div style={{ fontSize: 34, fontWeight: 600, letterSpacing: '-0.02em', color: 'var(--lima)' }}>{a.valor}</div>
-            <div style={{ fontSize: 16, fontWeight: 300, color: 'rgb(245 240 226 / 70%)', marginTop: 4 }}>{a.detalhe}</div>
+      <div style={{ position: 'absolute', left: MARGEM, right: MARGEM, top: 280, display: 'grid', gridTemplateColumns: '0.72fr 1.14fr 1.14fr' }}>
+        {colunas.map((c, i) => (
+          <div key={c.rotulo} style={{ paddingLeft: i === 0 ? 0 : 36, borderLeft: i === 0 ? undefined : '1px solid rgb(245 240 226 / 18%)' }}>
+            <NumeroHeroi valor={c.valor} formatar={c.formatar} tamanho={64} titulo={i === 0 ? undefined : brlCheio(c.valor)} style={{ whiteSpace: 'nowrap' }} />
+            <div style={{ fontSize: 24, fontWeight: 500, color: 'var(--areia)', marginTop: 16 }}>{c.rotulo}</div>
+            <div style={{ fontSize: 15, fontWeight: 300, color: 'rgb(245 240 226 / 68%)', marginTop: 6 }}>{c.detalhe}</div>
           </div>
         ))}
       </div>
+      <Editavel
+        as="p"
+        id="numeros.nota"
+        campo="Nota"
+        padrao={[
+          emVeic.length ? `${brl(f.emVeiculacao)} do investido estão em veiculação (${emVeic.map((c) => `${c.nome}, até ${dataCurta(c.fim)}`).join('; ')}).` : '',
+          f.saldo2025Total ? `O saldo de ${s.ano - 1} veiculado em ${s.ano} (${brl(f.saldo2025Total)}) não entra na conta.` : '',
+        ].filter(Boolean).join(' ')}
+        style={{ position: 'absolute', left: MARGEM, top: 560, width: 900, margin: 0, fontSize: 16, lineHeight: 1.45, fontWeight: 300, color: 'rgb(245 240 226 / 74%)' }}
+      />
+      <Nota style={{ position: 'absolute', left: MARGEM, top: 640, width: LARGURA_UTIL }}>
+        Investido: PIs de {s.ano} na base consolidada Cálix + Escala (valor desembolso). Aprovado: aba AÇÕES MÍDIA do controle de investimentos (valor 94%).
+      </Nota>
     </Palco>
   )
 }
 
-const METODO = [
-  {
-    meio: 'Portais e programática',
-    como: 'Comparamos viewability e CTR com o AdServer de 2025, o CPM efetivo com a mediana do grupo e a entrega com o que foi contratado.',
-  },
-  {
-    meio: 'Redes sociais',
-    como: 'Meta, Google e LinkedIn em 2026 comparados com 2025 na base consolidada, sempre dentro do mesmo tipo de compra (CPM com CPM, CPC com CPC).',
-  },
-  {
-    meio: 'Conversão',
-    como: 'Leads e custo por lead de Capital de Giro, Etapa 2 e Custeio, contados como nas páginas do dashboard (plataformas e RD Station).',
-  },
-  {
-    meio: 'TV, rádio e DOOH',
-    como: 'Conferimos a execução e o custo por inserção de cada plano. No DOOH vendido por impacto, calculamos o custo por mil impactos. TV e rádio não têm dados de audiência nas fontes.',
-  },
-  {
-    meio: 'Tráfego',
-    como: 'Sessões de mídia paga no GA4 do site, por canal e por veículo, e o custo por sessão quando sabemos quanto foi investido.',
-  },
-]
+// ------------------------------------------------------------------ saldo
 
-const REGRAS: { status: 'destaque' | 'regular' | 'atencao' | 'sem-medicao' | 'pendente'; texto: string }[] = [
-  { status: 'destaque', texto: 'Pelo menos dois sinais positivos e nenhum negativo. Conta como positivo CPM abaixo da mediana, viewability ou CTR acima do benchmark e metade ou mais dos vídeos vistos até o fim.' },
-  { status: 'regular', texto: 'Resultado dentro do normal para o grupo, ou com sinais para os dois lados.' },
-  { status: 'atencao', texto: 'Entregou menos de 90% do contratado, teve CPM acima de 3× a mediana ou somou dois sinais negativos (CPM acima de 2× a mediana, viewability abaixo de 60% do benchmark ou CTR abaixo da metade dele).' },
-  { status: 'sem-medicao', texto: 'Houve investimento, mas as fontes do dashboard não trazem relatório de entrega.' },
-  { status: 'pendente', texto: 'A fonte estava fora do ar quando os dados foram extraídos (AdServer 00px).' },
-]
-
-export function Metodo() {
-  return (
-    <Palco veu="nenhum" textura="/assets/mosaico-1.jpg">
-      <Cabecalho secao="Método" titulo="Como avaliamos cada meio" />
-      <div style={{ position: 'absolute', left: MARGEM, top: 160, width: 600 }}>
-        {METODO.map((m, i) => (
-          <div key={m.meio} style={{ padding: '13px 0', borderTop: i === 0 ? undefined : '1px solid rgb(245 240 226 / 12%)' }}>
-            <div style={{ fontSize: 17, fontWeight: 600, color: 'var(--lima)' }}>{m.meio}</div>
-            <div style={{ fontSize: 14.5, lineHeight: 1.42, color: 'rgb(245 240 226 / 78%)', marginTop: 4 }}>{m.como}</div>
-          </div>
-        ))}
-      </div>
-      <div style={{ position: 'absolute', left: 740, top: 160, width: 1280 - 740 - MARGEM }}>
-        <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--verde-neon)', marginBottom: 12 }}>
-          Leitura por veículo
-        </div>
-        {REGRAS.map((r) => (
-          <div key={r.status} style={{ display: 'grid', gridTemplateColumns: '118px 1fr', gap: 14, alignItems: 'start', padding: '10px 0', borderTop: '1px solid rgb(245 240 226 / 12%)' }}>
-            <div><Selo status={r.status} /></div>
-            <div style={{ fontSize: 13.5, lineHeight: 1.42, color: 'rgb(245 240 226 / 76%)' }}>{r.texto}</div>
-          </div>
-        ))}
-        <Nota style={{ marginTop: 14 }}>
-          Benchmarks de 2025, tirados do AdServer: nos portais nacionais, viewability de {pct(s.benchmark.nacional.va, 0)} e CTR de {pct(s.benchmark.nacional.ctr, 2)};
-          nos regionais, {pct(s.benchmark.regional.va, 0)} e {pct(s.benchmark.regional.ctr, 2)}; na programática, {pct(s.benchmark.programatica.va, 0)} e {pct(s.benchmark.programatica.ctr, 2)}.
-        </Nota>
-      </div>
-      <Assinatura periodo={String(s.ano)} secao="Mídias contratadas" />
-    </Palco>
-  )
-}
-
-export function Distribuicao() {
-  const linhas = [...s.investimento.distribuicao].sort((a, b) => b.valor - a.valor)
-  const resto = Math.max(s.investimento.total - s.investimento.avaliado, 0)
-  const max = Math.max(...linhas.map((l) => l.valor), resto)
-  const largBarra = 560
-  const linha = (rotulo: string, valor: number, detalhe: string, cor: string, tracejado = false) => (
-    <div key={rotulo} style={{ display: 'grid', gridTemplateColumns: '300px 1fr 150px', alignItems: 'center', columnGap: 22, height: 50, borderTop: '1px solid rgb(245 240 226 / 12%)' }}>
-      <div>
-        <div style={{ fontSize: 17, fontWeight: 500, color: 'var(--areia)' }}>{rotulo}</div>
-        <div style={{ fontSize: 11.5, color: TEXTO_FRACO, marginTop: 2 }}>{detalhe}</div>
-      </div>
-      <div style={{ width: largBarra }} aria-hidden="true">
-        <div style={{ height: 12, width: `${(valor / max) * 100}%`, minWidth: 3, borderRadius: 2, background: tracejado ? 'transparent' : cor, border: tracejado ? `1px dashed ${cor}` : undefined }} />
-      </div>
-      <div style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>
-        <span style={{ fontSize: 21, fontWeight: 600, color: tracejado ? 'rgb(245 240 226 / 70%)' : 'var(--lima)' }}>{brl(valor)}</span>
-        <span style={{ fontSize: 12, color: TEXTO_FRACO, marginLeft: 8 }}>{pct(valor / s.investimento.total, 0)}</span>
-      </div>
-    </div>
-  )
+export function Saldo() {
+  const linhas = f.saldoPorAcao.slice(0, 7)
+  const outras = f.saldoPorAcao.slice(7)
+  const somaListada = f.saldoPorAcao.reduce((a, l) => a + l.saldo, 0)
+  const maior = f.porAgencia.reduce((a, b) => (b.saldo > a.saldo ? b : a), f.porAgencia[0])
   return (
     <Palco veu="nenhum" textura="/assets/mosaico-3.jpg">
       <Cabecalho
-        secao="Distribuição por meio"
+        secao="Saldo"
+        largura={1112}
         titulo={
-          <>
-            {brl(s.investimento.avaliado)} dos {brl(s.investimento.total)} aprovados têm entrega que dá para medir
-          </>
+          <Editavel
+            id="saldo.titulo"
+            campo="Título"
+            padrao={`*${brl(f.saldo)}* ainda por executar${maior && maior.saldo > f.saldo * 0.6 ? `, quase todo na ${maior.agencia}` : ''}`}
+          />
         }
-        largura={1060}
       />
-      <div style={{ position: 'absolute', left: MARGEM, top: 172, width: LARGURA_UTIL }}>
-        {linhas.map((l) => linha(l.meio, l.valor, l.base, 'var(--lima)'))}
-        {linha('Sem medição de entrega', resto, 'Fim de Ano (Manifesto), patrocínios, projetos multimeio, Google AON', 'rgb(245 240 226 / 55%)', true)}
+      <div style={{ position: 'absolute', left: MARGEM, top: 172, display: 'flex', gap: 0 }}>
+        {f.porAgencia.map((a, i) => (
+          <div key={a.agencia} style={{ paddingLeft: i === 0 ? 0 : 30, paddingRight: 30, borderLeft: i === 0 ? undefined : '1px solid rgb(245 240 226 / 16%)' }}>
+            <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--verde-neon)' }}>{a.agencia}</div>
+            <div style={{ fontSize: 30, fontWeight: 600, color: 'var(--lima)', marginTop: 6 }}>{brl(a.saldo)}</div>
+            <div style={{ fontSize: 13, color: TEXTO_FRACO, marginTop: 3 }}>
+              {brl(a.investido)} de {brl(a.aprovado)} aprovados
+            </div>
+          </div>
+        ))}
       </div>
-      <Nota style={{ position: 'absolute', left: MARGEM, top: 588, width: LARGURA_UTIL }}>
-        O aprovado vem da aba AÇÕES MÍDIA do controle de investimentos (coluna VALOR 94%). Cada meio soma os veículos avaliados nos próximos slides,
-        pela base indicada abaixo do nome. A soma pode não bater com o controle, porque planos e plataformas não fecham no mesmo dia. Por agência:{' '}
-        {s.investimento.porAgencia.map((a) => `${a.agencia} ${brl(a.valor)}`).join(' · ')}.
+      <Tabela
+        top={290}
+        alturaLinha={36}
+        fonte={14.5}
+        linhas={linhas}
+        chave={(l) => `${l.acao}-${l.agencia}`}
+        colunas={[
+          { titulo: 'Ação no controle', largura: '1fr', render: (l) => l.acao },
+          { titulo: 'Agência', largura: '110px', render: (l) => l.agencia },
+          { titulo: 'Aprovado', largura: '130px', alinhar: 'right', render: (l) => brlCheio(l.aprovado) },
+          { titulo: 'Executado', largura: '130px', alinhar: 'right', render: (l) => brlCheio(l.executado) },
+          { titulo: 'Saldo', largura: '120px', alinhar: 'right', destaque: true, render: (l) => <span style={{ color: 'var(--lima)', fontWeight: 600 }}>{brlCheio(l.saldo)}</span> },
+        ]}
+      />
+      <Nota style={{ position: 'absolute', left: MARGEM, top: 290 + 26 + linhas.length * 36 + 14, width: LARGURA_UTIL }}>
+        {outras.length === 1 ? `Outra ação soma ${brlCheio(outras[0].saldo)}. ` : outras.length > 1 ? `Outras ${outras.length} ações somam ${brlCheio(outras.reduce((a, l) => a + l.saldo, 0))}. ` : ''}
+        Saldo total = aprovado no controle − PIs de {s.ano} na base ({brlCheio(f.saldo)}). Por ação, aprovado − executado no controle ({brlCheio(somaListada)}); a diferença é de arredondamento entre as duas fontes.
       </Nota>
-      <Assinatura periodo={String(s.ano)} secao="Mídias contratadas" />
+      <Assinatura periodo={String(s.ano)} secao={SECAO} />
+    </Palco>
+  )
+}
+
+// ----------------------------------------------------------- por meio
+
+export function InvestimentoMeios() {
+  const meios = s.meios
+  const max = Math.max(...meios.map((m) => m.investimento))
+  return (
+    <Palco veu="nenhum" textura="/assets/mosaico-1.jpg">
+      <Cabecalho
+        secao="Investimentos"
+        largura={1112}
+        titulo={
+          <Editavel
+            id="meios.titulo"
+            campo="Título"
+            padrao={`*${f.projetosOnline} projetos* com mídia on-line e *${f.projetosOffline}* com off-line`}
+          />
+        }
+      />
+      <div style={{ position: 'absolute', left: MARGEM, top: 176, width: LARGURA_UTIL }}>
+        {meios.map((m) => (
+          <div key={m.id} style={{ display: 'grid', gridTemplateColumns: '250px 1fr 190px', alignItems: 'center', columnGap: 24, height: 74, borderTop: LINHA }}>
+            <div>
+              <div style={{ fontSize: 20, fontWeight: 500, color: 'var(--areia)' }}>{m.rotulo}</div>
+              <div style={{ fontSize: 12.5, color: TEXTO_FRACO, marginTop: 3 }}>
+                {m.veiculos} veículos · {m.campanhas} campanhas
+              </div>
+            </div>
+            <div aria-hidden="true" style={{ position: 'relative', height: 14 }}>
+              <div style={{ position: 'absolute', left: 0, top: 0, height: 14, width: `${(m.investimento / max) * 100}%`, minWidth: 3, borderRadius: 2, background: 'rgb(226 255 106 / 28%)' }} />
+              <div style={{ position: 'absolute', left: 0, top: 0, height: 14, width: `${(Math.min(m.medido, m.investimento) / max) * 100}%`, borderRadius: 2, background: 'var(--lima)' }} />
+            </div>
+            <div style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>
+              <span style={{ fontSize: 24, fontWeight: 600, color: 'var(--lima)' }}>{brl(m.investimento)}</span>
+              <span style={{ fontSize: 13, color: TEXTO_FRACO, marginLeft: 8 }}>{pct(m.participacao, 0)}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div style={{ position: 'absolute', left: MARGEM, top: 176 + meios.length * 74 + 18, display: 'flex', gap: 22, fontSize: 12.5, color: TEXTO_FRACO }}>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+          <span style={{ width: 18, height: 8, borderRadius: 2, background: 'var(--lima)' }} /> com entrega medida
+        </span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+          <span style={{ width: 18, height: 8, borderRadius: 2, background: 'rgb(226 255 106 / 28%)' }} /> sem medição ou em veiculação
+        </span>
+      </div>
+      <Nota style={{ position: 'absolute', left: MARGEM, top: 640, width: LARGURA_UTIL }}>
+        Valor desembolso das PIs de {s.ano}. Internet inclui portais, programática, redes e Google; mídia exterior junta DOOH e OOH. TV, rádio e jornal são agrupados pelo grupo comercial.
+      </Nota>
+      <Assinatura periodo={String(s.ano)} secao={SECAO} />
+    </Palco>
+  )
+}
+
+// ------------------------------------------------------------ resultados
+
+export function ResultadosGerais() {
+  const r = s.resultados
+  return (
+    <Palco foto="/assets/retrato-2.jpg" alt="Retrato amazônida em luz natural" posicao="70% 30%" veu="esquerda" escurecer={0.45}>
+      <Folhagem lado="direita" largura={560} opacidade={0.55} />
+      <div style={{ position: 'absolute', left: MARGEM, top: 64 }}>
+        <Eyebrow>Resultados gerais</Eyebrow>
+        <Editavel
+          as="p"
+          id="resultados.titulo"
+          campo="Título"
+          padrao="O que a mídia de *2026* entregou"
+          style={{ margin: '16px 0 0', fontSize: 44, lineHeight: 1.08, fontWeight: 300, letterSpacing: '-0.03em', color: 'var(--areia)' }}
+        />
+      </div>
+      <div style={{ position: 'absolute', left: MARGEM, top: 220, width: LARGURA_UTIL, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '44px 36px' }}>
+        {r.map((x) => (
+          <div key={x.id} style={{ borderTop: '1px solid rgb(245 240 226 / 18%)', paddingTop: 14 }}>
+            <NumeroHeroi valor={x.valor} formatar={(n) => inteiro(Math.round(n))} tamanho={50} />
+            <div style={{ fontSize: 20, fontWeight: 500, color: 'var(--areia)', marginTop: 10 }}>{x.rotulo}</div>
+            <div style={{ fontSize: 13, color: 'rgb(245 240 226 / 55%)', marginTop: 3 }}>{x.nota}</div>
+          </div>
+        ))}
+      </div>
+      <Nota style={{ position: 'absolute', left: MARGEM, top: 640, width: 900 }}>
+        Impressões e cliques: AdServer (portais e programática) e o que Meta, Google e LinkedIn reportam. Impactos e inserções: planos de mídia das campanhas.
+        Dados até {dataCurta(s.dadosAte)}.
+      </Nota>
     </Palco>
   )
 }

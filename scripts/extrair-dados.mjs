@@ -15,6 +15,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PLANILHAS, TEMPLATES, GRAPHQL, aba, template, graphql, rd, registro } from './fontes.mjs'
 import { num, int, iso, chave, chaveTexto, semAcento, colunas, soma, div, arred, mediana, agrupar, titulo } from './util.mjs'
+import { lerBaseConsolidada, nomeVeiculo, acentuar, chaveExterior, chaveTvPlano, ARQUIVO_BASE } from './base-consolidada.mjs'
 
 /** "a, b e c": lista em português corrido. */
 const juntarTxt = (l) => (l.length <= 1 ? l.join('') : `${l.slice(0, -1).join(', ')} e ${l[l.length - 1]}`)
@@ -69,6 +70,15 @@ const gql = {}
 for (const g of GRAPHQL) gql[g.id] = (await graphql(g)) ?? null
 
 const contratosDashboard = lerContratosDashboard()
+
+// Base consolidada Cálix + Escala (xlsx no repositório): a fonte de investimento por veículo.
+const base = await lerBaseConsolidada(Number(ANO))
+{
+  const nome = `Base consolidada Cálix + Escala · ${path.basename(ARQUIVO_BASE)}`
+  const detalhe = base.erro ?? `${base.linhas.length} PIs de ${ANO} (${base.duplicadas} linhas repetidas descartadas)`
+  registro.push({ id: 'base-consolidada', nome, estado: base.erro ? 'erro' : 'ok', detalhe })
+  console.log(`  ${base.erro ? '✗' : '✓'} ${nome.slice(0, 58).padEnd(58)} ${detalhe}`)
+}
 
 const avisos = []
 const lacunas = []
@@ -459,41 +469,79 @@ for (const [k, ls] of porVeiculo) {
 function avaliarEntrega(p, ref) {
   const neg = []
   const pos = []
+  // Os mesmos sinais em forma de dado, para gráficos e textos curtos:
+  // lado (pos/neg), kpi, valor e referência na mesma unidade, e se menor é melhor.
+  const sinais = []
+  const sinal = (lado, kpi, valor, referencia, tipo, menorMelhor, curto) => sinais.push({ lado, kpi, valor, referencia, tipo, menorMelhor, curto })
   let grave = false
   const pior = (p.contratos ?? []).filter((c) => c.pacing != null).sort((x, y) => x.pacing - y.pacing)[0]
   if (p.impressoes > 0 && p.impressoes < 1000 && !(p.contratos ?? []).some((c) => c.tipo === 'CPC')) {
     neg.push(`praticamente não veiculou (${fmtInt(p.impressoes)} impressões medidas)`)
+    sinal('neg', 'entrega', p.impressoes, null, 'qtd', false, 'quase sem veiculação')
     grave = true
   } else if (pior && pior.pacing < 0.9) {
     neg.push(textoEntrega(pior))
+    sinal('neg', 'entrega', pior.entregue, pior.contratado, pior.tipo === 'DIARIA' ? 'diarias' : 'qtd', false, curtoEntrega(pior))
+    sinais[sinais.length - 1].nomeUnidade = { DIARIA: 'diárias', CPC: 'cliques', CPV: 'visualizações' }[pior.tipo] ?? 'impressões'
     grave = true
   }
   if (p.cpm != null && ref.medCpm) {
     const r = p.cpm / ref.medCpm
-    if (r > 2) neg.push(`CPM efetivo de ${brl(p.cpm)}, ${dec(r)}× a mediana do grupo (${brl(ref.medCpm)})`)
+    if (r > 2) {
+      neg.push(`CPM efetivo de ${brl(p.cpm)}, ${dec(r)}× a mediana do grupo (${brl(ref.medCpm)})`)
+      sinal('neg', 'cpm', p.cpm, ref.medCpm, 'brl', true, `CPM ${dec(r)}× a mediana`)
+    }
     if (r > 3) grave = true
-    if (r <= 1) pos.push(`CPM efetivo de ${brl(p.cpm)}, ${r > 0.99 ? 'na' : 'abaixo da'} mediana do grupo (${brl(ref.medCpm)})`)
+    if (r <= 1) {
+      pos.push(`CPM efetivo de ${brl(p.cpm)}, ${r > 0.99 ? 'na' : 'abaixo da'} mediana do grupo (${brl(ref.medCpm)})`)
+      sinal('pos', 'cpm', p.cpm, ref.medCpm, 'brl', true, r > 0.99 ? 'CPM na mediana' : `CPM ${pct(1 - r)} abaixo da mediana`)
+    }
   }
   const mede = p.impressoes >= 50_000
   if (mede && p.va != null && ref.va) {
-    if (p.va < 0.6 * ref.va) neg.push(`viewability de ${pct(p.va)} (benchmark ${pct(ref.va)})`)
-    else if (p.va >= ref.va) pos.push(`viewability de ${pct(p.va)} (benchmark ${pct(ref.va)})`)
+    if (p.va < 0.6 * ref.va) {
+      neg.push(`viewability de ${pct(p.va)} (benchmark ${pct(ref.va)})`)
+      sinal('neg', 'va', p.va, ref.va, 'pct', false, `viewability ${pct(p.va)} (benchmark ${pct(ref.va)})`)
+    } else if (p.va >= ref.va) {
+      pos.push(`viewability de ${pct(p.va)} (benchmark ${pct(ref.va)})`)
+      sinal('pos', 'va', p.va, ref.va, 'pct', false, `viewability ${pct(p.va)} (benchmark ${pct(ref.va)})`)
+    }
   }
   // Áudio: o clique é só do banner companheiro, não mede a peça
   if (mede && p.ctr != null && ref.ctr && !/udio/.test(p.formato ?? '')) {
-    if (p.ctr < 0.5 * ref.ctr) neg.push(`CTR de ${pct(p.ctr, 2)} (benchmark ${pct(ref.ctr, 2)})`)
-    else if (p.ctr >= ref.ctr) pos.push(`CTR de ${pct(p.ctr, 2)} (benchmark ${pct(ref.ctr, 2)})`)
+    if (p.ctr < 0.5 * ref.ctr) {
+      neg.push(`CTR de ${pct(p.ctr, 2)} (benchmark ${pct(ref.ctr, 2)})`)
+      sinal('neg', 'ctr', p.ctr, ref.ctr, 'pct2', false, `CTR ${pct(p.ctr, 2)} (benchmark ${pct(ref.ctr, 2)})`)
+    } else if (p.ctr >= ref.ctr) {
+      pos.push(`CTR de ${pct(p.ctr, 2)} (benchmark ${pct(ref.ctr, 2)})`)
+      sinal('pos', 'ctr', p.ctr, ref.ctr, 'pct2', false, `CTR ${pct(p.ctr, 2)} (benchmark ${pct(ref.ctr, 2)})`)
+    }
   }
   if (p.vtr != null) {
-    if (p.vtr >= 0.5) pos.push(`${pct(p.vtr)} das peças ouvidas ou vistas até o fim`)
-    else if (ref.vtr && p.vtr < 0.5 * ref.vtr) neg.push(`conclusão de ${pct(p.vtr)} (benchmark ${pct(ref.vtr)})`)
+    if (p.vtr >= 0.5) {
+      pos.push(`${pct(p.vtr)} das peças ouvidas ou vistas até o fim`)
+      sinal('pos', 'vtr', p.vtr, ref.vtr ?? null, 'pct', false, `conclusão de ${pct(p.vtr)}`)
+    } else if (ref.vtr && p.vtr < 0.5 * ref.vtr) {
+      neg.push(`conclusão de ${pct(p.vtr)} (benchmark ${pct(ref.vtr)})`)
+      sinal('neg', 'vtr', p.vtr, ref.vtr, 'pct', false, `conclusão ${pct(p.vtr)} (benchmark ${pct(ref.vtr)})`)
+    }
   }
   if (p.cpcContratado && p.custo?.valor) {
     const r = p.custo.valor / p.cpcContratado
-    if (r > 1.25) neg.push(`CPC efetivo de ${brl(p.custo.valor)} contra ${brl(p.cpcContratado)} contratado`)
+    if (r > 1.25) {
+      neg.push(`CPC efetivo de ${brl(p.custo.valor)} contra ${brl(p.cpcContratado)} contratado`)
+      sinal('neg', 'cpc', p.custo.valor, p.cpcContratado, 'brl', true, `CPC ${brl(p.custo.valor)} (contratado ${brl(p.cpcContratado)})`)
+    }
   }
   const status = grave || neg.length >= 2 ? 'atencao' : pos.length >= 2 && !neg.length ? 'destaque' : 'regular'
-  return { status, motivos: status === 'atencao' ? neg : status === 'destaque' ? pos : [...pos, ...neg], positivos: pos, negativos: neg }
+  // grave = entrega abaixo de 90%, CPM acima de 3× a mediana ou quase sem veiculação: vira "não recomendado"
+  return { status, grave, motivos: status === 'atencao' ? neg : status === 'destaque' ? pos : [...pos, ...neg], positivos: pos, negativos: neg, sinais }
+}
+/** "65 de 177 diárias", "59% dos cliques contratados", "entregou 72% das impressões". */
+function curtoEntrega(c) {
+  if (c.tipo === 'DIARIA') return `${fmtInt(c.entregue)} de ${fmtInt(c.contratado)} diárias com entrega`
+  if (c.tipo === 'CPC') return `${pct(c.pacing)} dos cliques contratados`
+  return `${pct(c.pacing)} das ${c.tipo === 'CPV' ? 'visualizações' : 'impressões'} contratadas`
 }
 function textoEntrega(c) {
   if (c.tipo === 'DIARIA') return `${fmtInt(c.entregue)} dias com entrega para ${fmtInt(c.contratado)} diárias contratadas`
@@ -690,6 +738,7 @@ for (const p of programatica) {
   Object.assign(p, avaliarEntrega({ ...p, cpm }, { medCpm: medCpmProg, va: benchProg.va, ctr: benchProg.ctr, vtr: benchProg.vtr }))
   if (p.chave === "ZAP MEDIA" && p.cliques > 1000 && p.sessoes != null && p.sessoes < p.cliques * 0.05) {
     p.negativos.push(`${fmtInt(p.cliques)} cliques reportados para ${fmtInt(p.sessoes)} sessões no GA4`)
+    p.sinais.push({ lado: 'neg', kpi: 'sessoes', valor: p.sessoes, referencia: p.cliques, tipo: 'qtd', menorMelhor: false, curto: `${fmtInt(p.cliques)} cliques para ${fmtInt(p.sessoes)} sessões no GA4` })
     p.status = "atencao"
     p.motivos = p.negativos
   }
@@ -1049,6 +1098,8 @@ function blocoDooh() {
     if (!l.quantidade) { l.status = 'sem-valor'; l.motivo = 'sem quantidade lançada'; continue }
     if (!med || l.unidade === 'faces' || l.unidade === 'periodos') { l.status = 'regular'; l.motivo = l.unidade === 'periodos' ? 'lançado como período de exibição: sem base de comparação' : 'compra por faces: sem base de comparação'; continue }
     const r = l.custoUnitario / med
+    l.comparavel = true
+    l.razaoMediana = r
     l.status = r <= 0.5 ? 'destaque' : r >= 2 ? 'atencao' : 'regular'
     l.motivo = `${l.unidade === 'impactos' ? 'CPM de impactos' : 'custo por inserção'} de ${brl(l.custoUnitario)} (mediana ${brl(med)})`
   }
@@ -1255,9 +1306,694 @@ for (const l of dooh.linhas) {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
+// 15. BASE CONSOLIDADA — investimento (PIs) × execução, por meio e por veículo
+// ═══════════════════════════════════════════════════════════════════════════
+// Investimento = valor desembolso das PIs de 2026 da base Cálix + Escala, sem o
+// saldo de 2025 (ver base-consolidada.mjs). Execução tem dois lados:
+//   financeiro: aprovado no controle (AÇÕES MÍDIA) contra o que virou PI;
+//   entrega: o que as fontes do dashboard mediram (AdServer, plataformas, GA4,
+//   planos de TV, rádio e DOOH), cruzado com a PI pelo veículo.
+// TV, rádio e jornal agrupam pelo grupo comercial; internet e exterior, pelo veículo.
+const dadosAte = [redesBrutas.dadosAte, ...((ga4 ?? []).slice(1).map((r) => iso(r[0])).filter((d) => d.startsWith(ANO)))].sort().pop()
+const linhasBase = base.linhas ?? []
+const MEIOS_DECK = [
+  { id: 'internet', rotulo: 'Internet' },
+  { id: 'exterior', rotulo: 'Mídia exterior' },
+  { id: 'tv', rotulo: 'TV' },
+  { id: 'impressos', rotulo: 'Jornal e revista' },
+  { id: 'radio', rotulo: 'Rádio' },
+]
+const rotuloMeioDeck = (id) => MEIOS_DECK.find((m) => m.id === id)?.rotulo ?? titulo(id)
+
+const NOMES_CAMPANHA = {
+  'PROJETOS 2026 - 1º SEMESTRE': 'Projetos 2026 · 1º semestre', 'CAMPANHA FIM DE ANO - MANIFESTO': 'Fim de Ano · Manifesto',
+  'CAMPANHA AGRONEGOCIO': 'Agronegócio (Custeio)', 'CAMPANHA CAPITAL DE GIRO 2026': 'Capital de Giro',
+  'CAMPANHA AON META + LINKEDIN': 'Always On Meta + LinkedIn', 'PROJETOS REGIONAIS - CIRIO': 'Projetos regionais · Círio',
+  'CAMPANHA CIRIO 2026': 'Círio 2026', 'CAMPANHA GOOGLE AON - 2º SEMESTRE': 'Google Always On · 2º semestre',
+  'PROJETO AEROPORTOS 2026': 'Aeroportos 2026', 'PROJETO NORTE BUMBAS': 'Norte Bumbás', 'CAMPANHA REDES SOCIAIS': 'Redes sociais',
+  'PROJETOS NACIONAIS - 2 SEMESTRE': 'Projetos nacionais · 2º semestre', 'PROJETO CLIMATE PROTECTION FORUM': 'Climate Protection Forum',
+  'PROJETO DIARIO DO PARA': 'Projeto Diário do Pará', 'PROJETO CARNAVAL AMAZONICO': 'Carnaval Amazônico',
+  'MIDIA PROGRAMATICA AON': 'Mídia programática AON', 'PROJETO MIDIA PROGRAMATICA AON': 'Projeto mídia programática AON',
+  'PROJETO REDE AMAZONICA': 'Rede Amazônica', 'PROJETO JCDECAUX': 'Projeto JCDecaux', 'FUNDACAO NAZARE 2026': 'Fundação Nazaré',
+  'PROJETO ROMA - ANDANDO PELO PARA': 'Roma · Andando pelo Pará', 'CAMPANHA FEBRABAN 2026': 'Febraban 2026',
+}
+const nomeCampanha = (k, cru) => NOMES_CAMPANHA[k] ?? titulo(cru ?? k)
+const dataMenos = (d, dias) => new Date(Date.parse(`${d}T00:00:00Z`) - dias * 86_400_000).toISOString().slice(0, 10)
+const minData = (ds) => ds.filter(Boolean).sort()[0] ?? null
+const maxData = (ds) => ds.filter(Boolean).sort().pop() ?? null
+
+const campanhasBase = [...agrupar(linhasBase, (l) => l.campanha)].map(([k, ls]) => {
+  const inicio = minData(ls.map((l) => l.inicio))
+  const fim = maxData(ls.map((l) => l.fim))
+  return {
+    chave: k,
+    nome: nomeCampanha(k, ls[0].campanhaOriginal),
+    investimento: soma(ls, (l) => l.desembolso),
+    agencias: [...new Set(ls.map((l) => l.agencia))].sort(),
+    meios: MEIOS_DECK.map((m) => m.id).filter((m) => ls.some((l) => l.meio === m)),
+    rubrica: ls[0].rubrica,
+    inicio,
+    fim,
+    pis: ls.length,
+    // Em veiculação: começou nas últimas seis semanas dos dados e ainda não terminou (hoje, só o Fim de Ano).
+    emVeiculacao: !!(inicio && fim && dadosAte && fim > dadosAte && inicio >= dataMenos(dadosAte, 45)),
+  }
+}).sort((a, b) => b.investimento - a.investimento)
+const campanhaBase = new Map(campanhasBase.map((c) => [c.chave, c]))
+const investidoBase = soma(linhasBase, (l) => l.desembolso)
+const emVeiculacaoBase = soma(campanhasBase.filter((c) => c.emVeiculacao), (c) => c.investimento)
+
+/** "PROPOSTA GLOBO. COM" → "Proposta Globo.com"; "(belém)" → "(Belém)". */
+const nomeAcao = (a) => titulo(a).replace(/\.\s*Com\b/g, '.com').replace(/\((\p{Ll})/gu, (_, c) => `(${c.toUpperCase()}`).replace(/\bAmazonica\b/g, 'Amazônica')
+// Saldo por ação: aprovado − executado no controle. A ação "em construção" já tem PI na base, então não é saldo.
+const saldoPorAcao = investimento.linhas
+  .filter((l) => l.situacao === 'APROVADO' && l.valor - l.executado > 1000)
+  .map((l) => ({ acao: nomeAcao(l.acao), agencia: l.agencia, aprovado: l.valor, executado: l.executado, saldo: l.valor - l.executado }))
+  .sort((a, b) => b.saldo - a.saldo)
+const porAgenciaBase = agrupar(linhasBase, (l) => l.agencia)
+const financeiro = {
+  fonte: path.basename(ARQUIVO_BASE),
+  erro: base.erro,
+  aprovado: investimento.total,
+  investido: investidoBase,
+  saldo: investimento.total - investidoBase,
+  executadoControle: investimento.executado,
+  emConstrucaoControle: investimento.emConstrucao,
+  emVeiculacao: emVeiculacaoBase,
+  campanhasEmVeiculacao: campanhasBase.filter((c) => c.emVeiculacao).map((c) => ({ nome: c.nome, investimento: c.investimento, fim: c.fim })),
+  projetos: campanhasBase.length,
+  projetosOnline: campanhasBase.filter((c) => c.meios.includes('internet')).length,
+  projetosOffline: campanhasBase.filter((c) => c.meios.some((m) => m !== 'internet')).length,
+  pis: linhasBase.length,
+  veiculos: new Set(linhasBase.map((l) => `${l.meio}|${l.chave}`)).size,
+  porAgencia: investimento.porAgencia.map((a) => {
+    const investido = soma(porAgenciaBase.get(a.agencia) ?? [], (l) => l.desembolso)
+    return { agencia: a.agencia, aprovado: a.valor, investido, saldo: a.valor - investido }
+  }).sort((a, b) => b.investido - a.investido),
+  porRubrica: [...agrupar(linhasBase, (l) => l.rubrica)].map(([rubrica, ls]) => ({ rubrica, investimento: soma(ls, (l) => l.desembolso) })).sort((a, b) => b.investimento - a.investimento),
+  saldoPorAcao,
+  saldo2025: base.saldo2025,
+  saldo2025Total: soma(base.saldo2025, (s) => s.investimento),
+  campanhas: campanhasBase,
+}
+
+// ─── Entrega por veículo ────────────────────────────────────────────────────
+const AVALIADO = new Set(['destaque', 'regular', 'atencao'])
+const RECOMENDACAO = {
+  destaque: 'continuar', regular: 'avaliar', atencao: 'nao-recomendado', 'sem-medicao': 'solicitar-metricas',
+  pendente: 'aguardando-dados', 'em-veiculacao': 'em-veiculacao',
+}
+/** Todos destaque → destaque; algum atenção sem destaque → atenção; o resto, dentro do esperado. */
+function combinarStatus(ss) {
+  if (!ss.length) return null
+  if (ss.every((s) => s === 'destaque')) return 'destaque'
+  if (ss.includes('atencao') && !ss.includes('destaque')) return 'atencao'
+  return 'regular'
+}
+const frase = (s) => (s ? `${s.charAt(0).toUpperCase()}${s.slice(1)}${/[.!?]$/.test(s) ? '' : '.'}` : '')
+const textoCampanhas = (cs) => juntarTxt(cs.map((c) => c.nome))
+
+const portalDe = new Map([...portaisNacionais.linhas, ...portaisRegionais.linhas, ...portaisOutros].map((p) => [p.chave, p]))
+const progDe = agrupar(programatica, (p) => p.chave)
+// PEGN é vendido no pacote da Globo e entra na PI do Globo.com: na visão por veículo, os dois são um só.
+const PORTAIS_JUNTOS = { GLOBO: ['GLOBO', 'PEGN'] }
+function portalDoVeiculo(k) {
+  const ps = (PORTAIS_JUNTOS[k] ?? [k]).map((x) => portalDe.get(x)).filter(Boolean)
+  if (ps.length <= 1) return ps[0] ?? null
+  const imp = soma(ps, (p) => p.impressoes)
+  const cli = soma(ps, (p) => p.cliques)
+  const vw = soma(ps, (p) => p.viewables)
+  const inv = soma(ps, (p) => p.investimento)
+  const contratos = [...agrupar(ps.flatMap((p) => p.contratos), (c) => c.tipo)].map(([tipo, cs]) => {
+    const contratado = soma(cs, (c) => c.contratado)
+    const entregue = soma(cs, (c) => c.entregue)
+    return { tipo, contratado, entregue, pacing: contratado ? Math.min(entregue / contratado, 1) : null }
+  })
+  const p = {
+    ...ps[0], nome: ps.map((x) => x.nome).join(' + '), investimento: inv, impressoes: imp, cliques: cli, viewables: vw,
+    ctr: div(cli, imp), va: div(vw, imp), cpm: inv > 0 && imp >= 10_000 ? (inv / imp) * 1000 : null,
+    contratos, pacing: contratos.length ? Math.min(...contratos.map((c) => c.pacing ?? 1)) : null, sessoes: soma(ps, (x) => x.sessoes),
+  }
+  const g = p.categoria === 'regional' ? portaisRegionais : portaisNacionais
+  return Object.assign(p, avaliarEntrega(p, { medCpm: g.medianaCpm, va: g.benchmark.va, ctr: g.benchmark.ctr }))
+}
+
+/** Leitura das plataformas: o que reportam em 2026 contra a PI, e a comparação com 2025. */
+const googleBuscaRows = unicas.filter((r) => r.plataforma === 'Google · busca e PMax')
+const googleBusca = sumRows(googleBuscaRows)
+function plataformaDoVeiculo(k) {
+  const nomePlat = { META: 'Meta', GOOGLE: 'Google', LINKEDIN: 'LinkedIn', TIKTOK: 'TikTok', KWAI: 'Kwai' }[k]
+  if (!nomePlat) return null
+  const r = redes.find((x) => x.plataforma === nomePlat)
+  const conv = conversaoPlataformas.filter((p) => p.plataforma.startsWith(nomePlat))
+  const leads = soma(conv, (p) => p.leads)
+  if (k === 'GOOGLE') {
+    // Busca e PMax vêm das planilhas de campanha; o vídeo, da base de redes.
+    const gasto = trafego.porCanal.find((c) => c.canal === 'Google Ads')?.investimento ?? 0
+    const impressoes = googleBusca.impressoes + (r?.k2026.impressoes ?? 0)
+    const cliques = googleBusca.cliques + (r?.k2026.cliques ?? 0)
+    return { redes: r, gasto, impressoes, cliques, leads, cpl: leads >= 50 ? soma(conv, (p) => p.custo) / leads : null, cpm: impressoes ? (gasto / impressoes) * 1000 : null }
+  }
+  if (!r) return null
+  return { redes: r, gasto: r.k2026.investimento, impressoes: r.k2026.impressoes, cliques: r.k2026.cliques, leads, cpl: leads >= 50 ? soma(conv, (p) => p.custo) / leads : null, cpm: r.k2026.cpm }
+}
+/** "Em relação a 2025, melhorou o CPM (−24% na compra por CPM); piorou o CTR (−73%…)". */
+function leituraRedes(r) {
+  if (!r) return ''
+  const item = (t, l) => `o ${l.rotulo} (${l.delta > 0 ? '+' : '−'}${Math.abs(l.delta * 100).toFixed(0)}% na compra por ${t.tipo})`
+  const melhor = r.tipos.flatMap((t) => t.leituras.filter((l) => l.sentido === 'melhor').map((l) => item(t, l)))
+  const pior = r.tipos.flatMap((t) => t.leituras.filter((l) => l.sentido === 'pior').map((l) => item(t, l)))
+  if (!melhor.length && !pior.length) return ''
+  return `em relação a ${Number(ANO) - 1}, ${[melhor.length && `melhorou ${juntarTxt(melhor.slice(0, 2))}`, pior.length && `piorou ${juntarTxt(pior.slice(0, 2))}`].filter(Boolean).join('; ')}`
+}
+/** Lista curta: "A, B, C e mais 3". */
+const listaCurta = (itens, n = 4) => (itens.length > n ? `${itens.slice(0, n).join(', ')} e mais ${itens.length - n}` : juntarTxt(itens))
+const MEIO_EXT_CURTO = { 'DOOH (painéis)': 'painéis digitais', 'MUB (mobiliário urbano)': 'mobiliário urbano', 'DOOH shopping': 'shoppings', 'DOOH aeroporto': 'aeroportos' }
+
+const doohDe = agrupar(dooh.linhas, (l) => chaveExterior(l.veiculo))
+const tvDe = agrupar(offAgg.filter((l) => l.familia === 'tv'), (l) => chaveTvPlano(l.veiculo))
+const plural = (n, um, varios) => `${fmtInt(n)} ${n === 1 ? um : varios}`
+const UNIDADE = { impactos: ['impacto', 'impactos'], insercoes: ['inserção', 'inserções'], faces: ['face', 'faces'], periodos: ['período de exibição', 'períodos de exibição'] }
+
+// ─── Gráficos dos cartões ───────────────────────────────────────────────────
+// Um gráfico por veículo, do mesmo dado da leitura: o veículo entre os pares
+// (com a mediana como referência), a variação contra 2025 ou a PI por campanha.
+const TOM_STATUS = { destaque: 'bom', atencao: 'ruim', regular: 'neutro' }
+const maiuscula = (t) => t.charAt(0).toUpperCase() + t.slice(1)
+/** Barras: o veículo e os maiores pares (por investimento), do menor ao maior valor. */
+function graficoPares({ titulo, unidade, valor, pares, mediana: med, rotuloMediana = 'mediana', max = 5 }) {
+  if (valor == null) return null
+  // Par muito fora da curva (acima de 4× a mediana) achataria as barras dos demais: fica de fora.
+  const outros = pares.filter((x) => x.valor != null && x.valor > 0 && !(med && x.valor > 4 * med)).sort((a, b) => b.peso - a.peso).slice(0, max - 1)
+  if (!outros.length) return null
+  const linhas = [{ rotulo: '', valor, tom: 'neutro', proprio: true }, ...outros.map((x) => ({ rotulo: x.rotulo, valor: x.valor, tom: 'fraco' }))]
+    .sort((a, b) => a.valor - b.valor)
+  return { titulo, tipo: 'barras', unidade, linhas, referencia: med ? { rotulo: rotuloMediana, valor: med } : null }
+}
+const ROTULO_CURTO = { 'custo por engajamento': 'CPE', 'custo por visualização': 'CPV', 'custo por clique': 'CPC', 'custo por lead': 'CPL', 'taxa de engajamento': 'engajamento' }
+/** Variação 2025 → 2026 por KPI, no sentido de "melhor" (direita) e "pior" (esquerda). */
+function graficoVariacao(r) {
+  if (!r) return null
+  const linhas = r.tipos
+    .flatMap((t) => t.leituras.filter((l) => l.delta != null && l.sentido !== 'igual').map((l) => ({
+      rotulo: ROTULO_CURTO[l.rotulo] ?? l.rotulo,
+      detalhe: `compra por ${t.tipo}`,
+      valor: Math.min(Math.abs(l.delta), 1) * (l.sentido === 'melhor' ? 1 : -1),
+      texto: `${l.delta > 0 ? '+' : '−'}${Math.abs(l.delta * 100).toFixed(0)}%`,
+      tom: l.sentido === 'melhor' ? 'bom' : 'ruim',
+      peso: t.k2026?.investimento ?? 0,
+    })))
+    .sort((a, b) => b.peso - a.peso)
+    .slice(0, 5)
+    .map(({ peso, ...l }) => l)
+  return linhas.length >= 2 ? { titulo: `Variação em relação a ${Number(ANO) - 1}`, tipo: 'variacao', unidade: 'pct', linhas } : null
+}
+/** Sinais da comparação com 2025, no formato dos sinais do AdServer. */
+const sinaisRedes = (r) => (r?.tipos ?? []).flatMap((t) => t.leituras.filter((l) => l.sentido !== 'igual').map((l) => ({
+  lado: l.sentido === 'melhor' ? 'pos' : 'neg', kpi: l.kpi, rotulo: l.rotulo, valor: l.v2026, referencia: l.v2025, tipo: 'x', menorMelhor: null,
+  curto: `${l.rotulo} ${l.delta > 0 ? '+' : '−'}${Math.abs(l.delta * 100).toFixed(0)}% em relação a ${Number(ANO) - 1} (compra por ${t.tipo})`,
+})))
+/** O que pedir na renovação, a partir do sinal negativo principal. */
+function pedirDe(x) {
+  const ref = x.referencia
+  if (x.kpi === 'cpm' && ref) return `CPM até ${brl(ref)}`
+  if (x.kpi === 'custo' && ref) return `${x.rotulo} até ${brl(ref)}`
+  if (x.kpi === 'cpc' && ref) return `CPC até ${brl(ref)} (contratado)`
+  if (x.kpi === 'entrega' && ref) return `compensar ${fmtInt(ref - x.valor)} ${x.nomeUnidade ?? 'unidades'}`
+  if (x.kpi === 'entrega') return 'comprovar a veiculação contratada'
+  if (x.kpi === 'va' && ref) return `viewability de ${pct(ref)} ou mais`
+  if (x.kpi === 'ctr' && ref) return `CTR perto de ${pct(ref, 2)}`
+  if (x.kpi === 'vtr' && ref) return `conclusão perto de ${pct(ref)}`
+  if (x.kpi === 'sessoes') return 'conferir UTMs e qualidade dos cliques'
+  if (x.rotulo) return `recuperar o ${x.rotulo} de ${Number(ANO) - 1}`
+  return 'rever as condições da compra'
+}
+const curtoDe = (v) => (v.sinais ?? []).find((x) => x.lado === 'neg')?.curto ?? v.motivos[0] ?? ''
+
+// CPM por veículo na programática (linhas somadas) e custo por inserção por canal de TV.
+const progCpm = [...agrupar(programatica.filter((p) => p.custo?.rotulo === 'CPM efetivo' && p.custo.valor != null), (p) => p.chave)]
+  .map(([k, ps]) => ({ chave: k, rotulo: ps[0].nome, peso: soma(ps, (p) => p.investimento), valor: (soma(ps, (p) => p.investimento) / soma(ps, (p) => p.impressoes)) * 1000 }))
+const tvCusto = [...tvDe].map(([k, ls]) => {
+  const xs = ls.filter((l) => l.quantidade > 0 && l.total > 0)
+  const q = soma(xs, (l) => l.quantidade)
+  const t = soma(xs, (l) => l.total)
+  return q && t ? { chave: k, rotulo: nomeVeiculo(k, xs[0].veiculo), valor: t / q, peso: t } : null
+}).filter(Boolean)
+const medianaTv = mediana(tvCusto.map((x) => x.valor))
+
+function veiculoDaBase(meio, k, ls) {
+  const investimentoV = soma(ls, (l) => l.desembolso)
+  const camps = [...agrupar(ls, (l) => l.campanha)].map(([c, xs]) => ({
+    nome: campanhaBase.get(c)?.nome ?? c, investimento: soma(xs, (l) => l.desembolso), emVeiculacao: !!campanhaBase.get(c)?.emVeiculacao,
+  })).sort((a, b) => b.investimento - a.investimento)
+  const v = {
+    id: `${meio}:${k}`,
+    chave: k,
+    nome: nomeVeiculo(k, ls[0].grupo && meio !== 'internet' && meio !== 'exterior' ? ls[0].grupo : ls[0].veiculo),
+    meio,
+    meioRotulo: rotuloMeioDeck(meio),
+    investimento: investimentoV,
+    investimentoMedido: 0,
+    cobertura: 0,
+    emVeiculacao: soma(camps.filter((c) => c.emVeiculacao), (c) => c.investimento),
+    campanhas: camps,
+    agencias: [...new Set(ls.map((l) => l.agencia))].sort(),
+    periodo: { inicio: minData(ls.map((l) => l.inicio)), fim: maxData(ls.map((l) => l.fim)) },
+    fonte: null,
+    kpis: [],
+    status: 'sem-medicao',
+    grave: false,
+    motivos: [],
+    sinais: [],
+    grafico: null,
+    revisao: null,
+    texto: '',
+  }
+  const fdaTxt = v.emVeiculacao > 0 && v.emVeiculacao < investimentoV ? `${brl(v.emVeiculacao)} ainda em veiculação (${textoCampanhas(camps.filter((c) => c.emVeiculacao))}).` : ''
+  const fecha = (partes) => partes.filter(Boolean).map(frase).join(' ')
+
+  if (meio === 'internet') {
+    const plat = plataformaDoVeiculo(k)
+    const portal = portalDoVeiculo(k)
+    const progs = progDe.get(k) ?? []
+    if (plat) {
+      v.fonte = 'Plataforma'
+      const naoFda = investimentoV - v.emVeiculacao
+      v.investimentoMedido = Math.min(plat.gasto, naoFda)
+      v.cobertura = naoFda ? Math.min(plat.gasto / naoFda, 1) : 0
+      v.kpis = [
+        { rotulo: 'Impressões', valor: plat.impressoes, tipo: 'qtd' },
+        plat.leads >= 50 ? { rotulo: 'Leads', valor: plat.leads, tipo: 'qtd' } : { rotulo: 'Cliques', valor: plat.cliques, tipo: 'qtd' },
+        plat.cpl ? { rotulo: 'Custo por lead', valor: plat.cpl, tipo: 'brl' } : { rotulo: 'CPM', valor: plat.cpm, tipo: 'brl' },
+      ]
+      const entregaTxt = `${fmtInt(plat.impressoes)} impressões${plat.leads >= 50 ? `, ${fmtInt(plat.cliques)} cliques e ${fmtInt(plat.leads)} leads a ${brl(plat.cpl)} cada` : ` e ${fmtInt(plat.cliques)} cliques`}, segundo a própria plataforma`
+      const lido = leituraRedes(plat.redes)
+      const semDados = camps.filter((c) => !c.emVeiculacao && /GOOGLE ALWAYS ON/i.test(semAcento(c.nome).toUpperCase()))
+      if (v.cobertura < 0.5) {
+        v.status = 'sem-medicao'
+        v.motivos = [`a plataforma reporta ${brl(plat.gasto)} gastos para ${brl(naoFda)} em PI`]
+        v.grafico = {
+          titulo: 'PI × gasto reportado pela plataforma', tipo: 'barras', unidade: 'brl',
+          linhas: [{ rotulo: 'PI fora do Fim de Ano', valor: naoFda, tom: 'fraco' }, { rotulo: 'Gasto reportado', valor: plat.gasto, tom: 'ruim' }],
+        }
+        v.texto = fecha([entregaTxt, `A plataforma reporta ${brl(plat.gasto)} gastos para ${brl(naoFda)} em PI (${pct(v.cobertura)}): faltam os resultados de ${textoCampanhas(camps.filter((c) => !c.emVeiculacao))}`, fdaTxt])
+      } else {
+        const ver = plat.redes?.veredito
+        v.status = ver === 'melhorou' ? 'destaque' : ver === 'piorou' ? 'atencao' : 'regular'
+        v.motivos = lido ? [lido] : []
+        v.sinais = sinaisRedes(plat.redes)
+        v.grafico = graficoVariacao(plat.redes)
+        v.texto = fecha([
+          entregaTxt,
+          lido,
+          ...semDados.map((c) => `A campanha ${c.nome} (${brl(c.investimento)}) não tem planilha de resultados`),
+          fdaTxt,
+        ])
+      }
+    } else if (portal || progs.length) {
+      v.fonte = 'AdServer'
+      const avaliadas = [...(portal && AVALIADO.has(portal.status) ? [portal] : []), ...progs.filter((p) => AVALIADO.has(p.status))]
+      const pendentes = progs.filter((p) => p.status === 'pendente')
+      const semMed = progs.filter((p) => p.status === 'sem-medicao')
+      if (avaliadas.length) {
+        v.status = combinarStatus(avaliadas.map((p) => p.status))
+        v.grave = avaliadas.some((p) => p.grave)
+        const imp = soma(avaliadas, (p) => p.impressoes)
+        const cli = soma(avaliadas, (p) => p.cliques)
+        const comCpm = avaliadas.filter((p) => (p.cpm ?? (p.custo?.rotulo === 'CPM efetivo' ? p.custo.valor : null)) != null)
+        const cpm = comCpm.length ? (soma(comCpm, (p) => p.investimento) / soma(comCpm, (p) => p.impressoes)) * 1000 : null
+        const porClique = avaliadas.some((p) => p.custo?.rotulo === 'CPC efetivo')
+        const pacs = avaliadas.map((p) => p.pacing).filter((x) => x != null)
+        const vtr = avaliadas.find((p) => p.vtr != null)?.vtr ?? null
+        v.investimentoMedido = Math.min(soma(avaliadas, (p) => p.investimento), investimentoV)
+        v.kpis = porClique
+          ? [{ rotulo: 'Cliques', valor: cli, tipo: 'qtd' }, { rotulo: 'CPC efetivo', valor: avaliadas.find((p) => p.custo?.rotulo === 'CPC efetivo')?.custo?.valor ?? null, tipo: 'brl' }, { rotulo: 'Sessões no site', valor: soma(avaliadas, (p) => p.sessoes ?? 0), tipo: 'qtd' }]
+          : [
+              { rotulo: 'Impressões', valor: imp, tipo: 'qtd' },
+              { rotulo: 'CPM efetivo', valor: cpm, tipo: 'brl' },
+              vtr != null ? { rotulo: 'Conclusão', valor: vtr, tipo: 'pct' } : pacs.length ? { rotulo: 'Entrega do contratado', valor: Math.min(...pacs), tipo: 'pct' } : { rotulo: 'CTR', valor: div(cli, imp), tipo: 'pct2' },
+            ]
+        const pos = [...new Set(avaliadas.flatMap((p) => p.positivos ?? []))]
+        const neg = [...new Set(avaliadas.flatMap((p) => p.negativos ?? []))]
+        const motivos = v.status === 'atencao' ? neg : v.status === 'destaque' ? pos : [...pos, ...neg]
+        v.motivos = motivos.slice(0, 3)
+        v.sinais = avaliadas.flatMap((p) => (p.sinais ?? []).map((x) => ({ ...x, campanha: p.campanha })))
+        // CPM entre os pares do grupo da linha principal (portal ou programática)
+        const principalCpm = [...comCpm].sort((a, b) => b.investimento - a.investimento)[0]
+        if (cpm != null && principalCpm) {
+          const g = principalCpm === portal ? (portal.categoria === 'regional' ? portaisRegionais : portaisNacionais) : null
+          const juntos = PORTAIS_JUNTOS[k] ?? [k]
+          v.grafico = g
+            ? graficoPares({ titulo: `CPM efetivo entre os portais ${portal.categoria === 'regional' ? 'regionais' : 'nacionais'}`, unidade: 'brl', valor: cpm, pares: g.linhas.filter((x) => !juntos.includes(x.chave) && x.investimento > 0).map((x) => ({ rotulo: x.nome, valor: x.cpm, peso: x.investimento })), mediana: g.medianaCpm, rotuloMediana: 'mediana do grupo' })
+            : graficoPares({ titulo: 'CPM efetivo na programática', unidade: 'brl', valor: cpm, pares: progCpm.filter((x) => x.chave !== k), mediana: medCpmProg, rotuloMediana: 'mediana do grupo' })
+        }
+        const entregaNeg = v.sinais.find((x) => x.kpi === 'entrega' && x.referencia)
+        if (!v.grafico && entregaNeg) {
+          v.grafico = {
+            titulo: `${maiuscula(entregaNeg.nomeUnidade ?? 'entrega')}: contratado × entregue`, tipo: 'barras', unidade: 'qtd',
+            linhas: [{ rotulo: 'Contratado', valor: entregaNeg.referencia, tom: 'fraco', detalhe: entregaNeg.campanha }, { rotulo: 'Entregue', valor: entregaNeg.valor, tom: 'neutro', proprio: true }],
+          }
+        }
+        const leitura = v.status === 'destaque' ? `Destaque: ${juntarTxt(pos.slice(0, 2))}`
+          : v.status === 'atencao' ? `Ponto de atenção: ${juntarTxt(neg.slice(0, 2))}`
+          : `Dentro do esperado${pos.length ? `: ${juntarTxt(pos.slice(0, 2))}` : ''}${neg.length ? `${pos.length ? ', mas ' : ': '}${neg[0]}` : ''}`
+        v.texto = fecha([
+          porClique ? `${fmtInt(cli)} cliques medidos no AdServer` : `${fmtInt(imp)} impressões e ${fmtInt(cli)} cliques medidos no AdServer`,
+          leitura,
+          pendentes.length && `${textoCampanhas(pendentes.map((p) => ({ nome: p.campanha })))} aguarda a API do AdServer (00px)`,
+          fdaTxt,
+        ])
+      } else if (pendentes.length) {
+        v.status = 'pendente'
+        v.motivos = ['aguardando a API do AdServer (00px)']
+        v.texto = fecha([`Os dados de ${textoCampanhas(pendentes.map((p) => ({ nome: p.campanha })))} estão no AdServer 00px, que estava fora do ar na extração`, fdaTxt])
+      } else {
+        const sess = soma(semMed, (p) => p.sessoes ?? 0)
+        v.status = 'sem-medicao'
+        v.motivos = ['nenhum relatório de entrega']
+        v.texto = fecha([`Nenhum relatório de entrega nas fontes do dashboard${sess ? `; o GA4 registra ${fmtInt(sess)} sessões vindas do veículo (${brl(investimentoV / sess)} por sessão)` : ''}`, fdaTxt])
+      }
+    }
+  } else if (meio === 'exterior') {
+    const linhas = doohDe.get(k) ?? []
+    if (linhas.length) {
+      v.fonte = 'Plano de mídia'
+      const comparaveis = linhas.filter((l) => l.comparavel)
+      const comValor = linhas.filter((l) => l.total > 0 && l.quantidade > 0)
+      v.investimentoMedido = Math.min(soma(comValor, (l) => l.total), investimentoV)
+      const impactos = soma(comValor.filter((l) => l.unidade === 'impactos'), (l) => l.quantidade)
+      const insercoes = soma(comValor.filter((l) => l.unidade === 'insercoes'), (l) => l.quantidade)
+      // A linha que explica o status: a maior entre as que têm o status do veículo.
+      const statusComp = combinarStatus(comparaveis.map((l) => l.status))
+      const porTotal = (ls) => [...ls].sort((a, b) => b.total - a.total)[0]
+      const principal = porTotal(comparaveis.filter((l) => l.status === statusComp)) ?? porTotal(comValor)
+      const rotuloCusto = (u) => (u === 'impactos' ? 'CPM de impactos' : 'custo por inserção')
+      v.kpis = [
+        impactos ? { rotulo: 'Impactos', valor: impactos, tipo: 'qtd' } : insercoes ? { rotulo: 'Inserções', valor: insercoes, tipo: 'qtd' } : null,
+        principal?.comparavel ? { rotulo: frase(rotuloCusto(principal.unidade)).replace(/\.$/, ''), valor: principal.custoUnitario, tipo: 'brl' } : null,
+        { rotulo: 'Valor nos planos', valor: soma(comValor, (l) => l.total), tipo: 'brl' },
+      ].filter(Boolean)
+      const qtdTxt = juntarTxt([...agrupar(comValor, (l) => l.unidade)].map(([u, xs]) => plural(soma(xs, (l) => l.quantidade), ...UNIDADE[u])))
+      const ondeTxt = `em ${juntarTxt([...new Set(comValor.map((l) => MEIO_EXT_CURTO[l.meio] ?? l.meio))])} (${juntarTxt([...new Set(comValor.map((l) => l.campanha))])})`
+      if (comparaveis.length) {
+        v.status = statusComp
+        const r = principal.razaoMediana
+        const custoTxt = `${rotuloCusto(principal.unidade)} de ${brl(principal.custoUnitario)}, ${r < 1 ? `${pct(1 - r)} abaixo da` : `${dec(r)}× a`} mediana (${brl(principal.custoUnitario / r)}) dos fornecedores que compram por ${UNIDADE[principal.unidade][1]}`
+        v.motivos = [custoTxt]
+        const med = principal.custoUnitario / r
+        v.sinais = [{
+          lado: v.status === 'destaque' ? 'pos' : v.status === 'atencao' ? 'neg' : 'neutro', kpi: 'custo', rotulo: rotuloCusto(principal.unidade),
+          valor: principal.custoUnitario, referencia: med, tipo: 'brl', menorMelhor: true,
+          curto: r < 1 ? `${rotuloCusto(principal.unidade)} ${pct(1 - r)} abaixo da mediana` : `${rotuloCusto(principal.unidade)} ${dec(r)}× a mediana`,
+        }]
+        const u = principal.unidade
+        v.grafico = graficoPares({
+          titulo: `${maiuscula(rotuloCusto(u))} entre quem compra por ${UNIDADE[u][1]}`, unidade: 'brl', valor: principal.custoUnitario,
+          pares: [...doohDe].filter(([kk]) => kk !== k).map(([kk, xs]) => {
+            const c = xs.filter((l) => l.comparavel && l.unidade === u).sort((a, b) => b.total - a.total)[0]
+            return c ? { rotulo: nomeVeiculo(kk, xs[0].veiculo), valor: c.custoUnitario, peso: c.total } : null
+          }).filter(Boolean),
+          mediana: med, rotuloMediana: 'mediana',
+        })
+        const leitura = v.status === 'destaque' ? `Destaque: ${custoTxt}` : v.status === 'atencao' ? `Ponto de atenção: ${custoTxt}` : `Custo dentro da faixa: ${custoTxt}`
+        v.texto = fecha([`${qtdTxt} ${ondeTxt}, segundo os planos de mídia`, leitura, fdaTxt])
+      } else if (comValor.length) {
+        v.status = 'regular'
+        v.motivos = [comValor[0].motivo ?? 'sem base de comparação']
+        v.texto = fecha([`${qtdTxt} ${ondeTxt}, segundo os planos de mídia`, `Sem base de comparação de custo: ${comValor[0].unidade === 'periodos' ? 'a compra foi lançada como período de exibição' : comValor[0].unidade === 'faces' ? 'a compra é por faces' : 'unidade de compra única'}`, fdaTxt])
+      } else {
+        v.status = 'sem-medicao'
+        v.motivos = [linhas[0].motivo ?? 'sem valor no plano']
+        v.texto = fecha([`O plano de ${juntarTxt([...new Set(linhas.map((l) => l.campanha))])} lista o veículo ${linhas[0].motivo ?? 'sem valor'}: falta comprovar a entrega`, fdaTxt])
+      }
+    }
+  } else if (meio === 'tv') {
+    const linhas = (tvDe.get(k) ?? []).filter((l) => l.quantidade > 0)
+    if (linhas.length) {
+      v.fonte = 'Plano de mídia'
+      const ins = soma(linhas, (l) => l.quantidade)
+      const tot = soma(linhas, (l) => l.total)
+      v.investimentoMedido = Math.min(tot, investimentoV)
+      v.status = 'regular'
+      v.kpis = [
+        { rotulo: 'Inserções', valor: ins, tipo: 'qtd' },
+        { rotulo: 'Custo médio por inserção', valor: tot && ins ? tot / ins : null, tipo: 'brl' },
+        { rotulo: 'Praças', valor: new Set(linhas.flatMap((l) => l.pracas)).size, tipo: 'qtd' },
+      ]
+      v.motivos = ['execução comprovada pelos planos; sem dado de audiência']
+      v.grafico = graficoPares({ titulo: 'Custo médio por inserção entre os canais de TV', unidade: 'brl', valor: tot / ins, pares: tvCusto.filter((x) => x.chave !== k), mediana: medianaTv, rotuloMediana: 'mediana dos canais' })
+      v.texto = fecha([
+        `${plural(ins, 'inserção', 'inserções')} nos planos de ${juntarTxt([...new Set(linhas.map((l) => l.campanha))])}, a ${brl(tot / ins)} por inserção em média`,
+        'As fontes não trazem audiência (GRP/TRP): a leitura é de execução, não de alcance',
+        fdaTxt,
+      ])
+    }
+  }
+
+  // Sem nenhuma medição: ou está no ar agora, ou falta relatório.
+  if (v.status === 'sem-medicao' && !v.texto) {
+    v.texto = fecha([
+      meio === 'impressos' ? `Nenhuma fonte do dashboard traz tiragem ou comprovante de veiculação de ${textoCampanhas(camps)}` : `Nenhum relatório de entrega nas fontes do dashboard para ${textoCampanhas(camps)}`,
+      fdaTxt,
+    ])
+    v.motivos = [meio === 'impressos' ? 'sem comprovação de veiculação' : 'nenhum relatório de entrega']
+  }
+  if (v.status === 'sem-medicao' && v.emVeiculacao >= investimentoV - 1) {
+    v.status = 'em-veiculacao'
+    const fim = maxData(ls.map((l) => l.fim))
+    v.motivos = ['em veiculação']
+    v.texto = fecha([`Em veiculação em ${textoCampanhas(camps)}${fim ? ` até ${fim.split('-').reverse().join('/')}` : ''}; entra na avaliação quando os relatórios fecharem`])
+  }
+  const foraFda = investimentoV - v.emVeiculacao
+  if (v.fonte !== 'Plataforma') v.cobertura = foraFda > 0 ? Math.min(v.investimentoMedido / foraFda, 1) : 0
+  // Parte relevante da PI sem medição (fora o que está no ar): fica explícito no texto.
+  const naoMedido = foraFda - v.investimentoMedido
+  if (v.fonte && v.fonte !== 'Plataforma' && AVALIADO.has(v.status) && naoMedido > Math.max(20_000, 0.2 * investimentoV)) {
+    v.texto += ` ${frase(`${brl(naoMedido)} da PI fora do Fim de Ano não ${meio === 'internet' ? 'tem relatório de entrega' : 'aparece nos planos com entrega'}`)}`
+  }
+  if (!AVALIADO.has(v.status)) {
+    v.kpis = []
+    if (v.status !== 'pendente') v.fonte = null
+  }
+  // Recomendar continuar pede entrega medida sobre a maior parte da PI; com menos
+  // de um quarto medido, o que falta é relatório. (Plataformas já têm a regra delas.)
+  if (AVALIADO.has(v.status) && v.fonte !== 'Plataforma' && foraFda > 0) {
+    if (v.cobertura < 0.25) {
+      v.status = 'sem-medicao'
+      v.motivos = [`só ${pct(v.cobertura)} da PI com entrega medida`]
+      v.texto += ` ${frase(`Com só ${pct(v.cobertura)} da PI medida, falta comprovar o restante antes de renovar`)}`
+    } else if (v.status === 'destaque' && v.cobertura < 0.5) {
+      v.status = 'regular'
+      v.motivos = [...v.motivos, `só ${pct(v.cobertura)} da PI com entrega medida`]
+      v.texto += ` ${frase(`O resultado é bom, mas cobre só ${pct(v.cobertura)} da PI`)}`
+    }
+  }
+  if (PORTAIS_JUNTOS[k] && meio === 'internet' && v.fonte === 'AdServer') v.nome = juntarTxt(PORTAIS_JUNTOS[k].map((x) => nomeDe(x, x)))
+  // Sem outro gráfico: a PI por campanha; com uma campanha só e sem medição, PI × o que tem entrega medida.
+  if (!v.grafico && camps.length >= 2) {
+    v.grafico = {
+      titulo: 'PI por campanha', tipo: 'barras', unidade: 'brl',
+      linhas: camps.slice(0, 5).map((c) => ({ rotulo: c.nome, valor: c.investimento, tom: c.emVeiculacao ? 'fraco' : 'neutro', detalhe: c.emVeiculacao ? 'em veiculação' : undefined })),
+    }
+  } else if (!v.grafico && v.status === 'sem-medicao') {
+    v.grafico = {
+      titulo: 'PI × entrega medida', tipo: 'barras', unidade: 'brl',
+      linhas: [{ rotulo: 'PI', detalhe: camps[0]?.nome, valor: investimentoV, tom: 'fraco' }, { rotulo: 'Com entrega medida', valor: v.investimentoMedido, tom: 'ruim' }],
+    }
+  }
+  for (const l of v.grafico?.linhas ?? []) {
+    if (!l.proprio) continue
+    if (!l.rotulo) l.rotulo = v.nome
+    l.tom = TOM_STATUS[v.status] ?? 'neutro'
+  }
+  const negPrincipal = v.sinais.find((x) => x.lado === 'neg')
+  if (v.status === 'atencao' && negPrincipal) v.revisao = { ponto: negPrincipal.curto, pedir: pedirDe(negPrincipal) }
+  v.recomendacao = RECOMENDACAO[v.status]
+  // Cartão próprio no deck: veículos grandes, fora o que ainda está no ar. Rádio é lido no meio.
+  v.noDeck = investimentoV >= 140_000 && v.status !== 'em-veiculacao'
+  return v
+}
+
+const veiculos = MEIOS_DECK.filter((m) => m.id !== 'radio').flatMap((m) =>
+  [...agrupar(linhasBase.filter((l) => l.meio === m.id), (l) => l.chave)]
+    .filter(([, ls]) => soma(ls, (l) => l.desembolso) > 0)
+    .map(([k, ls]) => veiculoDaBase(m.id, k, ls))
+    .sort((a, b) => b.investimento - a.investimento),
+)
+
+// ─── Meios ──────────────────────────────────────────────────────────────────
+const contar = (vs, s) => vs.filter((v) => v.status === s).length
+const impressoesAdServer = soma(adLinhas, (l) => l.impressoes || 0) + soma([...(gqlE2Nacional ?? []), ...(gqlE2Regional ?? []), ...(gqlCirio ?? [])], (l) => l.impressoes || 0)
+const cliquesAdServer = soma(adLinhas, (l) => l.cliques || 0) + soma([...(gqlE2Nacional ?? []), ...(gqlE2Regional ?? []), ...(gqlCirio ?? [])], (l) => l.cliques || 0)
+const impressoesPlataformas = soma(redes, (r) => r.k2026.impressoes) + googleBusca.impressoes
+const cliquesPlataformas = soma(redes, (r) => r.k2026.cliques) + googleBusca.cliques
+const leadsTotal = soma(conversaoCampanhas, (c) => c.leads)
+
+const meios = MEIOS_DECK.map(({ id, rotulo }) => {
+  const ls = linhasBase.filter((l) => l.meio === id)
+  const inv = soma(ls, (l) => l.desembolso)
+  const vs = veiculos.filter((v) => v.meio === id)
+  const principais = id === 'radio'
+    ? [...agrupar(ls, (l) => l.chave)].map(([k, xs]) => ({ id: `radio:${k}`, nome: nomeVeiculo(k, xs[0].grupo !== '(SEM GRUPO CADASTRADO)' ? xs[0].grupo : xs[0].veiculo), investimento: soma(xs, (l) => l.desembolso), status: null })).sort((a, b) => b.investimento - a.investimento)
+    : vs.map((v) => ({ id: v.id, nome: v.nome, investimento: v.investimento, status: v.status }))
+  const medido = id === 'radio' ? Math.min(radio.investimento, inv) : soma(vs, (v) => v.investimentoMedido)
+  const emVeic = soma(ls.filter((l) => campanhaBase.get(l.campanha)?.emVeiculacao), (l) => l.desembolso)
+  const nCamp = new Set(ls.map((l) => l.campanha)).size
+  let entrega = []
+  let texto = ''
+  const coberturaTxt = (m) => `${pct(div(m, inv - emVeic) ?? 0)} do investimento fora do Fim de Ano tem entrega medida`
+  if (id === 'internet') {
+    entrega = [
+      { rotulo: 'Impressões', valor: impressoesAdServer + impressoesPlataformas, tipo: 'qtd' },
+      { rotulo: 'Cliques', valor: cliquesAdServer + cliquesPlataformas, tipo: 'qtd' },
+      { rotulo: 'Sessões de mídia paga', valor: trafego.sessoesPagas, tipo: 'qtd' },
+      { rotulo: 'Leads', valor: leadsTotal, tipo: 'qtd' },
+    ]
+    texto = `${coberturaTxt(medido)}: AdServer nos portais e na programática, as próprias plataformas nas redes e no Google. ${frase(`${contar(vs, 'destaque')} veículos em destaque, ${contar(vs, 'atencao')} com ponto de atenção e ${contar(vs, 'sem-medicao') + contar(vs, 'pendente')} sem relatório de entrega`)}`
+  } else if (id === 'exterior') {
+    entrega = [
+      { rotulo: 'Impactos', valor: dooh.impactos, tipo: 'qtd' },
+      { rotulo: 'Inserções', valor: dooh.insercoes, tipo: 'qtd' },
+      { rotulo: 'Fornecedores', valor: vs.length, tipo: 'qtd' },
+    ]
+    texto = `${coberturaTxt(medido)}, pelos planos de mídia das campanhas (impactos e inserções contratados). O custo é comparado entre fornecedores com a mesma unidade de compra: ${contar(vs, 'destaque')} em destaque e ${contar(vs, 'atencao')} acima do dobro da mediana.`
+  } else if (id === 'tv') {
+    entrega = [
+      { rotulo: 'Inserções', valor: tv.insercoes, tipo: 'qtd' },
+      { rotulo: 'Custo médio por inserção', valor: tv.insercoes ? tv.investimento / tv.insercoes : null, tipo: 'brl' },
+      { rotulo: 'Grupos e canais', valor: vs.length, tipo: 'qtd' },
+    ]
+    texto = `${coberturaTxt(medido)}, pelos planos das campanhas. As fontes trazem inserções e valores, mas não audiência (GRP/TRP): dá para avaliar a execução, não o alcance.`
+  } else if (id === 'radio') {
+    entrega = [
+      { rotulo: 'Inserções', valor: radio.insercoes, tipo: 'qtd' },
+      { rotulo: 'Emissoras no plano', valor: radio.emissoras, tipo: 'qtd' },
+      { rotulo: 'Custo mediano por inserção', valor: radio.medianaInsercao, tipo: 'brl' },
+    ]
+    const acima = [...new Set(radio.acimaDaFaixa.map((l) => acentuar(l.veiculo)))]
+    texto = `${plural(new Set(ls.map((l) => l.chave)).size, 'emissora ou grupo', 'emissoras e grupos')} com PI em ${ANO}; o plano do Custeio traz ${plural(radio.emissoras, 'emissora', 'emissoras')} e ${plural(radio.insercoes, 'inserção', 'inserções')}. ${acima.length ? frase(`${listaCurta(acima, 3)} ${acima.length === 1 ? 'custa' : 'custam'} mais que o dobro da mediana por inserção`) : 'Nenhuma emissora acima do dobro da mediana por inserção.'}`
+  } else if (id === 'impressos') {
+    entrega = [{ rotulo: 'Grupos', valor: vs.length, tipo: 'qtd' }, { rotulo: 'Campanhas', valor: nCamp, tipo: 'qtd' }]
+    texto = 'Nenhuma fonte do dashboard traz tiragem, circulação ou comprovante de veiculação dos jornais: é preciso pedir aos veículos antes de renovar.'
+  }
+  return {
+    id, rotulo,
+    investimento: inv,
+    participacao: div(inv, investidoBase) ?? 0,
+    veiculos: id === 'radio' ? principais.length : vs.length,
+    campanhas: nCamp,
+    medido,
+    cobertura: div(medido, inv - emVeic) ?? 0,
+    emVeiculacao: emVeic,
+    entrega,
+    contagem: { destaque: contar(vs, 'destaque'), regular: contar(vs, 'regular'), atencao: contar(vs, 'atencao'), semMedicao: contar(vs, 'sem-medicao'), pendente: contar(vs, 'pendente'), emVeiculacao: contar(vs, 'em-veiculacao') },
+    principais: principais.slice(0, 10),
+    outros: Math.max(principais.length - 10, 0),
+    grafico: {
+      titulo: 'Investimento por campanha', tipo: 'barras', unidade: 'brl',
+      linhas: [...agrupar(ls, (l) => l.campanha)]
+        .map(([c, xs]) => ({ rotulo: campanhaBase.get(c)?.nome ?? c, valor: soma(xs, (l) => l.desembolso), tom: campanhaBase.get(c)?.emVeiculacao ? 'fraco' : 'neutro', detalhe: campanhaBase.get(c)?.emVeiculacao ? 'em veiculação' : undefined }))
+        .filter((l) => l.valor > 0)
+        .sort((a, b) => b.valor - a.valor)
+        .slice(0, 6),
+    },
+    texto,
+  }
+}).filter((m) => m.investimento > 0)
+
+// ─── Resultados gerais, positivos e alertas (formato do deck de 2025) ──────
+const resultados = [
+  { id: 'impressoes', rotulo: 'impressões on-line', valor: impressoesAdServer + impressoesPlataformas, nota: 'AdServer e plataformas' },
+  { id: 'cliques', rotulo: 'cliques', valor: cliquesAdServer + cliquesPlataformas, nota: 'AdServer e plataformas' },
+  { id: 'leads', rotulo: 'leads', valor: leadsTotal, nota: 'Capital de Giro, Etapa 2 e Custeio' },
+  { id: 'impactos', rotulo: 'impactos em mídia exterior', valor: dooh.impactos, nota: 'contratados nos planos' },
+  { id: 'insercoes', rotulo: 'inserções em TV e rádio', valor: tv.insercoes + radio.insercoes, nota: 'planos das campanhas' },
+]
+
+const nomesDe = (vs, n = 4) => listaCurta(vs.map((v) => v.nome), n)
+const positivos = []
+const alertas = []
+{
+  const meta = veiculos.find((v) => v.chave === 'META')
+  if (meta?.status === 'destaque') {
+    const plat = plataformaDoVeiculo('META')
+    const cpls = conversaoPlataformas.filter((p) => p.cpl != null).sort((a, b) => a.cpl - b.cpl)
+    const menor = cpls[0]?.plataforma === 'Meta'
+    positivos.push({
+      id: 'positivo.meta',
+      titulo: `Meta mais eficiente que em ${Number(ANO) - 1}`,
+      texto: frase(`${leituraRedes(plat.redes)}${plat.leads >= 50 ? `. ${fmtInt(plat.leads)} leads a ${brl(plat.cpl)} cada${menor ? ', o menor custo por lead entre as plataformas' : ''}` : ''}`),
+      valor: meta.investimento,
+      grafico: graficoVariacao(plat.redes),
+    })
+  }
+  const conv = conversaoCampanhas.filter((c) => c.leads > 0).sort((a, b) => a.cpl - b.cpl)
+  if (conv.length) {
+    positivos.push({
+      id: 'positivo.leads',
+      titulo: `${fmtInt(leadsTotal)} leads nas campanhas de performance`,
+      texto: `${frase(juntarTxt(conv.map((c) => `${c.campanha}: ${fmtInt(c.leads)} leads a ${brl(c.cpl)}`)))} Google Busca e PMax trouxeram ${fmtInt(soma(conversaoPlataformas.filter((p) => p.plataforma.startsWith('Google')), (p) => p.leads))} leads; a Meta, ${fmtInt(soma(conversaoPlataformas.filter((p) => p.plataforma === 'Meta'), (p) => p.leads))}.`,
+      valor: null,
+      grafico: {
+        titulo: 'Leads por campanha', tipo: 'barras', unidade: 'qtd',
+        linhas: [...conv].sort((a, b) => b.leads - a.leads).map((c) => ({ rotulo: c.campanha, detalhe: `CPL ${brl(c.cpl)}`, valor: c.leads, tom: 'bom' })),
+      },
+    })
+  }
+  const digitaisDestaque = veiculos.filter((v) => v.fonte === 'AdServer' && v.status === 'destaque').sort((a, b) => b.investimento - a.investimento)
+  if (digitaisDestaque.length) {
+    const d0 = digitaisDestaque[0]
+    positivos.push({
+      id: 'positivo.portais',
+      titulo: `${digitaisDestaque.length} portais e veículos digitais em destaque`,
+      texto: `${nomesDe(digitaisDestaque, 5)}: custo abaixo da mediana do grupo e viewability, CTR ou conclusão acima do benchmark de ${Number(ANO) - 1}. ${frase(`${d0.nome}, ${juntarTxt(d0.motivos.slice(0, 2))}`)}`,
+      valor: soma(digitaisDestaque, (v) => v.investimento),
+      grafico: (() => {
+        const comCpm = digitaisDestaque.map((v) => ({ v, x: v.sinais.find((y) => y.kpi === 'cpm' && y.lado === 'pos' && y.referencia) })).filter((o) => o.x)
+        const semCpm = digitaisDestaque.filter((v) => !comCpm.some((o) => o.v === v))
+        if (comCpm.length < 2) return null
+        return {
+          titulo: 'Quanto o CPM efetivo ficou abaixo da mediana do grupo', tipo: 'barras', unidade: 'pct',
+          linhas: comCpm.map(({ v, x }) => ({ rotulo: v.nome, detalhe: `CPM ${brl(x.valor)} · mediana ${brl(x.referencia)}`, valor: 1 - x.valor / x.referencia, texto: `${pct(1 - x.valor / x.referencia)} abaixo`, tom: 'bom' }))
+            .sort((a, b) => b.valor - a.valor),
+          nota: semCpm.length ? `${juntarTxt(semCpm.map((v) => v.nome))}: destaque por ${juntarTxt([...new Set(semCpm.flatMap((v) => v.sinais.filter((y) => y.lado === 'pos').map((y) => ({ va: 'viewability', ctr: 'CTR', vtr: 'conclusão' })[y.kpi]).filter(Boolean)))])}.` : undefined,
+        }
+      })(),
+    })
+  }
+  const extDestaque = veiculos.filter((v) => v.meio === 'exterior' && v.status === 'destaque').sort((a, b) => b.investimento - a.investimento)
+  if (extDestaque.length) {
+    positivos.push({
+      id: 'positivo.exterior',
+      titulo: 'Mídia exterior com custo abaixo da média',
+      texto: `${nomesDe(extDestaque)} ${extDestaque.length === 1 ? 'custou' : 'custaram'} até metade da mediana dos fornecedores com a mesma unidade de compra. ${frase(`${extDestaque[0].nome}: ${extDestaque[0].motivos[0]}`)}`,
+      valor: soma(extDestaque, (v) => v.investimento),
+    })
+  }
+
+  // Alertas: só os veículos com entrega abaixo ou custo acima do esperado.
+  // (Sem relatório, off-line sem audiência e AdServer fora do ar saíram a pedido.)
+  const atencao = veiculos.filter((v) => v.status === 'atencao').sort((a, b) => b.investimento - a.investimento)
+  if (atencao.length) {
+    alertas.push({
+      id: 'alerta.atencao',
+      titulo: `${atencao.length} veículos com entrega abaixo ou custo acima do esperado`,
+      texto: `${nomesDe(atencao, 5)}. ${frase(`${atencao[0].nome}: ${juntarTxt(atencao[0].motivos.slice(0, 2))}`)}`,
+      valor: soma(atencao, (v) => v.investimento),
+      grafico: (() => {
+        const max = 9
+        const linhas = atencao.slice(0, atencao.length > max + 1 ? max : max + 1).map((v) => ({ rotulo: v.nome, detalhe: curtoDe(v), valor: v.investimento, tom: 'ruim' }))
+        const resto = atencao.slice(linhas.length)
+        if (resto.length) linhas.push({ rotulo: `Outros ${resto.length}`, detalhe: listaCurta(resto.map((v) => v.nome), 3), valor: soma(resto, (v) => v.investimento), tom: 'fraco' })
+        return { titulo: 'PI de cada veículo e o principal ponto de atenção', tipo: 'barras', unidade: 'brl', linhas }
+      })(),
+    })
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
 // Saída
 // ═══════════════════════════════════════════════════════════════════════════
-const dadosAte = [redesBrutas.dadosAte, ...((ga4 ?? []).slice(1).map((r) => iso(r[0])).filter((d) => d.startsWith(ANO)))].sort().pop()
 const snapshot = {
   geradoEm: new Date().toISOString(),
   ano: Number(ANO),
@@ -1265,6 +2001,12 @@ const snapshot = {
   fontes: registro.map(({ nome, estado, detalhe }) => ({ nome, estado, detalhe })),
   avisos,
   lacunas,
+  financeiro,
+  resultados,
+  positivos,
+  alertas,
+  meios,
+  veiculos,
   investimento: { ...investimento, linhas: investimento.linhas, distribuicao, avaliado },
   benchmark: bench.grupos,
   portais: { nacional: portaisNacionais, regional: portaisRegionais, outros: portaisOutros },
@@ -1332,6 +2074,22 @@ function conferencia() {
   L('TV / rádio / DOOH', `${brl(tv.investimento)} / ${brl(radio.investimento)} / ${brl(dooh.investimento)}`)
   L('Destaques / atenção', `${destaques.length} / ${atencoes.length}`)
   L('Avaliado / aprovado', `${brl(avaliado)} / ${brl(investimento.total)}`)
+  console.log('\n  Base consolidada')
+  L('Investido (PIs 2026 sem saldo 2025; esperado 14.795.612)', brl(financeiro.investido))
+  L('Aprovado − investido = saldo (esperado ~198.738)', `${brl(financeiro.aprovado)} − ${brl(financeiro.investido)} = ${brl(financeiro.saldo)}`)
+  L('Saldo por ação (soma)', `${brl(soma(financeiro.saldoPorAcao, (s) => s.saldo))} em ${financeiro.saldoPorAcao.length} ações`)
+  L('Executado controle + em construção', brl(financeiro.executadoControle + financeiro.emConstrucaoControle))
+  L('Projetos / on-line / off-line', `${financeiro.projetos} / ${financeiro.projetosOnline} / ${financeiro.projetosOffline}`)
+  L('Em veiculação', `${brl(financeiro.emVeiculacao)} · ${financeiro.campanhasEmVeiculacao.map((c) => c.nome).join(', ')}`)
+  L('Saldo 2025 excluído', `${brl(financeiro.saldo2025Total)} · ${financeiro.saldo2025.map((s) => s.campanha).join(', ')}`)
+  for (const a of financeiro.porAgencia) L(`  ${a.agencia}`, `aprovado ${brl(a.aprovado)} · investido ${brl(a.investido)} · saldo ${brl(a.saldo)}`)
+  for (const m of meios) L(`Meio · ${m.rotulo}`, `${brl(m.investimento)} (${pct(m.participacao)}) · ${m.veiculos} veíc. · medido ${pct(m.cobertura)} · ${JSON.stringify(m.contagem)}`)
+  const st = (s) => veiculos.filter((v) => v.status === s).length
+  L('Veículos (destaque/regular/atenção/sem/pend/veic.)', `${veiculos.length}: ${st('destaque')}/${st('regular')}/${st('atencao')}/${st('sem-medicao')}/${st('pendente')}/${st('em-veiculacao')} · no deck ${veiculos.filter((v) => v.noDeck).length}`)
+  for (const v of veiculos.filter((x) => x.noDeck)) L(`  ${v.meioRotulo} · ${v.nome}`, `${brl(v.investimento)} · ${v.status} · medido ${pct(v.cobertura)} · ${v.fonte ?? '—'}`)
+  for (const r of resultados) L(`Resultado · ${r.rotulo}`, fmtInt(r.valor))
+  for (const p of positivos) L(`+ ${p.titulo}`, '')
+  for (const a of alertas) L(`! ${a.titulo}`, '')
   for (const a of avisos) console.log(`  ! ${a}`)
   for (const l of lacunas) console.log(`  · ${l.tema}: ${l.texto}`)
   const falhas = registro.filter((r) => r.estado === 'erro')
