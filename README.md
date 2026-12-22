@@ -9,8 +9,9 @@ AdServer, GA4 e RD Station.
 A sequência segue o deck de 2025, mais curta e direta:
 
 1. capa;
-2. o ano em três números (projetos, investido, saldo);
-3. saldo por agência e por ação;
+2. o ano em números (projetos e investido);
+3. execução por agência (executado de aprovado) e por ação; o saldo aparece
+   só na coluna da tabela, sem destaque;
 4. investimento por meio;
 5. resultados gerais;
 6. resultados positivos (dois por slide) e alerta dos veículos em atenção;
@@ -302,7 +303,7 @@ scripts/
   extrair-dados.mjs     regras e cálculo → src/data/snapshot.json
 src/
   data/snapshot.ts      tipos do snapshot
-  slides/Abertura.tsx   capa, três números, saldo, investimento por meio, resultados
+  slides/Abertura.tsx   capa, números, execução, investimento por meio, resultados
   slides/Sintese.tsx    positivos, alertas e divisores
   slides/Meios.tsx      um slide por meio
   slides/Veiculos.tsx   dois veículos por slide

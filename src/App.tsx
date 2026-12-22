@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { Deck } from './deck/Deck'
 import type { FonteSlide, SlideDef } from './deck/types'
 import { fontesComFalha, snapshot, type MeioId } from './data/snapshot'
-import { Capa, InvestimentoMeios, Numeros, ResultadosGerais, Saldo } from './slides/Abertura'
+import { Capa, Execucao, InvestimentoMeios, Numeros, ResultadosGerais } from './slides/Abertura'
 import { DivisorMeios, DivisorVeiculos, paginas } from './slides/Sintese'
 import { MeioSlide } from './slides/Meios'
 import { ParVeiculos, paresDeVeiculos } from './slides/Veiculos'
@@ -11,7 +11,7 @@ import { dataCurta } from './slides/ui'
 import { ContextoSlide, ProvedorTextos } from './textos/Textos'
 
 /**
- * Estrutura enxuta, no formato do deck de 2025: o ano em números, saldo,
+ * Estrutura enxuta, no formato do deck de 2025: o ano em números, execução,
  * investimento por meio, resultados gerais, positivos e alertas, um slide por
  * meio e dois veículos por slide. O deck desenha o snapshot gerado por
  * `npm run dados`; os textos são editáveis com o botão direito.
@@ -42,7 +42,7 @@ export default function App() {
     return [
       def('capa', 'Capa', Capa),
       def('numeros', `${snapshot.ano} em números`, Numeros),
-      def('saldo', 'Saldo', Saldo),
+      def('execucao', 'Execução por ação', Execucao),
       def('investimentos', 'Investimento por meio', InvestimentoMeios),
       def('resultados', 'Resultados gerais', ResultadosGerais),
       ...positivos,

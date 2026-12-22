@@ -1,6 +1,7 @@
 /**
- * Abertura no formato enxuto do deck de 2025: capa, o ano em três números, o
- * saldo, o investimento por meio e os resultados gerais.
+ * Abertura no formato enxuto do deck de 2025: capa, o ano em números, a
+ * execução por ação (o saldo só aparece na tabela), o investimento por meio e
+ * os resultados gerais.
  */
 import { snapshot } from '../data/snapshot'
 import { Editavel } from '../textos/Textos'
@@ -56,7 +57,6 @@ export function Numeros() {
   const colunas = [
     { valor: f.projetos, formatar: (n: number) => inteiro(Math.round(n)), rotulo: 'projetos e campanhas', detalhe: `${f.projetosOnline} com mídia on-line · ${f.projetosOffline} com off-line` },
     { valor: f.investido, formatar: (n: number) => brl(n), rotulo: 'investidos', detalhe: agencias },
-    { valor: f.saldo, formatar: (n: number) => brl(n), rotulo: 'de saldo', detalhe: `aprovado no controle: ${brl(f.aprovado)}` },
   ]
   return (
     <Palco foto="/assets/produtores.jpg" alt="Produtores rurais trabalhando a lavoura ao entardecer" posicao="center 38%" veu="moldura" escurecer={0.25}>
@@ -67,11 +67,11 @@ export function Numeros() {
           as="p"
           id="numeros.titulo"
           campo="Título"
-          padrao={`O ano em *três números*`}
+          padrao={`O ano em *números*`}
           style={{ margin: '18px 0 0', fontSize: 50, lineHeight: 1.08, fontWeight: 300, letterSpacing: '-0.03em', color: 'var(--areia)' }}
         />
       </div>
-      <div style={{ position: 'absolute', left: MARGEM, right: MARGEM, top: 280, display: 'grid', gridTemplateColumns: '0.72fr 1.14fr 1.14fr' }}>
+      <div style={{ position: 'absolute', left: MARGEM, right: MARGEM, top: 280, display: 'grid', gridTemplateColumns: '300px auto', justifyContent: 'start' }}>
         {colunas.map((c, i) => (
           <div key={c.rotulo} style={{ paddingLeft: i === 0 ? 0 : 36, borderLeft: i === 0 ? undefined : '1px solid rgb(245 240 226 / 18%)' }}>
             <NumeroHeroi valor={c.valor} formatar={c.formatar} tamanho={64} titulo={i === 0 ? undefined : brlCheio(c.valor)} style={{ whiteSpace: 'nowrap' }} />
@@ -91,40 +91,30 @@ export function Numeros() {
         style={{ position: 'absolute', left: MARGEM, top: 560, width: 900, margin: 0, fontSize: 16, lineHeight: 1.45, fontWeight: 300, color: 'rgb(245 240 226 / 74%)' }}
       />
       <Nota style={{ position: 'absolute', left: MARGEM, top: 640, width: LARGURA_UTIL }}>
-        Investido: PIs de {s.ano} na base consolidada Cálix + Escala (valor desembolso). Aprovado: aba AÇÕES MÍDIA do controle de investimentos (valor 94%).
+        Investido: PIs de {s.ano} na base consolidada Cálix + Escala (valor desembolso).
       </Nota>
     </Palco>
   )
 }
 
-// ------------------------------------------------------------------ saldo
+// ------------------------------------------------------- execução por ação
 
-export function Saldo() {
+export function Execucao() {
   const linhas = f.saldoPorAcao.slice(0, 7)
   const outras = f.saldoPorAcao.slice(7)
-  const somaListada = f.saldoPorAcao.reduce((a, l) => a + l.saldo, 0)
-  const maior = f.porAgencia.reduce((a, b) => (b.saldo > a.saldo ? b : a), f.porAgencia[0])
   return (
     <Palco veu="nenhum" textura="/assets/mosaico-3.jpg">
       <Cabecalho
-        secao="Saldo"
+        secao="Execução"
         largura={1112}
-        titulo={
-          <Editavel
-            id="saldo.titulo"
-            campo="Título"
-            padrao={`*${brl(f.saldo)}* ainda por executar${maior && maior.saldo > f.saldo * 0.6 ? `, quase todo na ${maior.agencia}` : ''}`}
-          />
-        }
+        titulo={<Editavel id="execucao.titulo" campo="Título" padrao={`*${brl(f.investido)}* executados de ${brl(f.aprovado)} aprovados`} />}
       />
       <div style={{ position: 'absolute', left: MARGEM, top: 172, display: 'flex', gap: 0 }}>
         {f.porAgencia.map((a, i) => (
           <div key={a.agencia} style={{ paddingLeft: i === 0 ? 0 : 30, paddingRight: 30, borderLeft: i === 0 ? undefined : '1px solid rgb(245 240 226 / 16%)' }}>
             <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--verde-neon)' }}>{a.agencia}</div>
-            <div style={{ fontSize: 30, fontWeight: 600, color: 'var(--lima)', marginTop: 6 }}>{brl(a.saldo)}</div>
-            <div style={{ fontSize: 13, color: TEXTO_FRACO, marginTop: 3 }}>
-              {brl(a.investido)} de {brl(a.aprovado)} aprovados
-            </div>
+            <div style={{ fontSize: 30, fontWeight: 600, color: 'var(--lima)', marginTop: 6 }}>{brl(a.investido)}</div>
+            <div style={{ fontSize: 13, color: TEXTO_FRACO, marginTop: 3 }}>executados de {brl(a.aprovado)} aprovados</div>
           </div>
         ))}
       </div>
@@ -139,12 +129,13 @@ export function Saldo() {
           { titulo: 'Agência', largura: '110px', render: (l) => l.agencia },
           { titulo: 'Aprovado', largura: '130px', alinhar: 'right', render: (l) => brlCheio(l.aprovado) },
           { titulo: 'Executado', largura: '130px', alinhar: 'right', render: (l) => brlCheio(l.executado) },
-          { titulo: 'Saldo', largura: '120px', alinhar: 'right', destaque: true, render: (l) => <span style={{ color: 'var(--lima)', fontWeight: 600 }}>{brlCheio(l.saldo)}</span> },
+          { titulo: 'Saldo', largura: '120px', alinhar: 'right', render: (l) => brlCheio(l.saldo) },
         ]}
       />
       <Nota style={{ position: 'absolute', left: MARGEM, top: 290 + 26 + linhas.length * 36 + 14, width: LARGURA_UTIL }}>
-        {outras.length === 1 ? `Outra ação soma ${brlCheio(outras[0].saldo)}. ` : outras.length > 1 ? `Outras ${outras.length} ações somam ${brlCheio(outras.reduce((a, l) => a + l.saldo, 0))}. ` : ''}
-        Saldo total = aprovado no controle − PIs de {s.ano} na base ({brlCheio(f.saldo)}). Por ação, aprovado − executado no controle ({brlCheio(somaListada)}); a diferença é de arredondamento entre as duas fontes.
+        Ações do controle de investimentos (aba AÇÕES MÍDIA) com valor ainda a executar.
+        {outras.length === 1 ? ` Mais uma ação: ${brlCheio(outras[0].saldo)}.` : outras.length > 1 ? ` Mais ${outras.length} ações: ${brlCheio(outras.reduce((a, l) => a + l.saldo, 0))}.` : ''}
+        {' '}Executado no título: PIs de {s.ano} na base consolidada.
       </Nota>
       <Assinatura periodo={String(s.ano)} secao={SECAO} />
     </Palco>
