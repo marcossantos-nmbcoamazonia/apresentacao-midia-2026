@@ -6,7 +6,7 @@ import { Capa, InvestimentoMeios, Numeros, ResultadosGerais, Saldo } from './sli
 import { DivisorMeios, DivisorVeiculos, paginas } from './slides/Sintese'
 import { MeioSlide } from './slides/Meios'
 import { ParVeiculos, paresDeVeiculos } from './slides/Veiculos'
-import { Obrigado, ProximosPassos } from './slides/Fechamento'
+import { Obrigado, Observacao } from './slides/Fechamento'
 import { dataCurta } from './slides/ui'
 import { ContextoSlide, ProvedorTextos } from './textos/Textos'
 
@@ -51,7 +51,7 @@ export default function App() {
       ...meios,
       def('divisor-veiculos', 'Por veículo', DivisorVeiculos),
       ...veiculos,
-      def('proximos', 'Próximos passos', ProximosPassos),
+      def('observacao', 'Observação', Observacao),
       def('obrigado', 'Obrigado', Obrigado),
     ]
     // o snapshot é estático: a lista não muda durante a sessão

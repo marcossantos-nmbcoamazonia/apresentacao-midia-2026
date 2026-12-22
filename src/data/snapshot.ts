@@ -9,7 +9,7 @@ import bruto from './snapshot.json'
 
 export type Status = 'destaque' | 'regular' | 'atencao' | 'sem-medicao' | 'pendente' | 'em-veiculacao'
 
-/** O que o deck recomenda fazer com o veículo (o rótulo do selo é editável). */
+/** Selo de custo-benefício do veículo (as chaves são internas; o rótulo do selo é editável). */
 export type Recomendacao = 'continuar' | 'avaliar' | 'nao-recomendado' | 'solicitar-metricas' | 'aguardando-dados' | 'em-veiculacao'
 
 export type MeioId = 'internet' | 'exterior' | 'tv' | 'impressos' | 'radio'
@@ -115,13 +115,16 @@ export interface Veiculo {
   grave: boolean
   motivos: string[]
   texto: string
+  /** a mesma leitura sem siglas, começando por "*Ou seja,*" */
+  ouSeja: string | null
+  /** principal ponto de atenção, sem sigla (só com status atenção) */
+  ponto: string | null
   recomendacao: Recomendacao
   /** cartão próprio na seção "Por veículo" */
   noDeck: boolean
   sinais: Sinal[]
   grafico: Grafico | null
   /** só em atenção: o ponto principal e o que pedir na renovação */
-  revisao: { ponto: string; pedir: string } | null
 }
 
 export interface Meio {
@@ -136,8 +139,11 @@ export interface Meio {
   emVeiculacao: number
   entrega: Kpi[]
   contagem: { destaque: number; regular: number; atencao: number; semMedicao: number; pendente: number; emVeiculacao: number }
-  principais: { id: string; nome: string; investimento: number; status: Status | null }[]
+  /** ponto: o principal ponto de atenção, em linguagem simples (só nos veículos em atenção) */
+  principais: { id: string; nome: string; investimento: number; status: Status | null; ponto: string | null }[]
   outros: number
+  /** quando sobra um veículo só fora da lista */
+  outroUnico: { nome: string; investimento: number } | null
   /** investimento por campanha */
   grafico: Grafico
   texto: string
@@ -147,6 +153,8 @@ export interface ItemDestaque {
   id: string
   titulo: string
   texto: string
+  /** a mesma leitura sem siglas, começando por "*Ou seja,*" */
+  ouSeja?: string | null
   valor: number | null
   grafico?: Grafico | null
 }

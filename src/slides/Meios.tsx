@@ -7,7 +7,7 @@ import { Editavel } from '../textos/Textos'
 import { Assinatura, MARGEM, Nota, NumeroHeroi, Palco } from './editorial'
 import { SECAO } from './Abertura'
 import { Grafico } from './Grafico'
-import { brl, brlCheio, Cabecalho, formatarKpi, LINHA, pct, Selo, TEXTO_FRACO } from './ui'
+import { brl, brlCheio, Cabecalho, COR_PIOR, formatarKpi, LINHA, pct, Selo, TEXTO_FRACO } from './ui'
 
 const s = snapshot
 const TEXTURA: Record<MeioId, string> = {
@@ -77,7 +77,8 @@ export function MeioSlide({ id }: { id: MeioId }) {
           Principais veículos
         </div>
         {linhas.map((l) => (
-          <div key={l.id} style={{ display: 'grid', gridTemplateColumns: '1fr 150px 110px', columnGap: 14, alignItems: 'center', height: 38, borderTop: LINHA }}>
+          <div key={l.id} style={{ borderTop: LINHA }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 150px 110px', columnGap: 14, alignItems: 'center', height: 38 }}>
             <div style={{ minWidth: 0 }}>
               <div style={{ fontSize: 14.5, color: 'var(--areia)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{l.nome}</div>
               <div aria-hidden="true" style={{ marginTop: 4, height: 3, width: `${(l.investimento / max) * 100}%`, background: 'rgb(226 255 106 / 45%)', borderRadius: 2 }} />
@@ -85,12 +86,27 @@ export function MeioSlide({ id }: { id: MeioId }) {
             <div style={{ textAlign: 'right', fontSize: 15, fontWeight: 600, color: 'var(--lima)', fontVariantNumeric: 'tabular-nums' }}>{brlCheio(l.investimento)}</div>
             <div style={{ textAlign: 'right' }}>{l.status ? <Selo status={l.status} compacto /> : <span style={{ color: TEXTO_FRACO, fontSize: 12 }}>no meio</span>}</div>
           </div>
+          {/* em atenção: o que olhar, logo abaixo do selo */}
+          {l.ponto && (
+            <Editavel
+              as="div"
+              id={`meio.${id}.ponto.${l.id}`}
+              campo={`Ponto de atenção · ${l.nome}`}
+              padrao={l.ponto}
+              style={{ margin: '-5px 0 0', paddingBottom: 7, textAlign: 'right', fontSize: 12, lineHeight: 1.3, color: COR_PIOR }}
+            />
+          )}
+          </div>
         ))}
         {/* poucos veículos: a quebra por campanha completa a coluna */}
         {m.principais.length <= 4 && m.grafico.linhas.length >= 2 && (
           <Grafico g={m.grafico} largura={1280 - 620 - MARGEM} variante="amplo" colunaRotulo={0.42} style={{ marginTop: 34 }} />
         )}
-        {m.outros > 0 && <Nota style={{ marginTop: 10 }}>e mais {m.outros} {m.id === 'radio' ? (m.outros === 1 ? 'emissora' : 'emissoras e grupos') : m.outros === 1 ? 'veículo' : 'veículos'} de menor valor</Nota>}
+        {m.outroUnico ? (
+          <Nota style={{ marginTop: 10 }}>
+            e também {m.outroUnico.nome}, com {brlCheio(m.outroUnico.investimento)}
+          </Nota>
+        ) : m.outros > 0 && <Nota style={{ marginTop: 10 }}>e mais {m.outros} {m.id === 'radio' ? (m.outros === 1 ? 'emissora' : 'emissoras e grupos') : m.outros === 1 ? 'veículo' : 'veículos'} de menor valor</Nota>}
       </div>
       <Assinatura periodo={String(s.ano)} secao={SECAO} />
     </Palco>

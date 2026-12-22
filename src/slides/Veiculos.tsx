@@ -1,10 +1,11 @@
 /**
  * Seção "Por veículo": dois veículos por slide, como no deck de 2025. Cada
  * cartão traz o investimento (base consolidada), os números de entrega, a
- * leitura e a recomendação. Leitura e rótulo da recomendação são editáveis.
+ * leitura e o selo de custo-benefício. Leitura e rótulo do selo são editáveis.
  */
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { snapshot, type Veiculo } from '../data/snapshot'
-import { Editavel } from '../textos/Textos'
+import { Editavel, useTexto } from '../textos/Textos'
 import { Assinatura, Eyebrow, MARGEM, Palco } from './editorial'
 import { SECAO } from './Abertura'
 import { Grafico } from './Grafico'
@@ -13,14 +14,42 @@ import { brl, brlCheio, formatarKpi, LINHA, pct, RECOMENDACAO, SeloRecomendacao,
 const s = snapshot
 const LARGURA = 520
 
+/**
+ * Quantas linhas do gráfico cabem no cartão. Começa por uma estimativa pelo
+ * tamanho do texto e do "Ou seja" (editáveis) e, se o cartão ainda transborda,
+ * tira uma linha de contexto por vez, antes de pintar (mínimo de duas).
+ */
+function useLinhasQueCabem(v: Veiculo) {
+  const texto = useTexto(`veiculo.${v.id}.texto`, v.texto)
+  const ouSeja = useTexto(`veiculo.${v.id}.ouSeja`, v.ouSeja ?? '')
+  const extensao = texto.length + (ouSeja ? ouSeja.length + 65 : 0)
+  const inicial = extensao > 430 ? 3 : extensao > 300 ? 4 : 5
+  const chave = `${texto}|${ouSeja}`
+  const [corte, setCorte] = useState({ chave, linhas: inicial })
+  const linhas = corte.chave === chave ? corte.linhas : inicial
+  const ref = useRef<HTMLDivElement>(null)
+  // a fonte carregada muda a altura do texto: mede de novo quando ela chega
+  const [, setFontes] = useState(0)
+  useEffect(() => {
+    document.fonts?.ready.then(() => setFontes((n) => n + 1))
+  }, [])
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el || !v.grafico || linhas <= 2) return
+    if (el.scrollHeight > el.clientHeight + 1) setCorte({ chave, linhas: linhas - 1 })
+  })
+  return { ref, linhas }
+}
+
 function Cartao({ v, left }: { v: Veiculo; left: number }) {
   const campanhas = v.campanhas.map((c) => c.nome)
+  const linhasGrafico = useLinhasQueCabem(v)
   return (
-    <div style={{ position: 'absolute', left, top: 70, width: LARGURA, height: 580, display: 'flex', flexDirection: 'column' }}>
+    <div ref={linhasGrafico.ref} style={{ position: 'absolute', left, top: 70, width: LARGURA, height: 580, display: 'flex', flexDirection: 'column' }}>
       <Eyebrow style={{ fontSize: 12.5 }}>
         {v.meioRotulo} · {v.agencias.join(' e ')}
       </Eyebrow>
-      <h2 style={{ margin: '14px 0 0', fontSize: 38, lineHeight: 1.05, fontWeight: 300, letterSpacing: '-0.025em', color: 'var(--areia)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={v.nome}>
+      <h2 style={{ flexShrink: 0, margin: '14px 0 0', fontSize: 38, lineHeight: 1.05, fontWeight: 300, letterSpacing: '-0.025em', color: 'var(--areia)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={v.nome}>
         {v.nome}
       </h2>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginTop: 16 }}>
@@ -31,7 +60,7 @@ function Cartao({ v, left }: { v: Veiculo; left: number }) {
           em {campanhas.length} {campanhas.length === 1 ? 'campanha' : 'campanhas'}
         </span>
       </div>
-      <div style={{ fontSize: 12.5, lineHeight: 1.4, color: TEXTO_FRACO, marginTop: 4, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+      <div style={{ flexShrink: 0, fontSize: 12.5, lineHeight: 1.4, color: TEXTO_FRACO, marginTop: 4, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
         {campanhas.join(' · ')}
       </div>
 
@@ -55,18 +84,27 @@ function Cartao({ v, left }: { v: Veiculo; left: number }) {
         padrao={v.texto}
         style={{ margin: '18px 0 0', fontSize: 15, lineHeight: 1.5, fontWeight: 300, color: 'rgb(245 240 226 / 84%)' }}
       />
+      {v.ouSeja && (
+        <Editavel
+          as="p"
+          id={`veiculo.${v.id}.ouSeja`}
+          campo={`Ou seja · ${v.nome}`}
+          padrao={v.ouSeja}
+          style={{ margin: '10px 0 0', paddingLeft: 12, borderLeft: '2px solid rgb(226 255 106 / 55%)', fontSize: 15, lineHeight: 1.45, fontWeight: 400, color: 'var(--areia)' }}
+        />
+      )}
 
       {v.grafico && (
         <>
           {/* empurra o gráfico para baixo, sem nunca encostar no texto */}
           <div style={{ flex: '1 0 14px' }} />
-          <Grafico g={v.grafico} largura={LARGURA} variante="compacto" maxLinhas={v.texto.length > 230 ? 4 : 5} style={{ paddingTop: 12, borderTop: LINHA }} />
+          <Grafico g={v.grafico} largura={LARGURA} variante="compacto" maxLinhas={linhasGrafico.linhas} style={{ paddingTop: 12, borderTop: LINHA }} />
         </>
       )}
 
       <div style={{ marginTop: v.grafico ? 16 : 'auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14 }}>
         <SeloRecomendacao tipo={v.recomendacao}>
-          <Editavel id={`veiculo.${v.id}.recomendacao`} campo={`Recomendação · ${v.nome}`} padrao={RECOMENDACAO[v.recomendacao].rotulo} />
+          <Editavel id={`veiculo.${v.id}.recomendacao`} campo={`Custo-benefício · ${v.nome}`} padrao={RECOMENDACAO[v.recomendacao].rotulo} />
         </SeloRecomendacao>
         {v.fonte && (
           <span style={{ fontSize: 12, color: TEXTO_FRACO, textAlign: 'right' }}>

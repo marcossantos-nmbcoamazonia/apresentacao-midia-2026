@@ -17,8 +17,10 @@ A sequência segue o deck de 2025, mais curta e direta:
 7. divisor "Por meio" e um slide por meio (internet, mídia exterior, TV, jornal
    e revista, rádio);
 8. divisor "Por veículo" e dois veículos por slide, cada um com leitura e
-   recomendação;
-9. próximos passos (rever os veículos em atenção, fechar o Fim de Ano);
+   selo de custo-benefício;
+9. observação: as métricas do Fim de Ano (ainda no ar) não entraram na
+   contabilização; o investimento nela está no total. O deck não traz
+   recomendação de compra: a decisão fica com o banco;
 10. obrigado.
 
 A casca (navegação, PDF, grade de slides, identidade visual) veio da
@@ -54,8 +56,7 @@ API 00px exige um proxy, então `scripts/extrair-dados.mjs` faz tudo uma vez:
 4. grava o JSON.
 
 O deck só desenha o JSON. Se uma fonte falhar, a extração usa o último cache e
-avisa. Se não houver cache, a fonte aparece na nota do slide "Próximos passos"
-e a pílula de status fica vermelha.
+avisa. Se não houver cache, a pílula de status fica vermelha.
 
 **Para atualizar os números:** rode `npm run dados` e recarregue o deck.
 
@@ -103,18 +104,36 @@ deck usa só contagens.
   exterior, o próprio veículo. O cruzamento com a entrega é pelo veículo.
 - **Cobertura**: parte da PI fora do Fim de Ano com entrega medida.
 
-### Recomendação por veículo
+### Custo-benefício por veículo
 
-| Status | Recomendação |
+O selo é uma leitura de eficiência, não uma indicação de compra: alguns
+veículos entram pela presença regional, não só pela entrega.
+
+| Status | Selo |
 |---|---|
-| Destaque | Recomendado continuar |
-| No esperado | Avaliar |
-| Atenção | Não recomendado |
+| Destaque | Bom custo-benefício |
+| No esperado | Custo-benefício médio |
+| Atenção | Baixo custo-benefício |
 | Sem medição | Necessário solicitar métricas |
 
-- **Recomendado continuar** só sai com pelo menos metade da PI medida. Abaixo
-  disso, um destaque vira "Avaliar".
-- **Com menos de 1/4 da PI medida**, a recomendação é solicitar métricas.
+- **Bom custo-benefício** só sai com pelo menos metade da PI medida. Abaixo
+  disso, um destaque fica com "Custo-benefício médio".
+- **Com menos de 1/4 da PI medida**, o selo é "Necessário solicitar métricas".
+
+### "Ou seja" (linguagem do cliente)
+
+Os resultados positivos, o alerta e cada cartão de veículo têm, abaixo do texto
+técnico, uma frase destacada em "*Ou seja,*". Ela diz o mesmo sem siglas: o que
+ganhamos e o que perdemos ("pagamos menos que em veículos parecidos, mas o
+anúncio foi menos clicado que a média"). A frase sai dos mesmos sinais que
+definem o selo (custo contra a mediana, viewability, CTR e conclusão contra o
+benchmark de 2025, entrega contra o contratado, cobertura). Nas plataformas, a
+comparação é com o ano anterior. A frase é editável como os outros textos
+(`<id>.ouSeja`).
+
+O cartão mede a própria altura: se o texto ou o "Ou seja" crescer (inclusive
+depois de uma edição), o gráfico perde linhas de contexto até caber, com no
+mínimo duas.
 - **Plataformas** (Meta, Google, LinkedIn): abaixo de 50% de gasto reportado
   sobre a PI, ficam sem medição. Acima disso, o veredito vem da comparação com
   2025.
@@ -134,9 +153,8 @@ snapshot, montados em `extrair-dados.mjs`). O componente que desenha é
 | TV | Custo médio por inserção entre os canais, com a mediana |
 | Plataformas | Variação de cada KPI em relação a 2025 (pior ← → melhor) |
 | Sem medição | PI por campanha, ou PI × entrega medida |
-| Positivos | Variação da Meta, leads por campanha, quanto o CPM ficou abaixo da mediana |
+| Positivos | Variação da Meta, leads por campanha, veículos com maior aproveitamento da verba |
 | Alerta | PI de cada veículo em atenção e o ponto principal |
-| Próximos passos | Ponto principal e o que pedir na renovação; Fim de Ano em veiculação por meio |
 
 Regras dos gráficos:
 - **Pares**: um par acima de 4× a mediana fica de fora, para não achatar os
@@ -289,8 +307,8 @@ src/
   slides/Meios.tsx      um slide por meio
   slides/Veiculos.tsx   dois veículos por slide
   slides/Grafico.tsx    barras horizontais dos slides (pares, variação, quebras)
-  slides/Fechamento.tsx próximos passos e obrigado
-  slides/ui.tsx         formatação, selos de status e de recomendação
+  slides/Fechamento.tsx observação do Fim de Ano e obrigado
+  slides/ui.tsx         formatação, selos de status e de custo-benefício
   textos/Textos.tsx     textos editáveis e modal de edição
   deck/                 motor da apresentação (da casca COPAC)
 ```

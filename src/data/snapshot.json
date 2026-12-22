@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-22T18:25:47.455Z",
+ "geradoEm": "2026-12-22T19:47:01.869Z",
  "ano": 2026,
  "dadosAte": "2026-12-14",
  "fontes": [
@@ -734,7 +734,8 @@
   {
    "id": "positivo.meta",
    "titulo": "Meta mais eficiente que em 2025",
-   "texto": "Em relação a 2025, melhorou o CPM (−24% na compra por CPM) e o CPC (−11% na compra por CPC); piorou o CTR (−73% na compra por CPM) e o custo por engajamento (+68% na compra por CPE). 29.559 leads a R$ 5,39 cada, o menor custo por lead entre as plataformas.",
+   "texto": "29.559 leads a R$ 5,39 cada, o menor custo por lead entre as plataformas.",
+   "ouSeja": "*Ou seja,* em relação a 2025, aparecer para o público e cada clique ficaram mais baratos, mas cada interação ficou mais cara e menos gente clicou nos anúncios pagos por exibição.",
    "valor": 520496.04,
    "grafico": {
     "titulo": "Variação em relação a 2025",
@@ -743,7 +744,6 @@
     "linhas": [
      {
       "rotulo": "CPC",
-      "detalhe": "compra por CPC",
       "valor": 0.112264,
       "texto": "−11%",
       "tom": "bom"
@@ -757,7 +757,6 @@
      },
      {
       "rotulo": "CPM",
-      "detalhe": "compra por CPM",
       "valor": 0.23737,
       "texto": "−24%",
       "tom": "bom"
@@ -771,7 +770,6 @@
      },
      {
       "rotulo": "CPE",
-      "detalhe": "compra por CPE",
       "valor": -0.68493,
       "texto": "+68%",
       "tom": "ruim"
@@ -782,7 +780,8 @@
   {
    "id": "positivo.leads",
    "titulo": "82.882 leads nas campanhas de performance",
-   "texto": "Capital de Giro: 40.549 leads a R$ 4,69, Capital de Giro · Etapa 2: 14.046 leads a R$ 8,86 e Custeio Agrícola: 28.287 leads a R$ 15,17. Google Busca e PMax trouxeram 55.074 leads; a Meta, 29.559.",
+   "texto": "O Google (busca e Performance Max) trouxe 55.074 leads; a Meta, 29.559.",
+   "ouSeja": "*Ou seja,* as campanhas geraram 82.882 contatos de pessoas interessadas; no Capital de Giro, cada contato custou R$ 4,69.",
    "valor": null,
    "grafico": {
     "titulo": "Leads por campanha",
@@ -813,50 +812,51 @@
   {
    "id": "positivo.portais",
    "titulo": "6 portais e veículos digitais em destaque",
-   "texto": "Globo.com e PEGN, UOL, R7, Veja, MidiaNews e mais 1: custo abaixo da mediana do grupo e viewability, CTR ou conclusão acima do benchmark de 2025. Globo.com e PEGN, CPM efetivo de R$ 13,48, abaixo da mediana do grupo (R$ 28,68) e CTR de 0,23% (benchmark 0,16%).",
+   "texto": "Globo.com e PEGN, UOL, R7, Veja, MidiaNews e O Imparcial (MA): custo abaixo da mediana do grupo e viewability, CTR ou conclusão acima do benchmark de 2025.",
+   "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos e os anúncios foram mais vistos ou mais clicados que a média de 2025.",
    "valor": 562248.31,
    "grafico": {
-    "titulo": "Quanto o CPM efetivo ficou abaixo da mediana do grupo",
+    "titulo": "Veículos com maior aproveitamento da verba",
     "tipo": "barras",
     "unidade": "pct",
     "linhas": [
      {
       "rotulo": "UOL",
-      "detalhe": "CPM R$ 8,81 · mediana R$ 28,68",
+      "detalhe": "R$ 8,81",
       "valor": 0.69291,
-      "texto": "69% abaixo",
+      "texto": "69% mais barato",
       "tom": "bom"
      },
      {
       "rotulo": "R7",
-      "detalhe": "CPM R$ 13,03 · mediana R$ 28,68",
+      "detalhe": "R$ 13,03",
       "valor": 0.545575,
-      "texto": "55% abaixo",
+      "texto": "55% mais barato",
       "tom": "bom"
      },
      {
       "rotulo": "Globo.com e PEGN",
-      "detalhe": "CPM R$ 13,48 · mediana R$ 28,68",
+      "detalhe": "R$ 13,48",
       "valor": 0.529899,
-      "texto": "53% abaixo",
+      "texto": "53% mais barato",
       "tom": "bom"
      },
      {
       "rotulo": "MidiaNews",
-      "detalhe": "CPM R$ 16,45 · mediana R$ 19,53",
+      "detalhe": "R$ 16,45",
       "valor": 0.157958,
-      "texto": "16% abaixo",
+      "texto": "16% mais barato",
       "tom": "bom"
      },
      {
       "rotulo": "O Imparcial (MA)",
-      "detalhe": "CPM R$ 17,48 · mediana R$ 19,53",
+      "detalhe": "R$ 17,48",
       "valor": 0.105152,
-      "texto": "11% abaixo",
+      "texto": "11% mais barato",
       "tom": "bom"
      }
     ],
-    "nota": "Veja: destaque por viewability e CTR."
+    "nota": "Preço por mil exibições, comparado ao preço típico dos veículos do mesmo grupo. Veja também se destacou: anúncio mais visto e mais clicado que a média de 2025."
    }
   }
  ],
@@ -864,7 +864,8 @@
   {
    "id": "alerta.atencao",
    "titulo": "15 veículos com entrega abaixo ou custo acima do esperado",
-   "texto": "IDEAL, DOL (Diário do Pará), Kallas, Valor Econômico, LedMe e mais 10. IDEAL: CPM efetivo de R$ 44,11, 2,6× a mediana do grupo (R$ 16,84) e CTR de 0,04% (benchmark 0,14%).",
+   "texto": "Pelo principal ponto de cada um: 8 por custo acima da mediana do grupo, 4 por viewability abaixo do benchmark e 3 por entrega abaixo do contratado.",
+   "ouSeja": "*Ou seja,* em 8 pagamos mais caro que em veículos parecidos, em 4 o anúncio foi menos visto que a média e em 3 recebemos menos do que foi comprado.",
    "valor": 2028925.992624,
    "grafico": {
     "titulo": "PI de cada veículo e o principal ponto de atenção",
@@ -981,64 +982,75 @@
      "id": "internet:GOOGLE",
      "nome": "Google Ads",
      "investimento": 713827.03,
-     "status": "regular"
+     "status": "regular",
+     "ponto": null
     },
     {
      "id": "internet:META",
      "nome": "Meta",
      "investimento": 520496.04,
-     "status": "destaque"
+     "status": "destaque",
+     "ponto": null
     },
     {
      "id": "internet:MIDIA MINDS",
      "nome": "Mídia Minds",
      "investimento": 355691.12,
-     "status": "sem-medicao"
+     "status": "sem-medicao",
+     "ponto": null
     },
     {
      "id": "internet:IDEAL",
      "nome": "IDEAL",
      "investimento": 334999.14,
-     "status": "atencao"
+     "status": "atencao",
+     "ponto": "custo 2,6× o de veículos parecidos"
     },
     {
      "id": "internet:UBER",
      "nome": "Uber",
      "investimento": 329186.70912,
-     "status": "sem-medicao"
+     "status": "sem-medicao",
+     "ponto": null
     },
     {
      "id": "internet:DOL",
      "nome": "DOL (Diário do Pará)",
      "investimento": 297596.48,
-     "status": "atencao"
+     "status": "atencao",
+     "ponto": "veiculou 65 de 177 diárias contratadas"
     },
     {
      "id": "internet:VALOR ECONOMICO",
      "nome": "Valor Econômico",
      "investimento": 295726.94,
-     "status": "atencao"
+     "status": "atencao",
+     "ponto": "custo 2,8× o de veículos parecidos"
     },
     {
      "id": "internet:ALRIGHT",
      "nome": "Alright",
      "investimento": 249981.93,
-     "status": "regular"
+     "status": "regular",
+     "ponto": null
     },
     {
      "id": "internet:GO ON",
      "nome": "GO ON",
      "investimento": 248780.41,
-     "status": "regular"
+     "status": "regular",
+     "ponto": null
     },
     {
      "id": "internet:METROPOLES",
      "nome": "Metrópoles",
      "investimento": 229795.45,
-     "status": "regular"
+     "status": "regular",
+     "ponto": null
     }
    ],
    "outros": 47,
+   "outroUnico": null,
    "grafico": {
     "titulo": "Investimento por campanha",
     "tipo": "barras",
@@ -1119,64 +1131,75 @@
      "id": "exterior:JCDECAUX",
      "nome": "JCDecaux",
      "investimento": 618820.94,
-     "status": "regular"
+     "status": "regular",
+     "ponto": null
     },
     {
      "id": "exterior:BUREAU DE MIDIA",
      "nome": "Bureau de Mídia",
      "investimento": 407754.09,
-     "status": "regular"
+     "status": "regular",
+     "ponto": null
     },
     {
      "id": "exterior:ELETROMIDIA",
      "nome": "Eletromidia",
      "investimento": 381518.45713,
-     "status": "regular"
+     "status": "regular",
+     "ponto": null
     },
     {
      "id": "exterior:NEOOH",
      "nome": "NEOOH",
      "investimento": 357798.75,
-     "status": "regular"
+     "status": "regular",
+     "ponto": null
     },
     {
      "id": "exterior:HELLOO",
      "nome": "Helloo",
      "investimento": 301711.5,
-     "status": "regular"
+     "status": "regular",
+     "ponto": null
     },
     {
      "id": "exterior:ULTRAOOH",
      "nome": "UltraOOH",
      "investimento": 298695.07,
-     "status": "sem-medicao"
+     "status": "sem-medicao",
+     "ponto": null
     },
     {
      "id": "exterior:KALLAS",
      "nome": "Kallas",
      "investimento": 296842.05,
-     "status": "atencao"
+     "status": "atencao",
+     "ponto": "preço 2,4× o dos outros fornecedores"
     },
     {
      "id": "exterior:LEGACY",
      "nome": "Legacy",
      "investimento": 267761.19,
-     "status": "sem-medicao"
+     "status": "sem-medicao",
+     "ponto": null
     },
     {
      "id": "exterior:GOL MIDIA",
      "nome": "Gol Mídia",
      "investimento": 258315.94,
-     "status": "regular"
+     "status": "regular",
+     "ponto": null
     },
     {
      "id": "exterior:LEDME",
      "nome": "LedMe",
      "investimento": 232847.12,
-     "status": "atencao"
+     "status": "atencao",
+     "ponto": "preço 2,4× o dos outros fornecedores"
     }
    ],
    "outros": 8,
+   "outroUnico": null,
    "grafico": {
     "titulo": "Investimento por campanha",
     "tipo": "barras",
@@ -1257,64 +1280,78 @@
      "id": "tv:GRUPO:GLOBO",
      "nome": "Globo e afiliadas",
      "investimento": 988086.0424,
-     "status": "regular"
+     "status": "regular",
+     "ponto": null
     },
     {
      "id": "tv:GRUPO:SBT",
      "nome": "SBT",
      "investimento": 668713.23,
-     "status": "regular"
+     "status": "regular",
+     "ponto": null
     },
     {
      "id": "tv:GRUPO:RECORD",
      "nome": "Record",
      "investimento": 268739.0956,
-     "status": "regular"
+     "status": "regular",
+     "ponto": null
     },
     {
      "id": "tv:TIMES BRASIL",
      "nome": "Times Brasil (CNBC)",
      "investimento": 188000,
-     "status": "regular"
+     "status": "regular",
+     "ponto": null
     },
     {
      "id": "tv:GRUPO:BAND",
      "nome": "Band",
      "investimento": 114047.98,
-     "status": "regular"
+     "status": "regular",
+     "ponto": null
     },
     {
      "id": "tv:AMAZON SAT",
      "nome": "Amazon Sat",
      "investimento": 112367.84,
-     "status": "regular"
+     "status": "regular",
+     "ponto": null
     },
     {
      "id": "tv:GRUPO:FUNDACAO NAZARE",
      "nome": "TV Nazaré",
      "investimento": 70000,
-     "status": "sem-medicao"
+     "status": "sem-medicao",
+     "ponto": null
     },
     {
      "id": "tv:GRUPO:REDE TV",
      "nome": "RedeTV!",
      "investimento": 34172.9328,
-     "status": "regular"
+     "status": "regular",
+     "ponto": null
     },
     {
      "id": "tv:CANAL RURAL",
      "nome": "Canal Rural",
      "investimento": 25898.88,
-     "status": "regular"
+     "status": "regular",
+     "ponto": null
     },
     {
      "id": "tv:AGROCANAL",
      "nome": "AgroCanal",
      "investimento": 12972,
-     "status": "regular"
+     "status": "regular",
+     "ponto": null
     }
    ],
    "outros": 1,
+   "outroUnico": {
+    "nome": "Canal do Boi",
+    "investimento": 11505.6
+   },
    "grafico": {
     "titulo": "Investimento por campanha",
     "tipo": "barras",
@@ -1390,16 +1427,19 @@
      "id": "impressos:GRUPO:RBA",
      "nome": "Grupo RBA (Diário do Pará)",
      "investimento": 337930,
-     "status": "sem-medicao"
+     "status": "sem-medicao",
+     "ponto": null
     },
     {
      "id": "impressos:GRUPO:LIBERAL",
      "nome": "Grupo Liberal",
      "investimento": 168095.406,
-     "status": "sem-medicao"
+     "status": "sem-medicao",
+     "ponto": null
     }
    ],
    "outros": 0,
+   "outroUnico": null,
    "grafico": {
     "titulo": "Investimento por campanha",
     "tipo": "barras",
@@ -1465,64 +1505,75 @@
      "id": "radio:GRUPO:ROMA",
      "nome": "Grupo Roma",
      "investimento": 49120.88,
-     "status": null
+     "status": null,
+     "ponto": null
     },
     {
      "id": "radio:GRUPO:BAND",
      "nome": "Band",
      "investimento": 24553.22,
-     "status": null
+     "status": null,
+     "ponto": null
     },
     {
      "id": "radio:RADIO CURIMA",
      "nome": "Rádio Curima",
      "investimento": 19287,
-     "status": null
+     "status": null,
+     "ponto": null
     },
     {
      "id": "radio:GRUPO:MIX",
      "nome": "Mix FM",
      "investimento": 18048,
-     "status": null
+     "status": null,
+     "ponto": null
     },
     {
      "id": "radio:RADIO CORREIO FM MARABA 92,1",
      "nome": "Rádio Correio FM Marabá 92,1",
      "investimento": 17907.68,
-     "status": null
+     "status": null,
+     "ponto": null
     },
     {
      "id": "radio:CORREIO FM PARAUAPEBAS",
      "nome": "Correio FM Parauapebas",
      "investimento": 17907.68,
-     "status": null
+     "status": null,
+     "ponto": null
     },
     {
      "id": "radio:LIDERANCA FM",
      "nome": "Liderança FM",
      "investimento": 17907.68,
-     "status": null
+     "status": null,
+     "ponto": null
     },
     {
      "id": "radio:RD ALVORADA AM",
      "nome": "Rd Alvorada AM",
      "investimento": 15678.75,
-     "status": null
+     "status": null,
+     "ponto": null
     },
     {
      "id": "radio:RADIO 91 FM - PA",
      "nome": "Rádio 91 FM - PA",
      "investimento": 13761.6,
-     "status": null
+     "status": null,
+     "ponto": null
     },
     {
      "id": "radio:RADIO CLUBE DE MARABA FM- PA",
      "nome": "Rádio Clube de Marabá FM- PA",
      "investimento": 13761.6,
-     "status": null
+     "status": null,
+     "ponto": null
     }
    ],
    "outros": 32,
+   "outroUnico": null,
    "grafico": {
     "titulo": "Investimento por campanha",
     "tipo": "barras",
@@ -1616,7 +1667,7 @@
    "status": "regular",
    "grave": false,
    "motivos": [
-    "em relação a 2025, melhorou o VTR (+608% na compra por CPM); piorou o CPM (+152% na compra por CPM)"
+    "em relação a 2025, melhorou o VTR (+608%); piorou o CPM (+152%)"
    ],
    "sinais": [
     {
@@ -1627,7 +1678,9 @@
      "referencia": 1.820688,
      "tipo": "x",
      "menorMelhor": null,
-     "curto": "CPM +152% em relação a 2025 (compra por CPM)"
+     "compra": "CPM",
+     "repetido": false,
+     "curto": "CPM +152% em relação a 2025"
     },
     {
      "lado": "pos",
@@ -1637,7 +1690,9 @@
      "referencia": 0.025206,
      "tipo": "x",
      "menorMelhor": null,
-     "curto": "VTR +608% em relação a 2025 (compra por CPM)"
+     "compra": "CPM",
+     "repetido": false,
+     "curto": "VTR +608% em relação a 2025"
     }
    ],
    "grafico": {
@@ -1647,23 +1702,22 @@
     "linhas": [
      {
       "rotulo": "CPM",
-      "detalhe": "compra por CPM",
       "valor": -1,
       "texto": "+152%",
       "tom": "ruim"
      },
      {
       "rotulo": "VTR",
-      "detalhe": "compra por CPM",
       "valor": 1,
       "texto": "+608%",
       "tom": "bom"
      }
     ]
    },
-   "revisao": null,
-   "texto": "20.363.598 impressões, 395.369 cliques e 55.074 leads a R$ 9,25 cada, segundo a própria plataforma. Em relação a 2025, melhorou o VTR (+608% na compra por CPM); piorou o CPM (+152% na compra por CPM). A campanha Google Always On · 2º semestre (R$ 313.738) não tem planilha de resultados.",
+   "texto": "20.363.598 impressões, 395.369 cliques e 55.074 leads a R$ 9,25 cada, segundo a própria plataforma. A campanha Google Always On · 2º semestre (R$ 313.738) não tem planilha de resultados.",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* em relação a 2025, mais gente viu os vídeos até o fim, mas aparecer para o público ficou mais caro.",
+   "ponto": null,
    "noDeck": true
   },
   {
@@ -1716,7 +1770,7 @@
    "status": "destaque",
    "grave": false,
    "motivos": [
-    "em relação a 2025, melhorou o CPM (−24% na compra por CPM) e o CPC (−11% na compra por CPC); piorou o CTR (−73% na compra por CPM) e o custo por engajamento (+68% na compra por CPE)"
+    "em relação a 2025, melhorou o CPM (−24%) e o CPC (−11%); piorou o CTR da compra por CPM (−73%) e o custo por engajamento (+68%)"
    ],
    "sinais": [
     {
@@ -1727,7 +1781,9 @@
      "referencia": 3.132862,
      "tipo": "x",
      "menorMelhor": null,
-     "curto": "CPM −24% em relação a 2025 (compra por CPM)"
+     "compra": "CPM",
+     "repetido": false,
+     "curto": "CPM −24% em relação a 2025"
     },
     {
      "lado": "neg",
@@ -1737,7 +1793,9 @@
      "referencia": 0.006566,
      "tipo": "x",
      "menorMelhor": null,
-     "curto": "CTR −73% em relação a 2025 (compra por CPM)"
+     "compra": "CPM",
+     "repetido": true,
+     "curto": "CTR da compra por CPM −73% em relação a 2025"
     },
     {
      "lado": "pos",
@@ -1747,7 +1805,9 @@
      "referencia": 0.779221,
      "tipo": "x",
      "menorMelhor": null,
-     "curto": "CPC −11% em relação a 2025 (compra por CPC)"
+     "compra": "CPC",
+     "repetido": false,
+     "curto": "CPC −11% em relação a 2025"
     },
     {
      "lado": "pos",
@@ -1757,7 +1817,9 @@
      "referencia": 0.002439,
      "tipo": "x",
      "menorMelhor": null,
-     "curto": "CTR +95% em relação a 2025 (compra por CPC)"
+     "compra": "CPC",
+     "repetido": true,
+     "curto": "CTR da compra por CPC +95% em relação a 2025"
     },
     {
      "lado": "neg",
@@ -1767,7 +1829,9 @@
      "referencia": 0.028108,
      "tipo": "x",
      "menorMelhor": null,
-     "curto": "custo por engajamento +68% em relação a 2025 (compra por CPE)"
+     "compra": "CPE",
+     "repetido": false,
+     "curto": "custo por engajamento +68% em relação a 2025"
     },
     {
      "lado": "pos",
@@ -1777,7 +1841,9 @@
      "referencia": 0.00242,
      "tipo": "x",
      "menorMelhor": null,
-     "curto": "CTR +368% em relação a 2025 (compra por CPE)"
+     "compra": "CPE",
+     "repetido": true,
+     "curto": "CTR da compra por CPE +368% em relação a 2025"
     }
    ],
    "grafico": {
@@ -1787,7 +1853,6 @@
     "linhas": [
      {
       "rotulo": "CPC",
-      "detalhe": "compra por CPC",
       "valor": 0.112264,
       "texto": "−11%",
       "tom": "bom"
@@ -1801,7 +1866,6 @@
      },
      {
       "rotulo": "CPM",
-      "detalhe": "compra por CPM",
       "valor": 0.23737,
       "texto": "−24%",
       "tom": "bom"
@@ -1815,16 +1879,16 @@
      },
      {
       "rotulo": "CPE",
-      "detalhe": "compra por CPE",
       "valor": -0.68493,
       "texto": "+68%",
       "tom": "ruim"
      }
     ]
    },
-   "revisao": null,
-   "texto": "143.281.430 impressões, 517.855 cliques e 29.559 leads a R$ 5,39 cada, segundo a própria plataforma. Em relação a 2025, melhorou o CPM (−24% na compra por CPM) e o CPC (−11% na compra por CPC); piorou o CTR (−73% na compra por CPM) e o custo por engajamento (+68% na compra por CPE).",
+   "texto": "143.281.430 impressões, 517.855 cliques e 29.559 leads a R$ 5,39 cada, segundo a própria plataforma.",
    "recomendacao": "continuar",
+   "ouSeja": "*Ou seja,* em relação a 2025, aparecer para o público e cada clique ficaram mais baratos, mas cada interação ficou mais cara e menos gente clicou nos anúncios pagos por exibição.",
+   "ponto": null,
    "noDeck": true
   },
   {
@@ -1901,9 +1965,10 @@
      }
     ]
    },
-   "revisao": null,
    "texto": "Nenhum relatório de entrega nas fontes do dashboard; o GA4 registra 28.373 sessões vindas do veículo (R$ 12,54 por sessão).",
    "recomendacao": "solicitar-metricas",
+   "ouSeja": "*Ou seja,* não há como saber se o que foi comprado foi entregue: é preciso pedir os números ao veículo.",
+   "ponto": null,
    "noDeck": true
   },
   {
@@ -2028,12 +2093,10 @@
      "valor": 16.841465
     }
    },
-   "revisao": {
-    "ponto": "CPM 2,6× a mediana",
-    "pedir": "CPM até R$ 16,84"
-   },
-   "texto": "6.800.791 impressões e 2.468 cliques medidos no AdServer. Ponto de atenção: CPM efetivo de R$ 44,11, 2,6× a mediana do grupo (R$ 16,84) e CTR de 0,04% (benchmark 0,14%). Círio 2026 aguarda a API do AdServer (00px).",
+   "texto": "6.800.791 impressões e 2.468 cliques medidos no AdServer. Ponto de atenção: CPM efetivo de R$ 44,11, 2,6× a mediana do grupo (R$ 16,84) e CTR de 0,04% (benchmark 0,14%). Os números de Círio 2026 ainda não chegaram.",
    "recomendacao": "nao-recomendado",
+   "ouSeja": "*Ou seja,* o anúncio foi mais visto, mas menos clicado que a média; pagamos mais caro que em veículos parecidos.",
+   "ponto": "custo 2,6× o de veículos parecidos",
    "noDeck": true
   },
   {
@@ -2091,9 +2154,10 @@
      }
     ]
    },
-   "revisao": null,
    "texto": "Nenhum relatório de entrega nas fontes do dashboard. R$ 129.249 ainda em veiculação (Fim de Ano · Manifesto).",
    "recomendacao": "solicitar-metricas",
+   "ouSeja": "*Ou seja,* não há como saber se o que foi comprado foi entregue: é preciso pedir os números ao veículo.",
+   "ponto": null,
    "noDeck": true
   },
   {
@@ -2237,12 +2301,10 @@
      "valor": 28.677633
     }
    },
-   "revisao": {
-    "ponto": "65 de 177 diárias com entrega",
-    "pedir": "compensar 112 diárias"
-   },
    "texto": "771.882 impressões e 443 cliques medidos no AdServer. Ponto de atenção: 65 dias com entrega para 177 diárias contratadas e CPM efetivo de R$ 303, 10,6× a mediana do grupo (R$ 28,68). R$ 55.855 ainda em veiculação (Fim de Ano · Manifesto).",
    "recomendacao": "nao-recomendado",
+   "ouSeja": "*Ou seja,* o anúncio foi mais visto, mas menos clicado que a média; a campanha ficou no ar menos dias que o contratado.",
+   "ponto": "veiculou 65 de 177 diárias contratadas",
    "noDeck": true
   },
   {
@@ -2361,12 +2423,10 @@
      "valor": 28.677633
     }
    },
-   "revisao": {
-    "ponto": "CPM 2,8× a mediana",
-    "pedir": "CPM até R$ 28,68"
-   },
    "texto": "1.161.936 impressões e 798 cliques medidos no AdServer. Ponto de atenção: CPM efetivo de R$ 81,52, 2,8× a mediana do grupo (R$ 28,68) e CTR de 0,07% (benchmark 0,16%). R$ 101.012 ainda em veiculação (Fim de Ano · Manifesto). R$ 100.000 da PI fora do Fim de Ano não tem relatório de entrega.",
    "recomendacao": "nao-recomendado",
+   "ouSeja": "*Ou seja,* pagamos mais caro que em veículos parecidos e o anúncio foi menos clicado que a média.",
+   "ponto": "custo 2,8× o de veículos parecidos",
    "noDeck": true
   },
   {
@@ -2465,9 +2525,10 @@
      "valor": 16.841465
     }
    },
-   "revisao": null,
    "texto": "8.177.854 impressões e 6.103 cliques medidos no AdServer. Dentro do esperado: viewability de 86% (benchmark 82%). R$ 69.640 da PI fora do Fim de Ano não tem relatório de entrega.",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* o anúncio foi mais visto que a média.",
+   "ponto": null,
    "noDeck": true
   },
   {
@@ -2577,9 +2638,10 @@
      "valor": 16.841465
     }
    },
-   "revisao": null,
-   "texto": "12.718.475 impressões e 3.561 cliques medidos no AdServer. Dentro do esperado: CPM efetivo de R$ 9,78, abaixo da mediana do grupo (R$ 16,84), mas CTR de 0,03% (benchmark 0,14%). Capital de Giro · Etapa 2 aguarda a API do AdServer (00px). R$ 124.386 da PI fora do Fim de Ano não tem relatório de entrega.",
+   "texto": "12.718.475 impressões e 3.561 cliques medidos no AdServer. Dentro do esperado: CPM efetivo de R$ 9,78, abaixo da mediana do grupo (R$ 16,84), mas CTR de 0,03% (benchmark 0,14%). Os números de Capital de Giro · Etapa 2 ainda não chegaram. R$ 124.386 da PI fora do Fim de Ano não tem relatório de entrega.",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos, mas o anúncio foi menos clicado que a média.",
+   "ponto": null,
    "noDeck": true
   },
   {
@@ -2687,9 +2749,10 @@
      "valor": 28.677633
     }
    },
-   "revisao": null,
    "texto": "3.557.083 impressões e 4.060 cliques medidos no AdServer. Dentro do esperado: CPM efetivo de R$ 26,43, abaixo da mediana do grupo (R$ 28,68). R$ 36.848 ainda em veiculação (Fim de Ano · Manifesto). R$ 98.947 da PI fora do Fim de Ano não tem relatório de entrega.",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos, mas só 49% do valor tem entrega comprovada.",
+   "ponto": null,
    "noDeck": true
   },
   {
@@ -2803,9 +2866,10 @@
      "valor": 28.677633
     }
    },
-   "revisao": null,
    "texto": "13.945.164 impressões e 31.698 cliques medidos no AdServer. Destaque: CPM efetivo de R$ 13,48, abaixo da mediana do grupo (R$ 28,68) e CTR de 0,23% (benchmark 0,16%).",
    "recomendacao": "continuar",
+   "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos e o anúncio foi mais clicado que a média.",
+   "ponto": null,
    "noDeck": true
   },
   {
@@ -2927,12 +2991,10 @@
      "valor": 28.677633
     }
    },
-   "revisao": {
-    "ponto": "viewability 43% (benchmark 80%)",
-    "pedir": "viewability de 80% ou mais"
-   },
    "texto": "7.897.900 impressões e 2.030 cliques medidos no AdServer. Ponto de atenção: viewability de 43% (benchmark 80%) e CTR de 0,03% (benchmark 0,16%). R$ 15.642 ainda em veiculação (Fim de Ano · Manifesto).",
    "recomendacao": "nao-recomendado",
+   "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos, mas o anúncio foi menos visto e menos clicado que a média.",
+   "ponto": "anúncio visível em 43% das vezes (média: 80%)",
    "noDeck": true
   },
   {
@@ -2968,9 +3030,10 @@
    ],
    "sinais": [],
    "grafico": null,
-   "revisao": null,
    "texto": "Em veiculação em Fim de Ano · Manifesto até 03/01/2027; entra na avaliação quando os relatórios fecharem.",
    "recomendacao": "em-veiculacao",
+   "ouSeja": null,
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -3006,9 +3069,10 @@
    ],
    "sinais": [],
    "grafico": null,
-   "revisao": null,
    "texto": "Em veiculação em Fim de Ano · Manifesto até 03/01/2027; entra na avaliação quando os relatórios fecharem.",
    "recomendacao": "em-veiculacao",
+   "ouSeja": null,
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -3118,12 +3182,10 @@
      }
     ]
    },
-   "revisao": {
-    "ponto": "59% dos cliques contratados",
-    "pedir": "compensar 13.062 cliques"
-   },
    "texto": "39.296 cliques medidos no AdServer. Ponto de atenção: 19.053 cliques de 32.115 contratados (59%) e CPC efetivo de R$ 7,92 contra R$ 4,70 contratado.",
    "recomendacao": "nao-recomendado",
+   "ouSeja": "*Ou seja,* o veículo entregou menos do que foi comprado e cada clique saiu mais caro que o contratado.",
+   "ponto": "entregou 59% do contratado",
    "noDeck": true
   },
   {
@@ -3159,9 +3221,10 @@
    ],
    "sinais": [],
    "grafico": null,
-   "revisao": null,
    "texto": "Em veiculação em Fim de Ano · Manifesto até 03/01/2027; entra na avaliação quando os relatórios fecharem.",
    "recomendacao": "em-veiculacao",
+   "ouSeja": null,
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -3213,9 +3276,10 @@
      }
     ]
    },
-   "revisao": null,
    "texto": "2.290.679 impressões e 3.611 cliques, segundo a própria plataforma. A plataforma reporta R$ 26.547 gastos para R$ 149.930 em PI (18%): faltam os resultados de Always On Meta + LinkedIn.",
+   "ouSeja": "*Ou seja,* a plataforma mostra o resultado de só parte do que foi investido: faltam os números do restante.",
    "recomendacao": "solicitar-metricas",
+   "ponto": null,
    "noDeck": true
   },
   {
@@ -3314,9 +3378,10 @@
      "valor": 16.841465
     }
    },
-   "revisao": null,
    "texto": "3.855.395 impressões e 1.942 cliques medidos no AdServer. Dentro do esperado: CPM efetivo de R$ 16,84, na mediana do grupo (R$ 16,84). R$ 77.917 da PI fora do Fim de Ano não tem relatório de entrega.",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos, mas só 45% do valor tem entrega comprovada.",
+   "ponto": null,
    "noDeck": true
   },
   {
@@ -3369,9 +3434,10 @@
      }
     ]
    },
-   "revisao": null,
    "texto": "Nenhum relatório de entrega nas fontes do dashboard para Agronegócio (Custeio).",
    "recomendacao": "solicitar-metricas",
+   "ouSeja": "*Ou seja,* não há como saber se o que foi comprado foi entregue: é preciso pedir os números ao veículo.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -3407,9 +3473,10 @@
    ],
    "sinais": [],
    "grafico": null,
-   "revisao": null,
    "texto": "Em veiculação em Fim de Ano · Manifesto até 07/01/2027; entra na avaliação quando os relatórios fecharem.",
    "recomendacao": "em-veiculacao",
+   "ouSeja": null,
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -3445,9 +3512,10 @@
    ],
    "sinais": [],
    "grafico": null,
-   "revisao": null,
    "texto": "Em veiculação em Fim de Ano · Manifesto até 07/01/2027; entra na avaliação quando os relatórios fecharem.",
    "recomendacao": "em-veiculacao",
+   "ouSeja": null,
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -3483,9 +3551,10 @@
    ],
    "sinais": [],
    "grafico": null,
-   "revisao": null,
    "texto": "Em veiculação em Fim de Ano · Manifesto até 07/01/2027; entra na avaliação quando os relatórios fecharem.",
    "recomendacao": "em-veiculacao",
+   "ouSeja": null,
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -3538,9 +3607,10 @@
      }
     ]
    },
-   "revisao": null,
    "texto": "Nenhum relatório de entrega nas fontes do dashboard para Agronegócio (Custeio).",
    "recomendacao": "solicitar-metricas",
+   "ouSeja": "*Ou seja,* não há como saber se o que foi comprado foi entregue: é preciso pedir os números ao veículo.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -3648,9 +3718,10 @@
      "valor": 28.677633
     }
    },
-   "revisao": null,
    "texto": "11.741.174 impressões e 10.105 cliques medidos no AdServer. Destaque: CPM efetivo de R$ 8,81, abaixo da mediana do grupo (R$ 28,68) e viewability de 93% (benchmark 80%).",
    "recomendacao": "continuar",
+   "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos e o anúncio foi mais visto que a média.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -3761,9 +3832,10 @@
      "valor": 16.841465
     }
    },
-   "revisao": null,
-   "texto": "6.045.844 impressões e 0 cliques medidos no AdServer. Destaque: CPM efetivo de R$ 7,62, abaixo da mediana do grupo (R$ 16,84) e 85% das peças ouvidas ou vistas até o fim. R$ 52.640 da PI fora do Fim de Ano não tem relatório de entrega. O resultado é bom, mas cobre só 47% da PI.",
+   "texto": "6.045.844 impressões e 0 cliques medidos no AdServer. Destaque: CPM efetivo de R$ 7,62, abaixo da mediana do grupo (R$ 16,84) e 85% das peças ouvidas ou vistas até o fim. R$ 52.640 da PI fora do Fim de Ano não tem relatório de entrega.",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos e o anúncio foi mais assistido até o fim que a média, mas só 47% do valor tem entrega comprovada.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -3892,9 +3964,10 @@
      "valor": 19.534937
     }
    },
-   "revisao": null,
    "texto": "5.188.412 impressões e 894 cliques medidos no AdServer. Dentro do esperado: CPM efetivo de R$ 12,68, abaixo da mediana do grupo (R$ 19,53) e viewability de 94% (benchmark 21%), mas CTR de 0,02% (benchmark 0,14%). R$ 16.450 ainda em veiculação (Fim de Ano · Manifesto).",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* o anúncio foi mais visto, mas menos clicado que a média; pagamos menos que em veículos parecidos.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -4002,9 +4075,10 @@
      "valor": 28.677633
     }
    },
-   "revisao": null,
    "texto": "3.682.480 impressões e 2.589 cliques medidos no AdServer. Dentro do esperado: CPM efetivo de R$ 26,58, abaixo da mediana do grupo (R$ 28,68), mas CTR de 0,07% (benchmark 0,16%).",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos, mas o anúncio foi menos clicado que a média.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -4122,9 +4196,10 @@
      "valor": 28.677633
     }
    },
-   "revisao": null,
    "texto": "4.154.889 impressões e 2.238 cliques medidos no AdServer. Dentro do esperado: CPM efetivo de R$ 23,51, abaixo da mediana do grupo (R$ 28,68) e viewability de 86% (benchmark 80%), mas CTR de 0,05% (benchmark 0,16%).",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* o anúncio foi mais visto, mas menos clicado que a média; pagamos menos que em veículos parecidos.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -4232,12 +4307,10 @@
      "valor": 28.677633
     }
    },
-   "revisao": {
-    "ponto": "CPM 2,2× a mediana",
-    "pedir": "CPM até R$ 28,68"
-   },
    "texto": "1.519.012 impressões e 882 cliques medidos no AdServer. Ponto de atenção: CPM efetivo de R$ 62,12, 2,2× a mediana do grupo (R$ 28,68) e CTR de 0,06% (benchmark 0,16%).",
    "recomendacao": "nao-recomendado",
+   "ouSeja": "*Ou seja,* pagamos mais caro que em veículos parecidos e o anúncio foi menos clicado que a média.",
+   "ponto": "custo 2,2× o de veículos parecidos",
    "noDeck": false
   },
   {
@@ -4335,9 +4408,10 @@
      "valor": 28.677633
     }
    },
-   "revisao": null,
    "texto": "2.481.322 impressões e 452 cliques medidos no AdServer. Dentro do esperado: CTR de 0,02% (benchmark 0,16%).",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* o anúncio foi menos clicado que a média.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -4445,9 +4519,10 @@
      "valor": 28.677633
     }
    },
-   "revisao": null,
    "texto": "7.213.100 impressões e 14.348 cliques medidos no AdServer. Destaque: CPM efetivo de R$ 13,03, abaixo da mediana do grupo (R$ 28,68) e CTR de 0,20% (benchmark 0,16%).",
    "recomendacao": "continuar",
+   "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos e o anúncio foi mais clicado que a média.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -4555,9 +4630,10 @@
      "valor": 28.677633
     }
    },
-   "revisao": null,
    "texto": "2.832.358 impressões e 1.835 cliques medidos no AdServer. Dentro do esperado: viewability de 84% (benchmark 80%), mas CTR de 0,06% (benchmark 0,16%).",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* o anúncio foi mais visto, mas menos clicado que a média.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -4665,9 +4741,10 @@
      "valor": 28.677633
     }
    },
-   "revisao": null,
    "texto": "3.054.583 impressões e 6.111 cliques medidos no AdServer. Destaque: viewability de 88% (benchmark 80%) e CTR de 0,20% (benchmark 0,16%).",
    "recomendacao": "continuar",
+   "ouSeja": "*Ou seja,* o anúncio foi mais visto e mais clicado que a média.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -4765,9 +4842,10 @@
      "valor": 28.677633
     }
    },
-   "revisao": null,
    "texto": "5.618.654 impressões e 6.023 cliques medidos no AdServer. Dentro do esperado: CPM efetivo de R$ 16,73, abaixo da mediana do grupo (R$ 28,68).",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -4865,9 +4943,10 @@
      "valor": 28.677633
     }
    },
-   "revisao": null,
    "texto": "1.641.361 impressões e 2.322 cliques medidos no AdServer. Dentro do esperado: CPM efetivo de R$ 57,51, 2,0× a mediana do grupo (R$ 28,68).",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* pagamos mais caro que em veículos parecidos.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -4903,9 +4982,10 @@
    ],
    "sinais": [],
    "grafico": null,
-   "revisao": null,
    "texto": "Em veiculação em Fim de Ano · Manifesto até 07/01/2027; entra na avaliação quando os relatórios fecharem.",
    "recomendacao": "em-veiculacao",
+   "ouSeja": null,
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -4941,9 +5021,10 @@
    ],
    "sinais": [],
    "grafico": null,
-   "revisao": null,
-   "texto": "Os dados de Círio 2026 estão no AdServer 00px, que estava fora do ar na extração.",
+   "texto": "Os números de Círio 2026 ainda não chegaram: o sistema que mede a entrega estava fora do ar na extração.",
    "recomendacao": "aguardando-dados",
+   "ouSeja": null,
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -5072,9 +5153,10 @@
      "valor": 19.534937
     }
    },
-   "revisao": null,
    "texto": "1.284.059 impressões e 8.095 cliques medidos no AdServer. Destaque: CPM efetivo de R$ 16,45, abaixo da mediana do grupo (R$ 19,53) e viewability de 28% (benchmark 21%). R$ 5.280 ainda em veiculação (Fim de Ano · Manifesto).",
    "recomendacao": "continuar",
+   "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos e o anúncio foi mais visto e mais clicado que a média.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -5193,9 +5275,10 @@
      "valor": 19.534937
     }
    },
-   "revisao": null,
    "texto": "397.142 impressões e 485 cliques medidos no AdServer. Dentro do esperado: viewability de 26% (benchmark 21%), mas CPM efetivo de R$ 48,97, 2,5× a mediana do grupo (R$ 19,53). R$ 4.862 ainda em veiculação (Fim de Ano · Manifesto).",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* o anúncio foi mais visto que a média, mas pagamos mais caro que em veículos parecidos.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -5314,9 +5397,10 @@
      "valor": 19.534937
     }
    },
-   "revisao": null,
    "texto": "6.548.230 impressões e 3.803 cliques medidos no AdServer. Dentro do esperado: CPM efetivo de R$ 2,67, abaixo da mediana do grupo (R$ 19,53), mas CTR de 0,06% (benchmark 0,14%). R$ 4.366 ainda em veiculação (Fim de Ano · Manifesto).",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos, mas o anúncio foi menos clicado que a média.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -5443,12 +5527,10 @@
      "valor": 19.534937
     }
    },
-   "revisao": {
-    "ponto": "CPM 3,2× a mediana",
-    "pedir": "CPM até R$ 19,53"
-   },
    "texto": "211.605 impressões e 334 cliques medidos no AdServer. Ponto de atenção: CPM efetivo de R$ 61,67, 3,2× a mediana do grupo (R$ 19,53). R$ 3.262 ainda em veiculação (Fim de Ano · Manifesto).",
    "recomendacao": "nao-recomendado",
+   "ouSeja": "*Ou seja,* o anúncio foi mais visto e mais clicado que a média, mas pagamos mais caro que em veículos parecidos.",
+   "ponto": "custo 3,2× o de veículos parecidos",
    "noDeck": false
   },
   {
@@ -5567,9 +5649,10 @@
      "valor": 19.534937
     }
    },
-   "revisao": null,
    "texto": "593.980 impressões e 154 cliques medidos no AdServer. Dentro do esperado: viewability de 31% (benchmark 21%), mas CTR de 0,03% (benchmark 0,14%). R$ 3.206 ainda em veiculação (Fim de Ano · Manifesto).",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* o anúncio foi mais visto, mas menos clicado que a média.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -5688,9 +5771,10 @@
      "valor": 19.534937
     }
    },
-   "revisao": null,
    "texto": "731.747 impressões e 607 cliques medidos no AdServer. Destaque: CPM efetivo de R$ 17,48, abaixo da mediana do grupo (R$ 19,53) e viewability de 66% (benchmark 21%). R$ 3.198 ainda em veiculação (Fim de Ano · Manifesto).",
    "recomendacao": "continuar",
+   "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos e o anúncio foi mais visto que a média.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -5818,12 +5902,10 @@
      "valor": 19.534937
     }
    },
-   "revisao": {
-    "ponto": "viewability 8% (benchmark 21%)",
-    "pedir": "viewability de 21% ou mais"
-   },
    "texto": "3.571.731 impressões e 384 cliques medidos no AdServer. Ponto de atenção: viewability de 8% (benchmark 21%) e CTR de 0,01% (benchmark 0,14%). R$ 3.102 ainda em veiculação (Fim de Ano · Manifesto).",
    "recomendacao": "nao-recomendado",
+   "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos, mas o anúncio foi menos visto e menos clicado que a média.",
+   "ponto": "anúncio visível em 8% das vezes (média: 21%)",
    "noDeck": false
   },
   {
@@ -5942,12 +6024,10 @@
      "valor": 19.534937
     }
    },
-   "revisao": {
-    "ponto": "viewability 8% (benchmark 21%)",
-    "pedir": "viewability de 21% ou mais"
-   },
    "texto": "382.033 impressões e 21 cliques medidos no AdServer. Ponto de atenção: viewability de 8% (benchmark 21%) e CTR de 0,01% (benchmark 0,14%). R$ 2.820 ainda em veiculação (Fim de Ano · Manifesto).",
    "recomendacao": "nao-recomendado",
+   "ouSeja": "*Ou seja,* o anúncio foi menos visto e menos clicado que a média.",
+   "ponto": "anúncio visível em 8% das vezes (média: 21%)",
    "noDeck": false
   },
   {
@@ -6027,9 +6107,10 @@
      }
     ]
    },
-   "revisao": null,
-   "texto": "40.812 impressões e 31 cliques medidos no AdServer. Ponto de atenção: 20 dias com entrega para 30 diárias contratadas. Com só 0% da PI medida, falta comprovar o restante antes de renovar.",
+   "texto": "40.812 impressões e 31 cliques medidos no AdServer. Ponto de atenção: 20 dias com entrega para 30 diárias contratadas.",
    "recomendacao": "solicitar-metricas",
+   "ouSeja": "*Ou seja,* a campanha ficou no ar menos dias que o contratado e só 0% do valor tem entrega comprovada.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -6148,9 +6229,10 @@
      "valor": 19.534937
     }
    },
-   "revisao": null,
    "texto": "201.928 impressões e 498 cliques medidos no AdServer. Dentro do esperado: CTR de 0,25% (benchmark 0,14%), mas CPM efetivo de R$ 55,12, 2,8× a mediana do grupo (R$ 19,53). R$ 2.782 ainda em veiculação (Fim de Ano · Manifesto).",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* o anúncio foi mais clicado que a média, mas pagamos mais caro que em veículos parecidos.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -6269,12 +6351,10 @@
      "valor": 19.534937
     }
    },
-   "revisao": {
-    "ponto": "CPM 3,4× a mediana",
-    "pedir": "CPM até R$ 19,53"
-   },
    "texto": "152.506 impressões e 70 cliques medidos no AdServer. Ponto de atenção: CPM efetivo de R$ 66,57, 3,4× a mediana do grupo (R$ 19,53) e CTR de 0,05% (benchmark 0,14%). R$ 2.538 ainda em veiculação (Fim de Ano · Manifesto).",
    "recomendacao": "nao-recomendado",
+   "ouSeja": "*Ou seja,* pagamos mais caro que em veículos parecidos e o anúncio foi menos clicado que a média.",
+   "ponto": "custo 3,4× o de veículos parecidos",
    "noDeck": false
   },
   {
@@ -6403,9 +6483,10 @@
      "valor": 19.534937
     }
    },
-   "revisao": null,
    "texto": "2.836.368 impressões e 900 cliques medidos no AdServer. Dentro do esperado: CPM efetivo de R$ 3,44, abaixo da mediana do grupo (R$ 19,53) e viewability de 35% (benchmark 21%), mas CTR de 0,03% (benchmark 0,14%). R$ 2.482 ainda em veiculação (Fim de Ano · Manifesto).",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* o anúncio foi mais visto, mas menos clicado que a média; pagamos menos que em veículos parecidos.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -6532,12 +6613,10 @@
      "valor": 19.534937
     }
    },
-   "revisao": {
-    "ponto": "CPM 6,5× a mediana",
-    "pedir": "CPM até R$ 19,53"
-   },
    "texto": "77.448 impressões e 198 cliques medidos no AdServer. Ponto de atenção: CPM efetivo de R$ 127, 6,5× a mediana do grupo (R$ 19,53). R$ 2.458 ainda em veiculação (Fim de Ano · Manifesto).",
    "recomendacao": "nao-recomendado",
+   "ouSeja": "*Ou seja,* o anúncio foi mais visto e mais clicado que a média, mas pagamos mais caro que em veículos parecidos.",
+   "ponto": "custo 6,5× o de veículos parecidos",
    "noDeck": false
   },
   {
@@ -6656,9 +6735,10 @@
      "valor": 19.534937
     }
    },
-   "revisao": null,
    "texto": "398.688 impressões e 249 cliques medidos no AdServer. Dentro do esperado: viewability de 55% (benchmark 21%), mas CTR de 0,06% (benchmark 0,14%). R$ 2.369 ainda em veiculação (Fim de Ano · Manifesto).",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* o anúncio foi mais visto, mas menos clicado que a média.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -6787,9 +6867,10 @@
      "valor": 19.534937
     }
    },
-   "revisao": null,
    "texto": "634.743 impressões e 318 cliques medidos no AdServer. Dentro do esperado: CPM efetivo de R$ 14,82, abaixo da mediana do grupo (R$ 19,53) e viewability de 24% (benchmark 21%), mas CTR de 0,05% (benchmark 0,14%). R$ 2.352 ainda em veiculação (Fim de Ano · Manifesto).",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* o anúncio foi mais visto, mas menos clicado que a média; pagamos menos que em veículos parecidos.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -6917,12 +6998,10 @@
      "valor": 19.534937
     }
    },
-   "revisao": {
-    "ponto": "viewability 11% (benchmark 21%)",
-    "pedir": "viewability de 21% ou mais"
-   },
    "texto": "913.385 impressões e 242 cliques medidos no AdServer. Ponto de atenção: viewability de 11% (benchmark 21%) e CTR de 0,03% (benchmark 0,14%). R$ 2.256 ainda em veiculação (Fim de Ano · Manifesto).",
    "recomendacao": "nao-recomendado",
+   "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos, mas o anúncio foi menos visto e menos clicado que a média.",
+   "ponto": "anúncio visível em 11% das vezes (média: 21%)",
    "noDeck": false
   },
   {
@@ -7051,9 +7130,10 @@
      "valor": 19.534937
     }
    },
-   "revisao": null,
    "texto": "3.585.445 impressões e 697 cliques medidos no AdServer. Dentro do esperado: CPM efetivo de R$ 2,20, abaixo da mediana do grupo (R$ 19,53) e viewability de 27% (benchmark 21%), mas CTR de 0,02% (benchmark 0,14%). R$ 1.974 ainda em veiculação (Fim de Ano · Manifesto).",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* o anúncio foi mais visto, mas menos clicado que a média; pagamos menos que em veículos parecidos.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -7106,9 +7186,10 @@
      }
     ]
    },
-   "revisao": null,
    "texto": "Nenhum relatório de entrega nas fontes do dashboard para Rede Amazônica.",
    "recomendacao": "solicitar-metricas",
+   "ouSeja": "*Ou seja,* não há como saber se o que foi comprado foi entregue: é preciso pedir os números ao veículo.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -7193,12 +7274,10 @@
      }
     ]
    },
-   "revisao": {
-    "ponto": "quase sem veiculação",
-    "pedir": "comprovar a veiculação contratada"
-   },
    "texto": "8 impressões e 0 cliques medidos no AdServer. Ponto de atenção: praticamente não veiculou (8 impressões medidas). R$ 1.285 ainda em veiculação (Fim de Ano · Manifesto).",
    "recomendacao": "nao-recomendado",
+   "ouSeja": "*Ou seja,* o veículo entregou menos do que foi comprado.",
+   "ponto": "quase sem veiculação",
    "noDeck": false
   },
   {
@@ -7307,9 +7386,10 @@
      "valor": 19.534937
     }
    },
-   "revisao": null,
    "texto": "86.136 impressões e 34 cliques medidos no AdServer. Dentro do esperado: CTR de 0,04% (benchmark 0,14%). R$ 752 ainda em veiculação (Fim de Ano · Manifesto).",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* o anúncio foi menos clicado que a média.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -7367,7 +7447,7 @@
    "status": "regular",
    "grave": false,
    "motivos": [
-    "CPM de impactos de R$ 2,78, 87% abaixo da mediana (R$ 20,81) dos fornecedores que compram por impactos",
+    "CPM de impactos de R$ 2,78, 87% abaixo da mediana dos fornecedores (R$ 20,81)",
     "só 38% da PI com entrega medida"
    ],
    "sinais": [
@@ -7383,7 +7463,7 @@
     }
    ],
    "grafico": {
-    "titulo": "CPM de impactos entre quem compra por impactos",
+    "titulo": "CPM de impactos entre os fornecedores",
     "tipo": "barras",
     "unidade": "brl",
     "linhas": [
@@ -7414,9 +7494,10 @@
      "valor": 20.813271
     }
    },
-   "revisao": null,
-   "texto": "51.011.064 impactos em mobiliário urbano (Capital de Giro), segundo os planos de mídia. Destaque: CPM de impactos de R$ 2,78, 87% abaixo da mediana (R$ 20,81) dos fornecedores que compram por impactos. R$ 242.943 ainda em veiculação (Fim de Ano · Manifesto). R$ 234.169 da PI fora do Fim de Ano não aparece nos planos com entrega. O resultado é bom, mas cobre só 38% da PI.",
+   "texto": "51.011.064 impactos em mobiliário urbano (Capital de Giro), segundo os planos de mídia. Destaque: CPM de impactos de R$ 2,78, 87% abaixo da mediana dos fornecedores (R$ 20,81). R$ 242.943 ainda em veiculação (Fim de Ano · Manifesto). R$ 234.169 da PI fora do Fim de Ano não aparece nos planos com entrega.",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* pagamos menos que nos outros fornecedores, mas só 38% do valor tem entrega comprovada.",
+   "ponto": null,
    "noDeck": true
   },
   {
@@ -7464,7 +7545,7 @@
    "status": "regular",
    "grave": false,
    "motivos": [
-    "custo por inserção de R$ 3,07, 1,1× a mediana (R$ 2,85) dos fornecedores que compram por inserções"
+    "custo por inserção de R$ 3,07, 1,1× a mediana dos fornecedores (R$ 2,85)"
    ],
    "sinais": [
     {
@@ -7479,7 +7560,7 @@
     }
    ],
    "grafico": {
-    "titulo": "Custo por inserção entre quem compra por inserções",
+    "titulo": "Custo por inserção entre os fornecedores",
     "tipo": "barras",
     "unidade": "brl",
     "linhas": [
@@ -7515,9 +7596,10 @@
      "valor": 2.84899
     }
    },
-   "revisao": null,
-   "texto": "124.860 inserções em painéis digitais (Capital de Giro e Capital de Giro · Etapa 2), segundo os planos de mídia. Custo dentro da faixa: custo por inserção de R$ 3,07, 1,1× a mediana (R$ 2,85) dos fornecedores que compram por inserções.",
+   "texto": "124.860 inserções em painéis digitais (Capital de Giro e Capital de Giro · Etapa 2), segundo os planos de mídia. Custo dentro da faixa: custo por inserção de R$ 3,07, 1,1× a mediana dos fornecedores (R$ 2,85).",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* pagamos o preço médio dos fornecedores.",
+   "ponto": null,
    "noDeck": true
   },
   {
@@ -7576,7 +7658,7 @@
    "status": "regular",
    "grave": false,
    "motivos": [
-    "CPM de impactos de R$ 29,52, 1,4× a mediana (R$ 20,81) dos fornecedores que compram por impactos"
+    "CPM de impactos de R$ 29,52, 1,4× a mediana dos fornecedores (R$ 20,81)"
    ],
    "sinais": [
     {
@@ -7591,7 +7673,7 @@
     }
    ],
    "grafico": {
-    "titulo": "CPM de impactos entre quem compra por impactos",
+    "titulo": "CPM de impactos entre os fornecedores",
     "tipo": "barras",
     "unidade": "brl",
     "linhas": [
@@ -7622,9 +7704,10 @@
      "valor": 20.813271
     }
    },
-   "revisao": null,
-   "texto": "12.858.448 impactos em mobiliário urbano e shoppings (Capital de Giro), segundo os planos de mídia. Custo dentro da faixa: CPM de impactos de R$ 29,52, 1,4× a mediana (R$ 20,81) dos fornecedores que compram por impactos. R$ 49.766 ainda em veiculação (Fim de Ano · Manifesto).",
+   "texto": "12.858.448 impactos em mobiliário urbano e shoppings (Capital de Giro), segundo os planos de mídia. Custo dentro da faixa: CPM de impactos de R$ 29,52, 1,4× a mediana dos fornecedores (R$ 20,81). R$ 49.766 ainda em veiculação (Fim de Ano · Manifesto).",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* pagamos o preço médio dos fornecedores.",
+   "ponto": null,
    "noDeck": true
   },
   {
@@ -7689,9 +7772,10 @@
      }
     ]
    },
-   "revisao": null,
    "texto": "4 períodos de exibição em painéis digitais (Custeio Agrícola), segundo os planos de mídia. Sem base de comparação de custo: a compra foi lançada como período de exibição. R$ 148.837 ainda em veiculação (Fim de Ano · Manifesto).",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* a veiculação está nos planos, mas a forma de compra não permite comparar o preço com outros fornecedores.",
+   "ponto": null,
    "noDeck": true
   },
   {
@@ -7744,7 +7828,7 @@
    "status": "regular",
    "grave": false,
    "motivos": [
-    "CPM de impactos de R$ 20,81, 1,0× a mediana (R$ 20,81) dos fornecedores que compram por impactos"
+    "CPM de impactos de R$ 20,81, 1,0× a mediana dos fornecedores (R$ 20,81)"
    ],
    "sinais": [
     {
@@ -7759,7 +7843,7 @@
     }
    ],
    "grafico": {
-    "titulo": "CPM de impactos entre quem compra por impactos",
+    "titulo": "CPM de impactos entre os fornecedores",
     "tipo": "barras",
     "unidade": "brl",
     "linhas": [
@@ -7790,9 +7874,10 @@
      "valor": 20.813271
     }
    },
-   "revisao": null,
-   "texto": "7.082.610 impactos em shoppings (Capital de Giro), segundo os planos de mídia. Custo dentro da faixa: CPM de impactos de R$ 20,81, 1,0× a mediana (R$ 20,81) dos fornecedores que compram por impactos. R$ 154.299 ainda em veiculação (Fim de Ano · Manifesto).",
+   "texto": "7.082.610 impactos em shoppings (Capital de Giro), segundo os planos de mídia. Custo dentro da faixa: CPM de impactos de R$ 20,81, 1,0× a mediana dos fornecedores (R$ 20,81). R$ 154.299 ainda em veiculação (Fim de Ano · Manifesto).",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* pagamos o preço médio dos fornecedores.",
+   "ponto": null,
    "noDeck": true
   },
   {
@@ -7855,7 +7940,7 @@
     }
    ],
    "grafico": {
-    "titulo": "Custo por inserção entre quem compra por inserções",
+    "titulo": "Custo por inserção entre os fornecedores",
     "tipo": "barras",
     "unidade": "brl",
     "linhas": [
@@ -7891,9 +7976,10 @@
      "valor": 2.84899
     }
    },
-   "revisao": null,
-   "texto": "32.400 inserções em painéis digitais (Capital de Giro), segundo os planos de mídia. Destaque: custo por inserção de R$ 1,05, 63% abaixo da mediana (R$ 2,85) dos fornecedores que compram por inserções. R$ 264.532 da PI fora do Fim de Ano não aparece nos planos com entrega. Com só 11% da PI medida, falta comprovar o restante antes de renovar.",
+   "texto": "32.400 inserções em painéis digitais (Capital de Giro), segundo os planos de mídia. Destaque: custo por inserção de R$ 1,05, 63% abaixo da mediana dos fornecedores (R$ 2,85). R$ 264.532 da PI fora do Fim de Ano não aparece nos planos com entrega.",
    "recomendacao": "solicitar-metricas",
+   "ouSeja": "*Ou seja,* pagamos menos que nos outros fornecedores, mas só 11% do valor tem entrega comprovada.",
+   "ponto": null,
    "noDeck": true
   },
   {
@@ -7941,7 +8027,7 @@
    "status": "atencao",
    "grave": false,
    "motivos": [
-    "CPM de impactos de R$ 49,80, 2,4× a mediana (R$ 20,81) dos fornecedores que compram por impactos"
+    "CPM de impactos de R$ 49,80, 2,4× a mediana dos fornecedores (R$ 20,81)"
    ],
    "sinais": [
     {
@@ -7956,7 +8042,7 @@
     }
    ],
    "grafico": {
-    "titulo": "CPM de impactos entre quem compra por impactos",
+    "titulo": "CPM de impactos entre os fornecedores",
     "tipo": "barras",
     "unidade": "brl",
     "linhas": [
@@ -7987,12 +8073,10 @@
      "valor": 20.813271
     }
    },
-   "revisao": {
-    "ponto": "CPM de impactos 2,4× a mediana",
-    "pedir": "CPM de impactos até R$ 20,81"
-   },
-   "texto": "2.733.830 impactos em aeroportos (Capital de Giro), segundo os planos de mídia. Ponto de atenção: CPM de impactos de R$ 49,80, 2,4× a mediana (R$ 20,81) dos fornecedores que compram por impactos. R$ 160.701 da PI fora do Fim de Ano não aparece nos planos com entrega.",
+   "texto": "2.733.830 impactos em aeroportos (Capital de Giro), segundo os planos de mídia. Ponto de atenção: CPM de impactos de R$ 49,80, 2,4× a mediana dos fornecedores (R$ 20,81). R$ 160.701 da PI fora do Fim de Ano não aparece nos planos com entrega.",
    "recomendacao": "nao-recomendado",
+   "ouSeja": "*Ou seja,* pagamos mais caro que nos outros fornecedores.",
+   "ponto": "preço 2,4× o dos outros fornecedores",
    "noDeck": true
   },
   {
@@ -8045,9 +8129,10 @@
      }
     ]
    },
-   "revisao": null,
    "texto": "O plano de Custeio Agrícola lista o veículo sem valor lançado na planilha: falta comprovar a entrega.",
    "recomendacao": "solicitar-metricas",
+   "ouSeja": "*Ou seja,* não há como saber se o que foi comprado foi entregue: é preciso pedir os números ao veículo.",
+   "ponto": null,
    "noDeck": true
   },
   {
@@ -8095,7 +8180,7 @@
    "status": "regular",
    "grave": false,
    "motivos": [
-    "custo por inserção de R$ 2,22, 22% abaixo da mediana (R$ 2,85) dos fornecedores que compram por inserções"
+    "custo por inserção de R$ 2,22, 22% abaixo da mediana dos fornecedores (R$ 2,85)"
    ],
    "sinais": [
     {
@@ -8110,7 +8195,7 @@
     }
    ],
    "grafico": {
-    "titulo": "Custo por inserção entre quem compra por inserções",
+    "titulo": "Custo por inserção entre os fornecedores",
     "tipo": "barras",
     "unidade": "brl",
     "linhas": [
@@ -8146,9 +8231,10 @@
      "valor": 2.84899
     }
    },
-   "revisao": null,
-   "texto": "115.524 inserções em aeroportos (Capital de Giro), segundo os planos de mídia. Custo dentro da faixa: custo por inserção de R$ 2,22, 22% abaixo da mediana (R$ 2,85) dos fornecedores que compram por inserções.",
+   "texto": "115.524 inserções em aeroportos (Capital de Giro), segundo os planos de mídia. Custo dentro da faixa: custo por inserção de R$ 2,22, 22% abaixo da mediana dos fornecedores (R$ 2,85).",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* pagamos o preço médio dos fornecedores.",
+   "ponto": null,
    "noDeck": true
   },
   {
@@ -8206,7 +8292,7 @@
    "status": "atencao",
    "grave": false,
    "motivos": [
-    "custo por inserção de R$ 6,72, 2,4× a mediana (R$ 2,85) dos fornecedores que compram por inserções"
+    "custo por inserção de R$ 6,72, 2,4× a mediana dos fornecedores (R$ 2,85)"
    ],
    "sinais": [
     {
@@ -8221,7 +8307,7 @@
     }
    ],
    "grafico": {
-    "titulo": "Custo por inserção entre quem compra por inserções",
+    "titulo": "Custo por inserção entre os fornecedores",
     "tipo": "barras",
     "unidade": "brl",
     "linhas": [
@@ -8257,12 +8343,10 @@
      "valor": 2.84899
     }
    },
-   "revisao": {
-    "ponto": "custo por inserção 2,4× a mediana",
-    "pedir": "custo por inserção até R$ 2,85"
-   },
-   "texto": "18.000 inserções em painéis digitais (Capital de Giro · Etapa 2 e Capital de Giro), segundo os planos de mídia. Ponto de atenção: custo por inserção de R$ 6,72, 2,4× a mediana (R$ 2,85) dos fornecedores que compram por inserções. R$ 66.528 ainda em veiculação (Fim de Ano · Manifesto). R$ 59.875 da PI fora do Fim de Ano não aparece nos planos com entrega.",
+   "texto": "18.000 inserções em painéis digitais (Capital de Giro · Etapa 2 e Capital de Giro), segundo os planos de mídia. Ponto de atenção: custo por inserção de R$ 6,72, 2,4× a mediana dos fornecedores (R$ 2,85). R$ 66.528 ainda em veiculação (Fim de Ano · Manifesto). R$ 59.875 da PI fora do Fim de Ano não aparece nos planos com entrega.",
    "recomendacao": "nao-recomendado",
+   "ouSeja": "*Ou seja,* pagamos mais caro que nos outros fornecedores.",
+   "ponto": "preço 2,4× o dos outros fornecedores",
    "noDeck": true
   },
   {
@@ -8310,7 +8394,7 @@
    "status": "regular",
    "grave": false,
    "motivos": [
-    "custo por inserção de R$ 3,22, 1,1× a mediana (R$ 2,85) dos fornecedores que compram por inserções"
+    "custo por inserção de R$ 3,22, 1,1× a mediana dos fornecedores (R$ 2,85)"
    ],
    "sinais": [
     {
@@ -8325,7 +8409,7 @@
     }
    ],
    "grafico": {
-    "titulo": "Custo por inserção entre quem compra por inserções",
+    "titulo": "Custo por inserção entre os fornecedores",
     "tipo": "barras",
     "unidade": "brl",
     "linhas": [
@@ -8361,9 +8445,10 @@
      "valor": 2.84899
     }
    },
-   "revisao": null,
-   "texto": "48.300 inserções em painéis digitais (Capital de Giro · Etapa 2 e Capital de Giro), segundo os planos de mídia. Custo dentro da faixa: custo por inserção de R$ 3,22, 1,1× a mediana (R$ 2,85) dos fornecedores que compram por inserções.",
+   "texto": "48.300 inserções em painéis digitais (Capital de Giro · Etapa 2 e Capital de Giro), segundo os planos de mídia. Custo dentro da faixa: custo por inserção de R$ 3,22, 1,1× a mediana dos fornecedores (R$ 2,85).",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* pagamos o preço médio dos fornecedores.",
+   "ponto": null,
    "noDeck": true
   },
   {
@@ -8411,7 +8496,7 @@
    "status": "regular",
    "grave": false,
    "motivos": [
-    "custo por inserção de R$ 1,46, 49% abaixo da mediana (R$ 2,85) dos fornecedores que compram por inserções"
+    "custo por inserção de R$ 1,46, 49% abaixo da mediana dos fornecedores (R$ 2,85)"
    ],
    "sinais": [
     {
@@ -8426,7 +8511,7 @@
     }
    ],
    "grafico": {
-    "titulo": "Custo por inserção entre quem compra por inserções",
+    "titulo": "Custo por inserção entre os fornecedores",
     "tipo": "barras",
     "unidade": "brl",
     "linhas": [
@@ -8462,9 +8547,10 @@
      "valor": 2.84899
     }
    },
-   "revisao": null,
-   "texto": "75.600 inserções em painéis digitais (Capital de Giro · Etapa 2 e Capital de Giro), segundo os planos de mídia. Custo dentro da faixa: custo por inserção de R$ 1,46, 49% abaixo da mediana (R$ 2,85) dos fornecedores que compram por inserções.",
+   "texto": "75.600 inserções em painéis digitais (Capital de Giro · Etapa 2 e Capital de Giro), segundo os planos de mídia. Custo dentro da faixa: custo por inserção de R$ 1,46, 49% abaixo da mediana dos fornecedores (R$ 2,85).",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* pagamos o preço médio dos fornecedores.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -8506,9 +8592,10 @@
    ],
    "sinais": [],
    "grafico": null,
-   "revisao": null,
    "texto": "44 faces em painéis digitais (Círio 2026), segundo os planos de mídia. Sem base de comparação de custo: a compra é por faces.",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* a veiculação está nos planos, mas a forma de compra não permite comparar o preço com outros fornecedores.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -8556,7 +8643,7 @@
    "status": "regular",
    "grave": false,
    "motivos": [
-    "custo por inserção de R$ 3,23, 1,1× a mediana (R$ 2,85) dos fornecedores que compram por inserções"
+    "custo por inserção de R$ 3,23, 1,1× a mediana dos fornecedores (R$ 2,85)"
    ],
    "sinais": [
     {
@@ -8571,7 +8658,7 @@
     }
    ],
    "grafico": {
-    "titulo": "Custo por inserção entre quem compra por inserções",
+    "titulo": "Custo por inserção entre os fornecedores",
     "tipo": "barras",
     "unidade": "brl",
     "linhas": [
@@ -8607,9 +8694,10 @@
      "valor": 2.84899
     }
    },
-   "revisao": null,
-   "texto": "33.660 inserções em painéis digitais (Capital de Giro · Etapa 2 e Capital de Giro), segundo os planos de mídia. Custo dentro da faixa: custo por inserção de R$ 3,23, 1,1× a mediana (R$ 2,85) dos fornecedores que compram por inserções.",
+   "texto": "33.660 inserções em painéis digitais (Capital de Giro · Etapa 2 e Capital de Giro), segundo os planos de mídia. Custo dentro da faixa: custo por inserção de R$ 3,23, 1,1× a mediana dos fornecedores (R$ 2,85).",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* pagamos o preço médio dos fornecedores.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -8657,7 +8745,7 @@
    "status": "regular",
    "grave": false,
    "motivos": [
-    "custo por inserção de R$ 3,30, 1,2× a mediana (R$ 2,85) dos fornecedores que compram por inserções"
+    "custo por inserção de R$ 3,30, 1,2× a mediana dos fornecedores (R$ 2,85)"
    ],
    "sinais": [
     {
@@ -8672,7 +8760,7 @@
     }
    ],
    "grafico": {
-    "titulo": "Custo por inserção entre quem compra por inserções",
+    "titulo": "Custo por inserção entre os fornecedores",
     "tipo": "barras",
     "unidade": "brl",
     "linhas": [
@@ -8708,9 +8796,10 @@
      "valor": 2.84899
     }
    },
-   "revisao": null,
-   "texto": "30.660 inserções em painéis digitais (Capital de Giro · Etapa 2 e Capital de Giro), segundo os planos de mídia. Custo dentro da faixa: custo por inserção de R$ 3,30, 1,2× a mediana (R$ 2,85) dos fornecedores que compram por inserções.",
+   "texto": "30.660 inserções em painéis digitais (Capital de Giro · Etapa 2 e Capital de Giro), segundo os planos de mídia. Custo dentro da faixa: custo por inserção de R$ 3,30, 1,2× a mediana dos fornecedores (R$ 2,85).",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* pagamos o preço médio dos fornecedores.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -8746,9 +8835,10 @@
    ],
    "sinais": [],
    "grafico": null,
-   "revisao": null,
    "texto": "Em veiculação em Fim de Ano · Manifesto até 07/01/2027; entra na avaliação quando os relatórios fecharem.",
    "recomendacao": "em-veiculacao",
+   "ouSeja": null,
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -8796,7 +8886,7 @@
    "status": "regular",
    "grave": false,
    "motivos": [
-    "custo por inserção de R$ 2,63, 8% abaixo da mediana (R$ 2,85) dos fornecedores que compram por inserções"
+    "custo por inserção de R$ 2,63, 8% abaixo da mediana dos fornecedores (R$ 2,85)"
    ],
    "sinais": [
     {
@@ -8811,7 +8901,7 @@
     }
    ],
    "grafico": {
-    "titulo": "Custo por inserção entre quem compra por inserções",
+    "titulo": "Custo por inserção entre os fornecedores",
     "tipo": "barras",
     "unidade": "brl",
     "linhas": [
@@ -8847,9 +8937,10 @@
      "valor": 2.84899
     }
    },
-   "revisao": null,
-   "texto": "26.940 inserções em painéis digitais (Capital de Giro · Etapa 2 e Capital de Giro), segundo os planos de mídia. Custo dentro da faixa: custo por inserção de R$ 2,63, 8% abaixo da mediana (R$ 2,85) dos fornecedores que compram por inserções.",
+   "texto": "26.940 inserções em painéis digitais (Capital de Giro · Etapa 2 e Capital de Giro), segundo os planos de mídia. Custo dentro da faixa: custo por inserção de R$ 2,63, 8% abaixo da mediana dos fornecedores (R$ 2,85).",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* pagamos o preço médio dos fornecedores.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -8885,9 +8976,10 @@
    ],
    "sinais": [],
    "grafico": null,
-   "revisao": null,
    "texto": "Em veiculação em Fim de Ano · Manifesto até 07/01/2027; entra na avaliação quando os relatórios fecharem.",
    "recomendacao": "em-veiculacao",
+   "ouSeja": null,
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -8996,9 +9088,10 @@
      "valor": 426.00085
     }
    },
-   "revisao": null,
-   "texto": "1.569 inserções nos planos de Capital de Giro, Custeio Agrícola e Círio 2026, a R$ 447 por inserção em média. As fontes não trazem audiência (GRP/TRP): a leitura é de execução, não de alcance. R$ 205.469 ainda em veiculação (Fim de Ano · Manifesto).",
+   "texto": "1.569 inserções nos planos de Capital de Giro, Custeio Agrícola e Círio 2026, a R$ 447 por inserção em média. R$ 205.469 ainda em veiculação (Fim de Ano · Manifesto).",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* cada inserção custou perto da média dos canais, mas as planilhas não mostram quantas pessoas assistiram.",
+   "ponto": null,
    "noDeck": true
   },
   {
@@ -9107,9 +9200,10 @@
      "valor": 426.00085
     }
    },
-   "revisao": null,
-   "texto": "447 inserções nos planos de Capital de Giro e Custeio Agrícola, a R$ 359 por inserção em média. As fontes não trazem audiência (GRP/TRP): a leitura é de execução, não de alcance. R$ 100.139 ainda em veiculação (Fim de Ano · Manifesto). R$ 408.087 da PI fora do Fim de Ano não aparece nos planos com entrega.",
+   "texto": "447 inserções nos planos de Capital de Giro e Custeio Agrícola, a R$ 359 por inserção em média. R$ 100.139 ainda em veiculação (Fim de Ano · Manifesto). R$ 408.087 da PI fora do Fim de Ano não aparece nos planos com entrega.",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* cada inserção saiu mais barata que a média dos canais, mas as planilhas não mostram quantas pessoas assistiram.",
+   "ponto": null,
    "noDeck": true
   },
   {
@@ -9213,9 +9307,10 @@
      "valor": 426.00085
     }
    },
-   "revisao": null,
-   "texto": "280 inserções nos planos de Capital de Giro, Custeio Agrícola e Círio 2026, a R$ 515 por inserção em média. As fontes não trazem audiência (GRP/TRP): a leitura é de execução, não de alcance. R$ 124.638 ainda em veiculação (Fim de Ano · Manifesto).",
+   "texto": "280 inserções nos planos de Capital de Giro, Custeio Agrícola e Círio 2026, a R$ 515 por inserção em média. R$ 124.638 ainda em veiculação (Fim de Ano · Manifesto).",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* cada inserção saiu mais cara que a média dos canais, mas as planilhas não mostram quantas pessoas assistiram.",
+   "ponto": null,
    "noDeck": true
   },
   {
@@ -9303,9 +9398,10 @@
      "valor": 426.00085
     }
    },
-   "revisao": null,
-   "texto": "40 inserções nos planos de Capital de Giro · Etapa 2, a R$ 2.350 por inserção em média. As fontes não trazem audiência (GRP/TRP): a leitura é de execução, não de alcance. R$ 94.000 da PI fora do Fim de Ano não aparece nos planos com entrega.",
+   "texto": "40 inserções nos planos de Capital de Giro · Etapa 2, a R$ 2.350 por inserção em média. R$ 94.000 da PI fora do Fim de Ano não aparece nos planos com entrega.",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* cada inserção saiu mais cara que a média dos canais, mas as planilhas não mostram quantas pessoas assistiram.",
+   "ponto": null,
    "noDeck": true
   },
   {
@@ -9409,9 +9505,10 @@
      "valor": 426.00085
     }
    },
-   "revisao": null,
-   "texto": "153 inserções nos planos de Capital de Giro e Custeio Agrícola, a R$ 408 por inserção em média. As fontes não trazem audiência (GRP/TRP): a leitura é de execução, não de alcance. R$ 53.422 ainda em veiculação (Fim de Ano · Manifesto).",
+   "texto": "153 inserções nos planos de Capital de Giro e Custeio Agrícola, a R$ 408 por inserção em média. R$ 53.422 ainda em veiculação (Fim de Ano · Manifesto).",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* cada inserção custou perto da média dos canais, mas as planilhas não mostram quantas pessoas assistiram.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -9505,9 +9602,10 @@
      "valor": 426.00085
     }
    },
-   "revisao": null,
-   "texto": "117 inserções nos planos de Custeio Agrícola, a R$ 327 por inserção em média. As fontes não trazem audiência (GRP/TRP): a leitura é de execução, não de alcance. R$ 74.091 da PI fora do Fim de Ano não aparece nos planos com entrega.",
+   "texto": "117 inserções nos planos de Custeio Agrícola, a R$ 327 por inserção em média. R$ 74.091 da PI fora do Fim de Ano não aparece nos planos com entrega.",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* cada inserção saiu mais barata que a média dos canais, mas as planilhas não mostram quantas pessoas assistiram.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -9560,9 +9658,10 @@
      }
     ]
    },
-   "revisao": null,
    "texto": "Nenhum relatório de entrega nas fontes do dashboard para Fundação Nazaré.",
    "recomendacao": "solicitar-metricas",
+   "ouSeja": "*Ou seja,* não há como saber se o que foi comprado foi entregue: é preciso pedir os números ao veículo.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -9656,9 +9755,10 @@
      "valor": 426.00085
     }
    },
-   "revisao": null,
-   "texto": "97 inserções nos planos de Capital de Giro, a R$ 154 por inserção em média. As fontes não trazem audiência (GRP/TRP): a leitura é de execução, não de alcance. R$ 19.248 ainda em veiculação (Fim de Ano · Manifesto).",
+   "texto": "97 inserções nos planos de Capital de Giro, a R$ 154 por inserção em média. R$ 19.248 ainda em veiculação (Fim de Ano · Manifesto).",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* cada inserção saiu mais barata que a média dos canais, mas as planilhas não mostram quantas pessoas assistiram.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -9746,9 +9846,10 @@
      "valor": 426.00085
     }
    },
-   "revisao": null,
-   "texto": "15 inserções nos planos de Custeio Agrícola, a R$ 1.741 por inserção em média. As fontes não trazem audiência (GRP/TRP): a leitura é de execução, não de alcance.",
+   "texto": "15 inserções nos planos de Custeio Agrícola, a R$ 1.741 por inserção em média.",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* cada inserção saiu mais cara que a média dos canais, mas as planilhas não mostram quantas pessoas assistiram.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -9836,9 +9937,10 @@
      "valor": 426.00085
     }
    },
-   "revisao": null,
-   "texto": "52 inserções nos planos de Custeio Agrícola, a R$ 256 por inserção em média. As fontes não trazem audiência (GRP/TRP): a leitura é de execução, não de alcance.",
+   "texto": "52 inserções nos planos de Custeio Agrícola, a R$ 256 por inserção em média.",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* cada inserção saiu mais barata que a média dos canais, mas as planilhas não mostram quantas pessoas assistiram.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -9926,9 +10028,10 @@
      "valor": 426.00085
     }
    },
-   "revisao": null,
-   "texto": "26 inserções nos planos de Custeio Agrícola, a R$ 444 por inserção em média. As fontes não trazem audiência (GRP/TRP): a leitura é de execução, não de alcance.",
+   "texto": "26 inserções nos planos de Custeio Agrícola, a R$ 444 por inserção em média.",
    "recomendacao": "avaliar",
+   "ouSeja": "*Ou seja,* cada inserção custou perto da média dos canais, mas as planilhas não mostram quantas pessoas assistiram.",
+   "ponto": null,
    "noDeck": false
   },
   {
@@ -9986,9 +10089,10 @@
      }
     ]
    },
-   "revisao": null,
    "texto": "Nenhuma fonte do dashboard traz tiragem ou comprovante de veiculação de Projeto Diário do Pará e Projetos regionais · Círio.",
    "recomendacao": "solicitar-metricas",
+   "ouSeja": "*Ou seja,* não há como saber se o que foi comprado foi entregue: é preciso pedir os números ao veículo.",
+   "ponto": null,
    "noDeck": true
   },
   {
@@ -10046,9 +10150,10 @@
      }
     ]
    },
-   "revisao": null,
    "texto": "Nenhuma fonte do dashboard traz tiragem ou comprovante de veiculação de Projetos regionais · Círio e Fim de Ano · Manifesto. R$ 27.095 ainda em veiculação (Fim de Ano · Manifesto).",
    "recomendacao": "solicitar-metricas",
+   "ouSeja": "*Ou seja,* não há como saber se o que foi comprado foi entregue: é preciso pedir os números ao veículo.",
+   "ponto": null,
    "noDeck": true
   }
  ],
@@ -17065,7 +17170,7 @@
    {
     "meio": "Redes sociais",
     "nome": "Meta",
-    "motivo": "melhorou em relação a 2025: CPM caiu 24% na compra CPM, CPC caiu 11% na compra CPC e custo por engajamento subiu 68% na compra CPE",
+    "motivo": "melhorou em relação a 2025: CPM caiu 24%, CPC caiu 11% e custo por engajamento subiu 68%",
     "investimento": 623072.29
    },
    {

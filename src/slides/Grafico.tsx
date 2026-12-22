@@ -53,9 +53,6 @@ function limitar(g: GraficoDados, max?: number): GraficoDados {
   return { ...g, linhas }
 }
 
-// o valor escrito por cima da linha de referência continua legível
-const HALO = '0 0 3px rgb(0 30 19), 0 0 6px rgb(0 30 19)'
-
 export function Grafico({
   g,
   largura,
@@ -78,12 +75,35 @@ export function Grafico({
   const variacao = g.tipo === 'variacao'
   const larguraRotulo = Math.round(largura * colunaRotulo)
   const larguraPlot = largura - larguraRotulo - 12
-  // espaço reservado para o valor escrito na ponta da barra
-  const folga = variacao ? 46 : 78
   const maximo = variacao ? 1 : Math.max(...g.linhas.map((l) => l.valor), g.referencia?.valor ?? 0, 1e-9)
+  // espaço reservado para o valor escrito na ponta da barra (cresce com o texto mais longo)
+  const maiorValor = Math.max(...g.linhas.map((l) => formatar(g, l, maximo).length))
+  const folga = variacao ? 46 : Math.max(78, Math.ceil(maiorValor * (m.fonte - 0.5) * 0.56 + 8))
   const util = variacao ? larguraPlot / 2 - folga : larguraPlot - folga
   const x = (v: number) => (variacao ? larguraPlot / 2 : 0) + (v / maximo) * util
   const alturaLinhas = g.linhas.length * m.altura
+  const fonteValor = m.fonte - 0.5
+  // onde cada valor escrito fica: a linha de referência é interrompida nas
+  // linhas em que o número passa por cima dela (sem sombra, que vira caixa no PDF)
+  const faixaValor = (l: LinhaGrafico) => {
+    const inicio = variacao ? Math.min(x(0), x(l.valor)) : 0
+    const fim = variacao ? Math.max(x(0), x(l.valor)) : x(l.valor)
+    const w = formatar(g, l, maximo).length * fonteValor * 0.62 + 4
+    return variacao && l.valor < 0 ? [inicio - 6 - w, inicio - 6] : [fim + 6, fim + 6 + w]
+  }
+  const xRef = g.referencia ? x(g.referencia.valor) : null
+  const trechosRef: Array<[number, number]> = []
+  if (xRef != null) {
+    g.linhas.forEach((l, i) => {
+      const [a, b] = faixaValor(l)
+      if (xRef >= a - 2 && xRef <= b + 2) return
+      const topo = i === 0 ? -3 : i * m.altura
+      const base = i === g.linhas.length - 1 ? alturaLinhas + 3 : (i + 1) * m.altura
+      const ultimo = trechosRef[trechosRef.length - 1]
+      if (ultimo && ultimo[1] === topo) ultimo[1] = base
+      else trechosRef.push([topo, base])
+    })
+  }
   const resumo = g.linhas.map((l) => `${l.rotulo}${l.detalhe ? ` (${l.detalhe})` : ''}: ${formatar(g, l, maximo)}`).join('; ')
 
   return (
@@ -151,12 +171,11 @@ export function Grafico({
                     display: 'flex',
                     alignItems: 'center',
                     ...(paraEsquerda ? { right: larguraPlot - inicio + 6 } : { left: fim + 6 }),
-                    fontSize: m.fonte - 0.5,
+                    fontSize: fonteValor,
                     fontWeight: l.proprio ? 700 : 500,
                     color: l.tom === 'fraco' ? 'rgb(245 240 226 / 62%)' : 'var(--areia)',
                     fontVariantNumeric: 'tabular-nums',
                     whiteSpace: 'nowrap',
-                    textShadow: HALO,
                     zIndex: 1,
                   }}
                 >
@@ -165,12 +184,14 @@ export function Grafico({
               </div>
             )
           })}
-          {g.referencia && (
-            <div
-              aria-hidden="true"
-              style={{ position: 'absolute', left: x(g.referencia.valor), top: -3, height: alturaLinhas + 6, borderLeft: `1.5px dashed ${TEXTO_FRACO}` }}
-            />
-          )}
+          {xRef != null &&
+            trechosRef.map(([topo, base], i) => (
+              <div
+                key={`ref-${i}`}
+                aria-hidden="true"
+                style={{ position: 'absolute', left: xRef, top: topo, height: base - topo, borderLeft: `1.5px dashed ${TEXTO_FRACO}` }}
+              />
+            ))}
         </div>
       </div>
 
@@ -183,12 +204,19 @@ export function Grafico({
               <span style={{ position: 'absolute', right: 0 }}>melhor →</span>
             </>
           ) : (
-            g.referencia && (
-              <span style={{ position: 'absolute', ...(x(g.referencia.valor) > larguraPlot * 0.55 ? { right: larguraPlot - x(g.referencia.valor) - 1 } : { left: x(g.referencia.valor) - 1 }) }}>
-                <span style={{ display: 'inline-block', height: 10, borderLeft: `1.5px dashed ${TEXTO_FRACO}`, marginRight: 5, verticalAlign: '-1px' }} />
-                {g.referencia.rotulo} {formatar(g, { rotulo: '', valor: g.referencia.valor, tom: 'fraco' }, maximo)}
-              </span>
-            )
+            g.referencia &&
+            xRef != null &&
+            (() => {
+              // com a linha à direita, o texto vem antes e a marca fecha o rótulo, alinhada à linha
+              const aDireita = xRef > larguraPlot * 0.55
+              const marca = <span style={{ display: 'inline-block', height: 10, borderLeft: `1.5px dashed ${TEXTO_FRACO}`, [aDireita ? 'marginLeft' : 'marginRight']: 5, verticalAlign: '-1px' }} />
+              const texto = `${g.referencia.rotulo} ${formatar(g, { rotulo: '', valor: g.referencia.valor, tom: 'fraco' }, maximo)}`
+              return (
+                <span style={{ position: 'absolute', ...(aDireita ? { right: larguraPlot - xRef - 1.5 } : { left: xRef }) }}>
+                  {aDireita ? <>{texto}{marca}</> : <>{marca}{texto}</>}
+                </span>
+              )
+            })()
           )}
         </div>
       )}

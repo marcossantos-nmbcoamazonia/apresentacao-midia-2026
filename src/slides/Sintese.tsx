@@ -30,6 +30,16 @@ function Item({ item, numero, cor, grafico = false }: { item: ItemDestaque; nume
         padrao={item.texto}
         style={{ margin: '22px 0 0', fontSize: 20, lineHeight: 1.5, fontWeight: 300, color: 'rgb(245 240 226 / 82%)' }}
       />
+      {item.ouSeja && (
+        <Editavel
+          as="p"
+          id={`${item.id}.ouSeja`}
+          campo="Ou seja"
+          padrao={item.ouSeja}
+          destaque={cor}
+          style={{ margin: '14px 0 0', paddingLeft: 14, borderLeft: `2px solid ${cor}`, fontSize: 19, lineHeight: 1.45, fontWeight: 400, color: 'var(--areia)' }}
+        />
+      )}
       {item.valor != null && (
         <div style={{ marginTop: 22, fontSize: 14, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgb(245 240 226 / 50%)' }}>
           {brl(item.valor)} de investimento envolvido
@@ -133,7 +143,7 @@ export function DivisorVeiculos() {
     <Divisor
       id="divisor.veiculos"
       titulo="Por veículo"
-      subtitulo={`Os ${s.veiculos.filter((v) => v.noDeck).length} veículos com mais investimento, cada um com a leitura da entrega e a recomendação.`}
+      subtitulo={`Os ${s.veiculos.filter((v) => v.noDeck).length} veículos com mais investimento, cada um com a leitura da entrega e o custo-benefício.`}
       foto="/assets/retrato-1.jpg"
       posicao="62% 26%"
     >

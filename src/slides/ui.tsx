@@ -89,17 +89,20 @@ const STATUS: Record<Status, { rotulo: string; cor: string; fundo: string; borda
   'em-veiculacao': { rotulo: 'Em veiculação', cor: 'var(--verde-neon)', fundo: 'transparent', borda: '1px solid rgb(0 224 45 / 50%)' },
 }
 
-/** Recomendação por veículo, no vocabulário do deck de 2025. */
+/**
+ * Selo de custo-benefício por veículo. É uma leitura de eficiência, não uma
+ * indicação de compra: há veículos que entram pela presença regional.
+ */
 export const RECOMENDACAO: Record<Recomendacao, { rotulo: string; cor: string; fundo: string; borda?: string }> = {
-  continuar: { rotulo: 'Recomendado continuar', cor: 'var(--verde-noite)', fundo: 'var(--lima)' },
-  avaliar: { rotulo: 'Avaliar', cor: 'var(--areia)', fundo: 'rgb(245 240 226 / 10%)', borda: '1px solid rgb(245 240 226 / 30%)' },
-  'nao-recomendado': { rotulo: 'Não recomendado', cor: '#3a0f05', fundo: COR_PIOR },
+  continuar: { rotulo: 'Bom custo-benefício', cor: 'var(--verde-noite)', fundo: 'var(--lima)' },
+  avaliar: { rotulo: 'Custo-benefício médio', cor: 'var(--areia)', fundo: 'rgb(245 240 226 / 10%)', borda: '1px solid rgb(245 240 226 / 30%)' },
+  'nao-recomendado': { rotulo: 'Baixo custo-benefício', cor: '#3a0f05', fundo: COR_PIOR },
   'solicitar-metricas': { rotulo: 'Necessário solicitar métricas', cor: 'rgb(245 240 226 / 85%)', fundo: 'transparent', borda: '1px dashed rgb(245 240 226 / 50%)' },
   'aguardando-dados': { rotulo: 'Aguardando dados do AdServer', cor: 'rgb(226 255 106 / 85%)', fundo: 'transparent', borda: '1px dashed rgb(226 255 106 / 50%)' },
   'em-veiculacao': { rotulo: 'Em veiculação', cor: 'var(--verde-neon)', fundo: 'transparent', borda: '1px solid rgb(0 224 45 / 55%)' },
 }
 
-/** Pílula da recomendação; o texto vem de fora porque é editável. */
+/** Pílula do custo-benefício; o texto vem de fora porque é editável. */
 export function SeloRecomendacao({ tipo, children }: { tipo: Recomendacao; children?: ReactNode }) {
   const r = RECOMENDACAO[tipo]
   return (
