@@ -133,11 +133,14 @@ export function DivisorMeios() {
 
 export function DivisorVeiculos() {
   const itens: (keyof typeof RECOMENDACAO)[] = ['continuar', 'avaliar', 'nao-recomendado', 'solicitar-metricas']
+  // o selo do jornal só entra na legenda quando algum cartão o usa
+  if (s.veiculos.some((v) => v.noDeck && v.recomendacao === 'entrega-comprovada')) itens.push('entrega-comprovada')
   const regra: Record<string, string> = {
     continuar: 'custo abaixo do grupo e resposta acima do benchmark, em pelo menos metade da PI',
     avaliar: 'dentro do esperado ou com sinais para os dois lados',
     'nao-recomendado': 'entrega abaixo de 90% ou custo acima de 2× a mediana',
     'solicitar-metricas': 'sem relatório de entrega, ou com menos de 1/4 da PI medida',
+    'entrega-comprovada': 'jornal com comprovante de veiculação conferido',
   }
   return (
     <Divisor

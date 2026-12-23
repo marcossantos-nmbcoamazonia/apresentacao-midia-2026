@@ -66,8 +66,15 @@ const TV_PLANO = {
   'CANAL RURAL': 'CANAL RURAL', AGROCANAL: 'AGROCANAL', 'CANAL DO BOI': 'CANAL DO BOI',
 }
 export const chaveTvPlano = (v) => TV_PLANO[chaveTexto(v)] ?? chaveTexto(v)
-/** CNPJ decide quando o nome engana: "ZAP" é o portal imobiliário, não a Zap Media. */
-const POR_CNPJ = { '03.628.561/0001-28': 'ZAP IMOVEIS' }
+/**
+ * CNPJ decide quando o nome engana. A PI "ZAP" do Fim de Ano (CNPJ
+ * 03.628.561/0001-28, R$ 131.600) já foi lida como o portal imobiliário, mas o
+ * plano da Cálix mostra que é a Zap Media (programática por clique, mesmo
+ * valor): sem regra, o nome "ZAP" cai na Zap Media.
+ */
+const POR_CNPJ = {}
+/** Chave de veículo de internet, igual à das PIs (os planos do Fim de Ano usam a mesma). */
+export const chaveInternet = (nome) => APELIDOS_INTERNET[chaveTexto(nome)] ?? chave(nome)
 
 /** Mídia exterior: o mesmo fornecedor aparece com vários nomes de PI. */
 const EXTERIOR = [
@@ -85,7 +92,7 @@ export function chaveExterior(nome) {
 const NOMES = {
   GOOGLE: 'Google Ads', META: 'Meta', LINKEDIN: 'LinkedIn', TIKTOK: 'TikTok', KWAI: 'Kwai', PINTEREST: 'Pinterest', NETFLIX: 'Netflix',
   'AMAZON ADS': 'Amazon Ads', 99: '99 Ads', SERASA: 'Serasa', 'ELEVEN MOBILE': 'Eleven Mobile', UBER: 'Uber', 'MIDIA MINDS': 'Mídia Minds',
-  IDEAL: 'IDEAL', ALRIGHT: 'Alright', 'GO ON': 'GO ON', SPOTIFY: 'Spotify', DEEZER: 'Deezer', 'ZAP MEDIA': 'Zap Media', 'ZAP IMOVEIS': 'Zap Imóveis',
+  IDEAL: 'IDEAL', ALRIGHT: 'Alright', 'GO ON': 'GO ON', SPOTIFY: 'Spotify', DEEZER: 'Deezer', 'ZAP MEDIA': 'Zap Media',
   ZOOX: 'Zoox', DOL: 'DOL (Diário do Pará)', METROPOLES: 'Metrópoles', GLOBO: 'Globo.com', 'O GLOBO': 'O Globo', 'VALOR ECONOMICO': 'Valor Econômico',
   ESTADAO: 'Estadão', TERRA: 'Terra', 'O LIBERAL': 'O Liberal', CNN: 'CNN Brasil', UOL: 'UOL', R7: 'R7', VEJA: 'Veja', EXAME: 'Exame',
   INFOMONEY: 'InfoMoney', 'FOLHA DE SAO PAULO': 'Folha de S.Paulo', PEGN: 'PEGN', 'BRASIL NA PONTA': 'Brasil na Ponta', 'A CRITICA': 'A Crítica',

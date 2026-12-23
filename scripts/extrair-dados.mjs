@@ -16,6 +16,8 @@ import { fileURLToPath } from 'node:url'
 import { PLANILHAS, TEMPLATES, GRAPHQL, aba, template, graphql, rd, registro } from './fontes.mjs'
 import { num, int, iso, chave, chaveTexto, semAcento, colunas, soma, div, arred, mediana, agrupar, titulo } from './util.mjs'
 import { lerBaseConsolidada, nomeVeiculo, acentuar, chaveExterior, chaveTvPlano, ARQUIVO_BASE } from './base-consolidada.mjs'
+import { lerPlanosFimDeAno } from './planos-fim-de-ano.mjs'
+import { RELATORIO, relatorioDe, comNumeros } from './relatorio-veiculos.mjs'
 
 /** "a, b e c": lista em português corrido. */
 const juntarTxt = (l) => (l.length <= 1 ? l.join('') : `${l.slice(0, -1).join(', ')} e ${l[l.length - 1]}`)
@@ -79,6 +81,27 @@ const base = await lerBaseConsolidada(Number(ANO))
   registro.push({ id: 'base-consolidada', nome, estado: base.erro ? 'erro' : 'ok', detalhe })
   console.log(`  ${base.erro ? '✗' : '✓'} ${nome.slice(0, 58).padEnd(58)} ${detalhe}`)
 }
+
+// Planos de mídia do Fim de Ano (xlsx da Escala e da Cálix na raiz): o que cada veículo ainda vai veicular.
+const planosFda = await lerPlanosFimDeAno()
+for (const a of planosFda.arquivos) {
+  const nome = `Plano de mídia Fim de Ano · ${a.agencia}`
+  const detalhe = `${a.itens} linhas · ${brl(a.valor)} (sem TV aberta e rádio)`
+  registro.push({ id: `plano-fda-${a.agencia}`, nome, estado: 'ok', detalhe })
+  console.log(`  ✓ ${nome.padEnd(58)} ${detalhe}`)
+}
+if (planosFda.erro) {
+  registro.push({ id: 'plano-fda', nome: 'Planos de mídia do Fim de Ano', estado: 'erro', detalhe: planosFda.erro })
+  console.log(`  ✗ ${'Planos de mídia do Fim de Ano'.padEnd(58)} ${planosFda.erro}`)
+}
+{
+  const nome = 'Relatório de entrega dos veículos'
+  const detalhe = `${RELATORIO.itens.filter(comNumeros).length} de ${RELATORIO.itens.length} veículos com números · recebido em ${RELATORIO.data.split('-').reverse().join('/')}`
+  registro.push({ id: 'relatorio-veiculos', nome, estado: 'ok', detalhe })
+  console.log(`  ✓ ${nome.padEnd(58)} ${detalhe}`)
+}
+/** Linhas dos planos do Fim de Ano de um veículo que ainda estão no ar depois de `depois` (data ISO). */
+const previstoItens = (meio, k, depois = '') => planosFda.itens.filter((i) => i.meio === meio && i.chave === k && i.periodo.fim > depois)
 
 const avisos = []
 const lacunas = []
@@ -465,7 +488,25 @@ for (const [k, ls] of porVeiculo) {
  *
  *   Atenção: entrega < 90%, CPM > 3× a mediana, ou dois sinais negativos.
  *   Destaque: dois sinais positivos e nenhum negativo. Os demais: dentro do esperado.
+ *
+ *   Entrega que faltou e que o plano do Fim de Ano ainda vai veicular (pagas e
+ *   bonificadas, na mesma unidade do contrato) não é sinal negativo; na compra por
+ *   clique, o CPC acima do contratado vem da mesma falta e também sai.
  */
+const UNIDADE_CONTRATO = { DIARIA: 'diárias', CPC: 'cliques', CPM: 'impressões', CPV: 'impressões' }
+// quanto do previsto ainda está livre para cobrir faltas (um mesmo plano não cobre duas linhas)
+const livreNoPlano = new Map()
+function cobertoPeloPlano(p, c, entregue) {
+  const unidade = UNIDADE_CONTRATO[c.tipo] ?? 'impressões'
+  const faltam = (c.contratado ?? 0) - (entregue ?? 0)
+  if (!(faltam > 0)) return null
+  const k = `${p.chave}|${unidade}`
+  if (!livreNoPlano.has(k)) livreNoPlano.set(k, soma(previstoItens('internet', p.chave, p.periodo?.fim ?? '').filter((i) => i.unidade === unidade), (i) => i.quantidade))
+  const livre = livreNoPlano.get(k)
+  if (livre < faltam) return null
+  livreNoPlano.set(k, livre - faltam)
+  return { unidade, faltam, previsto: livre, contratado: c.contratado, entregue }
+}
 function avaliarEntrega(p, ref) {
   const neg = []
   const pos = []
@@ -474,16 +515,29 @@ function avaliarEntrega(p, ref) {
   const sinais = []
   const sinal = (lado, kpi, valor, referencia, tipo, menorMelhor, curto) => sinais.push({ lado, kpi, valor, referencia, tipo, menorMelhor, curto })
   let grave = false
-  const pior = (p.contratos ?? []).filter((c) => c.pacing != null).sort((x, y) => x.pacing - y.pacing)[0]
+  const compensacoes = []
+  const abaixo = (p.contratos ?? []).filter((c) => c.pacing != null && c.pacing < 0.9).sort((x, y) => x.pacing - y.pacing)
   if (p.impressoes > 0 && p.impressoes < 1000 && !(p.contratos ?? []).some((c) => c.tipo === 'CPC')) {
-    neg.push(`praticamente não veiculou (${fmtInt(p.impressoes)} impressões medidas)`)
-    sinal('neg', 'entrega', p.impressoes, null, 'qtd', false, 'quase sem veiculação')
-    grave = true
-  } else if (pior && pior.pacing < 0.9) {
-    neg.push(textoEntrega(pior))
-    sinal('neg', 'entrega', pior.entregue, pior.contratado, pior.tipo === 'DIARIA' ? 'diarias' : 'qtd', false, curtoEntrega(pior))
-    sinais[sinais.length - 1].nomeUnidade = { DIARIA: 'diárias', CPC: 'cliques', CPV: 'visualizações' }[pior.tipo] ?? 'impressões'
-    grave = true
+    const contrato = (p.contratos ?? []).find((c) => c.contratado > 0)
+    const cob = contrato ? cobertoPeloPlano(p, contrato, p.impressoes) : null
+    if (cob) compensacoes.push({ ...cob, quaseNada: true })
+    else {
+      neg.push(`praticamente não veiculou (${fmtInt(p.impressoes)} impressões medidas)`)
+      sinal('neg', 'entrega', p.impressoes, null, 'qtd', false, 'quase sem veiculação')
+      grave = true
+    }
+  } else if (abaixo.length) {
+    const pior = abaixo.find((c) => {
+      const cob = cobertoPeloPlano(p, c, c.entregue)
+      if (cob) compensacoes.push(cob)
+      return !cob
+    })
+    if (pior) {
+      neg.push(textoEntrega(pior))
+      sinal('neg', 'entrega', pior.entregue, pior.contratado, pior.tipo === 'DIARIA' ? 'diarias' : 'qtd', false, curtoEntrega(pior))
+      sinais[sinais.length - 1].nomeUnidade = { DIARIA: 'diárias', CPC: 'cliques', CPV: 'visualizações' }[pior.tipo] ?? 'impressões'
+      grave = true
+    }
   }
   if (p.cpm != null && ref.medCpm) {
     const r = p.cpm / ref.medCpm
@@ -526,7 +580,7 @@ function avaliarEntrega(p, ref) {
       sinal('neg', 'vtr', p.vtr, ref.vtr, 'pct', false, `conclusão ${pct(p.vtr)} (benchmark ${pct(ref.vtr)})`)
     }
   }
-  if (p.cpcContratado && p.custo?.valor) {
+  if (p.cpcContratado && p.custo?.valor && !compensacoes.some((c) => c.unidade === 'cliques')) {
     const r = p.custo.valor / p.cpcContratado
     if (r > 1.25) {
       neg.push(`CPC efetivo de ${brl(p.custo.valor)} contra ${brl(p.cpcContratado)} contratado`)
@@ -535,7 +589,7 @@ function avaliarEntrega(p, ref) {
   }
   const status = grave || neg.length >= 2 ? 'atencao' : pos.length >= 2 && !neg.length ? 'destaque' : 'regular'
   // grave = entrega abaixo de 90%, CPM acima de 3× a mediana ou quase sem veiculação: vira "não recomendado"
-  return { status, grave, motivos: status === 'atencao' ? neg : status === 'destaque' ? pos : [...pos, ...neg], positivos: pos, negativos: neg, sinais }
+  return { status, grave, motivos: status === 'atencao' ? neg : status === 'destaque' ? pos : [...pos, ...neg], positivos: pos, negativos: neg, sinais, compensacoes }
 }
 /** "65 de 177 diárias", "59% dos cliques contratados", "entregou 72% das impressões". */
 function curtoEntrega(c) {
@@ -640,6 +694,7 @@ function linhaProgramatica({ veiculo, campanha, formato, investimento: inv, inve
     custo,
     sessoes,
     custoSessao: inv && sessoes ? inv / sessoes : null,
+    periodo: temDados ? { inicio: a.inicio, fim: a.fim } : null,
     observacao,
   }
 }
@@ -725,8 +780,37 @@ const programatica = [
     observacao: 'Sem relatório de entrega em nenhuma fonte do dashboard.',
   }),
 ]
+// Relatório de entrega do veículo (scripts/relatorio-veiculos.mjs) nas linhas sem dados:
+// impressões informadas, sem CTR nem viewability. Com tudo entregue, cada linha recebe
+// o seu contrato; com entrega parcial, só vale para uma linha. Com o resto no Fim de
+// Ano, o valor do plano sai do CPM (o contrato fica inteiro e o plano cobre a falta).
+for (const [k, ps] of agrupar(programatica, (p) => p.chave)) {
+  const r = relatorioDe('internet', k)
+  if (!r || r.realizado == null || r.campanha) continue
+  const semDados = ps.filter((p) => p.semMedicao || p.pendente)
+  const tudo = r.realizado >= r.previsto
+  if (!semDados.length || (!tudo && semDados.length !== 1)) continue
+  for (const p of semDados) {
+    const contratado = tudo ? p.contratos[0]?.contratado : r.previsto
+    const entregue = tudo ? contratado : r.realizado
+    if (!(contratado > 0)) continue
+    const inv = r.restoNoFimDeAno ? p.investimento - soma(previstoItens('internet', k), (i) => i.valor) : p.investimento
+    const pacing = Math.min(entregue / contratado, 1)
+    Object.assign(p, {
+      investimento: inv, pendente: false, semMedicao: false,
+      impressoes: entregue, cliques: 0, ctr: null, va: null, vtr: null,
+      contratos: [{ tipo: 'CPM', contratado, entregue, pacing }], pacing,
+      custo: { rotulo: 'CPM efetivo', valor: inv > 0 && entregue >= 10_000 ? (inv / entregue) * 1000 : null },
+      custoSessao: inv > 0 && p.sessoes ? inv / p.sessoes : null,
+      periodo: null,
+      relatorio: { data: RELATORIO.data, contratado, entregue, tudo },
+      observacao: 'Entrega informada pelo veículo (relatório de 23/12/2026); sem CTR e viewability.',
+    })
+  }
+}
 const benchProg = bench.grupos.programatica
-const medCpmProg = mediana(programatica.filter((p) => p.custo?.rotulo === 'CPM efetivo').map((p) => p.custo.valor))
+// a mediana é do que o AdServer mediu: o número informado pelo veículo é comparado com ela, sem movê-la
+const medCpmProg = mediana(programatica.filter((p) => p.custo?.rotulo === 'CPM efetivo' && !p.relatorio).map((p) => p.custo.valor))
 for (const p of programatica) {
   if (p.pendente) { p.status = 'pendente'; p.motivos = ['aguardando a API do AdServer (00px) voltar']; continue }
   if (p.semMedicao) {
@@ -1092,6 +1176,23 @@ function blocoDooh() {
   // Status só onde a unidade permite comparar: CPM de impactos entre si, custo por inserção entre si.
   const medImp = mediana(linhas.filter((l) => l.unidade === 'impactos' && l.total > 0).map((l) => l.custoUnitario))
   const medIns = mediana(linhas.filter((l) => l.unidade === 'insercoes' && l.total > 0).map((l) => l.custoUnitario))
+  // Relatório do veículo: entra no lugar da linha sem valor do plano, com a PI da base.
+  // As medianas já estão calculadas: o número do veículo é comparado com elas, sem movê-las.
+  for (const r of RELATORIO.itens.filter((x) => x.meio === 'exterior' && x.realizado != null)) {
+    const doVeiculo = linhas.filter((l) => chaveExterior(l.veiculo) === r.chave)
+    const semValor = doVeiculo.filter((l) => !l.total)
+    const pi = soma(base.linhas.filter((l) => l.meio === 'exterior' && l.chave === r.chave), (l) => l.desembolso) - soma(doVeiculo, (l) => l.total)
+    if (!(pi > 0)) continue
+    for (const l of semValor) linhas.splice(linhas.indexOf(l), 1)
+    const ref = semValor[0] ?? doVeiculo[0]
+    const unidade = r.unidade === 'impactos' ? 'impactos' : 'insercoes'
+    linhas.push({
+      campanha: ref?.campanha ?? 'Projetos 2026', familia: 'dooh', meio: ref?.meio ?? 'DOOH (painéis)', veiculo: ref?.veiculo ?? nomeVeiculo(r.chave),
+      pracas: ref?.pracas ?? [], quantidade: r.realizado, unidade, investimento: pi, execucao: 0, total: pi,
+      custoUnitario: unidade === 'impactos' ? (pi / r.realizado) * 1000 : pi / r.realizado,
+      relatorio: { data: RELATORIO.data, contratado: r.previsto, entregue: r.realizado },
+    })
+  }
   for (const l of linhas) {
     const med = l.unidade === 'impactos' ? medImp : l.unidade === 'insercoes' ? medIns : null
     if (!l.total) { l.status = 'sem-valor'; l.motivo = 'sem valor lançado na planilha'; continue }
@@ -1276,7 +1377,9 @@ const avaliado = soma(distribuicao, (d) => d.valor)
 const googleAon = acaoValor('GOOGLE - AON')
 if (googleAon) lacunas.push({ tema: 'Google Always On', texto: `A ação "Google - AON - 2S" (${brl(googleAon)}) não tem planilha de resultados no dashboard.` })
 lacunas.push({ tema: 'TV e rádio', texto: 'As planilhas trazem inserções e valores, mas não audiência (GRP/TRP). Dá para avaliar a execução e o custo por inserção, mas não o alcance.' })
-lacunas.push({ tema: 'Projetos sem medição', texto: 'Patrocínios e projetos multimeio (Carnaval e Rede Amazônica, Norte Bumbás, Diário do Pará jornal, Climate Protection Forum, Fundação Nazaré, Andando pelo Pará) não têm relatório de entrega nas fontes do dashboard.' })
+// com relatório de entrega (scripts/relatorio-veiculos.mjs), o projeto sai da lista
+const projetosSemMedicao = ['Carnaval e Rede Amazônica', 'Norte Bumbás', 'Climate Protection Forum', !relatorioDe('tv', 'GRUPO:FUNDACAO NAZARE')?.entregas && 'Fundação Nazaré', 'Andando pelo Pará'].filter(Boolean)
+lacunas.push({ tema: 'Projetos sem medição', texto: `Patrocínios e projetos multimeio (${projetosSemMedicao.join(', ')}) não têm relatório de entrega nas fontes do dashboard.` })
 if (repetidas) avisos.push(`${repetidas} linhas de redes aparecem nas planilhas de Capital de Giro e da Etapa 2 ao mesmo tempo; nos totais por plataforma contam uma vez.`)
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -1650,7 +1753,7 @@ function ouSejaDe(v) {
 }
 
 // CPM por veículo na programática (linhas somadas) e custo por inserção por canal de TV.
-const progCpm = [...agrupar(programatica.filter((p) => p.custo?.rotulo === 'CPM efetivo' && p.custo.valor != null), (p) => p.chave)]
+const progCpm = [...agrupar(programatica.filter((p) => p.custo?.rotulo === 'CPM efetivo' && p.custo.valor != null && !p.relatorio), (p) => p.chave)]
   .map(([k, ps]) => ({ chave: k, rotulo: ps[0].nome, peso: soma(ps, (p) => p.investimento), valor: (soma(ps, (p) => p.investimento) / soma(ps, (p) => p.impressoes)) * 1000 }))
 const tvCusto = [...tvDe].map(([k, ls]) => {
   const xs = ls.filter((l) => l.quantidade > 0 && l.total > 0)
@@ -1660,11 +1763,32 @@ const tvCusto = [...tvDe].map(([k, ls]) => {
 }).filter(Boolean)
 const medianaTv = mediana(tvCusto.map((x) => x.valor))
 
-function veiculoDaBase(meio, k, ls) {
+/**
+ * opcoes.extraEmVeiculacao: valor previsto no plano do Fim de Ano que ainda não é
+ * PI do Fim de Ano (projeto aprovado que está no ar em dez/jan). Marca a campanha
+ * de mesmo valor como em veiculação; sem uma que bata, soma o valor solto.
+ * opcoes.semFda: o cartão mostra o previsto, então o texto não repete o que está no ar.
+ */
+function veiculoDaBase(meio, k, ls, opcoes = {}) {
   const investimentoV = soma(ls, (l) => l.desembolso)
   const camps = [...agrupar(ls, (l) => l.campanha)].map(([c, xs]) => ({
     nome: campanhaBase.get(c)?.nome ?? c, investimento: soma(xs, (l) => l.desembolso), emVeiculacao: !!campanhaBase.get(c)?.emVeiculacao,
   })).sort((a, b) => b.investimento - a.investimento)
+  let extraSolto = 0
+  let emVeiculacaoPlano = 0
+  let campanhaPeloPlano = null
+  if (opcoes.extraEmVeiculacao > 0) {
+    const x = opcoes.extraEmVeiculacao
+    const alvo = camps.find((c) => !c.emVeiculacao && Math.abs(c.investimento - x) <= Math.max(50, 0.02 * x))
+    if (alvo) {
+      alvo.emVeiculacao = true
+      emVeiculacaoPlano = alvo.investimento
+      campanhaPeloPlano = alvo.nome
+    } else {
+      extraSolto = Math.min(x, investimentoV - soma(camps.filter((c) => c.emVeiculacao), (c) => c.investimento))
+      emVeiculacaoPlano = extraSolto
+    }
+  }
   const v = {
     id: `${meio}:${k}`,
     chave: k,
@@ -1674,7 +1798,9 @@ function veiculoDaBase(meio, k, ls) {
     investimento: investimentoV,
     investimentoMedido: 0,
     cobertura: 0,
-    emVeiculacao: soma(camps.filter((c) => c.emVeiculacao), (c) => c.investimento),
+    emVeiculacao: soma(camps.filter((c) => c.emVeiculacao), (c) => c.investimento) + extraSolto,
+    emVeiculacaoPlano,
+    campanhaPeloPlano,
     campanhas: camps,
     agencias: [...new Set(ls.map((l) => l.agencia))].sort(),
     periodo: { inicio: minData(ls.map((l) => l.inicio)), fim: maxData(ls.map((l) => l.fim)) },
@@ -1687,7 +1813,7 @@ function veiculoDaBase(meio, k, ls) {
     grafico: null,
     texto: '',
   }
-  const fdaTxt = v.emVeiculacao > 0 && v.emVeiculacao < investimentoV ? `${brl(v.emVeiculacao)} ainda em veiculação (${textoCampanhas(camps.filter((c) => c.emVeiculacao))}).` : ''
+  const fdaTxt = !opcoes.semFda && v.emVeiculacao > 0 && v.emVeiculacao < investimentoV ? `${brl(v.emVeiculacao)} ainda em veiculação (${textoCampanhas(camps.filter((c) => c.emVeiculacao))}).` : ''
   const fecha = (partes) => partes.filter(Boolean).map(frase).join(' ')
 
   if (meio === 'internet') {
@@ -1712,7 +1838,7 @@ function veiculoDaBase(meio, k, ls) {
         v.motivos = [`a plataforma reporta ${brl(plat.gasto)} gastos para ${brl(naoFda)} em PI`]
         v.grafico = {
           titulo: 'PI × gasto reportado pela plataforma', tipo: 'barras', unidade: 'brl',
-          linhas: [{ rotulo: 'PI fora do Fim de Ano', valor: naoFda, tom: 'fraco' }, { rotulo: 'Gasto reportado', valor: plat.gasto, tom: 'ruim' }],
+          linhas: [{ rotulo: v.emVeiculacaoPlano > 0 ? 'PI fora do que está no ar' : 'PI fora do Fim de Ano', valor: naoFda, tom: 'fraco' }, { rotulo: 'Gasto reportado', valor: plat.gasto, tom: 'ruim' }],
         }
         v.texto = fecha([entregaTxt, `A plataforma reporta ${brl(plat.gasto)} gastos para ${brl(naoFda)} em PI (${pct(v.cobertura)}): faltam os resultados de ${textoCampanhas(camps.filter((c) => !c.emVeiculacao))}`, fdaTxt])
         v.ouSeja = '*Ou seja,* a plataforma mostra o resultado de só parte do que foi investido: faltam os números do restante.'
@@ -1730,10 +1856,17 @@ function veiculoDaBase(meio, k, ls) {
       }
     } else if (portal || progs.length) {
       v.fonte = 'AdServer'
-      const avaliadas = [...(portal && AVALIADO.has(portal.status) ? [portal] : []), ...progs.filter((p) => AVALIADO.has(p.status))]
+      v.compensacoes = [...(portal?.compensacoes ?? []), ...progs.flatMap((p) => p.compensacoes ?? [])]
+      // quase não veiculou e o plano do Fim de Ano prevê o que faltou: o que se mediu não diz nada, a entrega está no ar
+      const soPrevisto = (p) => p.compensacoes?.some((c) => c.quaseNada) && !(p.sinais ?? []).length
+      const avaliadas = [...(portal && AVALIADO.has(portal.status) && !soPrevisto(portal) ? [portal] : []), ...progs.filter((p) => AVALIADO.has(p.status) && !soPrevisto(p))]
       const pendentes = progs.filter((p) => p.status === 'pendente')
       const semMed = progs.filter((p) => p.status === 'sem-medicao')
       if (avaliadas.length) {
+        const doRelatorio = avaliadas.filter((p) => p.relatorio)
+        const doAdServer = avaliadas.filter((p) => !p.relatorio)
+        if (!doAdServer.length) v.fonte = 'Relatório do veículo'
+        else if (doRelatorio.length) v.comRelatorio = true
         v.status = combinarStatus(avaliadas.map((p) => p.status))
         v.grave = avaliadas.some((p) => p.grave)
         const imp = soma(avaliadas, (p) => p.impressoes)
@@ -1775,12 +1908,25 @@ function veiculoDaBase(meio, k, ls) {
         const leitura = v.status === 'destaque' ? `Destaque: ${juntarTxt(pos.slice(0, 2))}`
           : v.status === 'atencao' ? `Ponto de atenção: ${juntarTxt(neg.slice(0, 2))}`
           : `Dentro do esperado${pos.length ? `: ${juntarTxt(pos.slice(0, 2))}` : ''}${neg.length ? `${pos.length ? ', mas ' : ': '}${neg[0]}` : ''}`
+        const impAd = soma(doAdServer, (p) => p.impressoes)
+        const cliAd = soma(doAdServer, (p) => p.cliques)
+        const relatorioTxt = doRelatorio.map((p) => {
+          const r = p.relatorio
+          const qtd = r.tudo ? `${fmtInt(r.entregue)} impressões, todo o contratado` : `${fmtInt(r.entregue)} impressões de ${fmtInt(r.contratado)} contratadas`
+          return doAdServer.length ? `No ${p.campanha}, ${qtd}, segundo o relatório do veículo` : `${qtd}, segundo o relatório do veículo`
+        })
         v.texto = fecha([
-          porClique ? `${fmtInt(cli)} cliques medidos no AdServer` : `${fmtInt(imp)} impressões e ${fmtInt(cli)} cliques medidos no AdServer`,
+          doAdServer.length && (porClique ? `${fmtInt(cliAd)} cliques medidos no AdServer` : `${fmtInt(impAd)} impressões e ${fmtInt(cliAd)} cliques medidos no AdServer`),
+          ...relatorioTxt,
           leitura,
           pendentes.length && `Os números de ${textoCampanhas(pendentes.map((p) => ({ nome: p.campanha })))} ainda não chegaram`,
           fdaTxt,
         ])
+      } else if ([portal, ...progs].some((p) => p && soPrevisto(p))) {
+        const c = v.compensacoes.find((x) => x.quaseNada)
+        v.status = 'em-veiculacao'
+        v.motivos = ['a entrega que faltou está prevista no plano do Fim de Ano']
+        v.texto = fecha([`Quase não veiculou em ${textoCampanhas(camps.filter((x) => !x.emVeiculacao))}: ${fmtInt(c.entregue)} ${c.unidade} de ${fmtInt(c.contratado)} contratadas`, fdaTxt])
       } else if (pendentes.length) {
         v.status = 'pendente'
         v.motivos = ['aguardando a API do AdServer (00px)']
@@ -1795,9 +1941,13 @@ function veiculoDaBase(meio, k, ls) {
   } else if (meio === 'exterior') {
     const linhas = doohDe.get(k) ?? []
     if (linhas.length) {
-      v.fonte = 'Plano de mídia'
       const comparaveis = linhas.filter((l) => l.comparavel)
       const comValor = linhas.filter((l) => l.total > 0 && l.quantidade > 0)
+      const doRelatorio = comValor.filter((l) => l.relatorio)
+      const soRelatorio = doRelatorio.length > 0 && doRelatorio.length === comValor.length
+      v.fonte = soRelatorio ? 'Relatório do veículo' : 'Plano de mídia'
+      if (doRelatorio.length && !soRelatorio) v.comRelatorio = true
+      const segundo = soRelatorio ? 'segundo o relatório do veículo' : doRelatorio.length ? 'segundo os planos de mídia e o relatório do veículo' : 'segundo os planos de mídia'
       v.investimentoMedido = Math.min(soma(comValor, (l) => l.total), investimentoV)
       const impactos = soma(comValor.filter((l) => l.unidade === 'impactos'), (l) => l.quantidade)
       const insercoes = soma(comValor.filter((l) => l.unidade === 'insercoes'), (l) => l.quantidade)
@@ -1809,7 +1959,9 @@ function veiculoDaBase(meio, k, ls) {
       v.kpis = [
         impactos ? { rotulo: 'Impactos', valor: impactos, tipo: 'qtd' } : insercoes ? { rotulo: 'Inserções', valor: insercoes, tipo: 'qtd' } : null,
         principal?.comparavel ? { rotulo: frase(rotuloCusto(principal.unidade)).replace(/\.$/, ''), valor: principal.custoUnitario, tipo: 'brl' } : null,
-        { rotulo: 'Valor nos planos', valor: soma(comValor, (l) => l.total), tipo: 'brl' },
+        soRelatorio
+          ? { rotulo: 'Entrega do contratado', valor: Math.min(soma(doRelatorio, (l) => l.relatorio.entregue) / soma(doRelatorio, (l) => l.relatorio.contratado), 1), tipo: 'pct' }
+          : { rotulo: 'Valor nos planos', valor: soma(comValor, (l) => l.total), tipo: 'brl' },
       ].filter(Boolean)
       const qtdTxt = juntarTxt([...agrupar(comValor, (l) => l.unidade)].map(([u, xs]) => plural(soma(xs, (l) => l.quantidade), ...UNIDADE[u])))
       const ondeTxt = `em ${juntarTxt([...new Set(comValor.map((l) => MEIO_EXT_CURTO[l.meio] ?? l.meio))])} (${juntarTxt([...new Set(comValor.map((l) => l.campanha))])})`
@@ -1828,17 +1980,17 @@ function veiculoDaBase(meio, k, ls) {
         v.grafico = graficoPares({
           titulo: `${maiuscula(rotuloCusto(u))} entre os fornecedores`, unidade: 'brl', valor: principal.custoUnitario,
           pares: [...doohDe].filter(([kk]) => kk !== k).map(([kk, xs]) => {
-            const c = xs.filter((l) => l.comparavel && l.unidade === u).sort((a, b) => b.total - a.total)[0]
+            const c = xs.filter((l) => l.comparavel && l.unidade === u && !l.relatorio).sort((a, b) => b.total - a.total)[0]
             return c ? { rotulo: nomeVeiculo(kk, xs[0].veiculo), valor: c.custoUnitario, peso: c.total } : null
           }).filter(Boolean),
           mediana: med, rotuloMediana: 'mediana',
         })
         const leitura = v.status === 'destaque' ? `Destaque: ${custoTxt}` : v.status === 'atencao' ? `Ponto de atenção: ${custoTxt}` : `Custo dentro da faixa: ${custoTxt}`
-        v.texto = fecha([`${qtdTxt} ${ondeTxt}, segundo os planos de mídia`, leitura, fdaTxt])
+        v.texto = fecha([`${qtdTxt} ${ondeTxt}, ${segundo}`, leitura, fdaTxt])
       } else if (comValor.length) {
         v.status = 'regular'
         v.motivos = [comValor[0].motivo ?? 'sem base de comparação']
-        v.texto = fecha([`${qtdTxt} ${ondeTxt}, segundo os planos de mídia`, `Sem base de comparação de custo: ${comValor[0].unidade === 'periodos' ? 'a compra foi lançada como período de exibição' : comValor[0].unidade === 'faces' ? 'a compra é por faces' : 'unidade de compra única'}`, fdaTxt])
+        v.texto = fecha([`${qtdTxt} ${ondeTxt}, ${segundo}`, `Sem base de comparação de custo: ${comValor[0].unidade === 'periodos' ? 'a compra foi lançada como período de exibição' : comValor[0].unidade === 'faces' ? 'a compra é por faces' : 'unidade de compra única'}`, fdaTxt])
       } else {
         v.status = 'sem-medicao'
         v.motivos = [linhas[0].motivo ?? 'sem valor no plano']
@@ -1931,15 +2083,149 @@ function veiculoDaBase(meio, k, ls) {
   return v
 }
 
+// ─── Plano do Fim de Ano no veículo ─────────────────────────────────────────
+// Nos veículos com ponto de atenção ou sem métricas, o cartão e a tabela do meio
+// mostram o que o plano ainda vai veicular depois da data dos dados.
+const MASCULINO = new Set(['cliques', 'anúncios'])
+const SINGULAR = { 'diárias': 'diária', 'impressões': 'impressão', 'inserções': 'inserção', cliques: 'clique', 'viagens com anúncio': 'viagem com anúncio', faces: 'face', 'ações especiais': 'ação especial', 'anúncios': 'anúncio' }
+const MES_NOME = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
+const diaMes = (d) => `${d.slice(8, 10)}/${d.slice(5, 7)}`
+const qtdLonga = (n, u) => (n >= 1_000_000 ? `${dec(n / 1_000_000)} milhões de ${u}` : `${fmtInt(n)} ${n === 1 ? SINGULAR[u] ?? u : u}`)
+
+function resumoPrevisto(meio, k) {
+  const itens = previstoItens(meio, k, dataMenos(dadosAte, 1))
+  if (!itens.length) return null
+  const unidade = (i) => (i.unidade === 'viagens' ? 'viagens com anúncio' : meio === 'impressos' && i.unidade === 'inserções' ? 'anúncios' : i.unidade)
+  return {
+    inicio: minData(itens.map((i) => i.periodo.inicio)),
+    fim: maxData(itens.map((i) => i.periodo.fim)),
+    valor: soma(itens, (i) => i.valor),
+    agencias: [...new Set(itens.map((i) => i.agencia))].sort(),
+    porUnidade: [...agrupar(itens, unidade)].map(([u, xs]) => ({
+      unidade: u,
+      total: soma(xs, (i) => i.quantidade),
+      bonificadas: soma(xs.filter((i) => i.bonificado), (i) => i.quantidade),
+      meses: new Set(xs.map((i) => i.periodo.inicio.slice(0, 7))).size,
+    })).sort((a, b) => b.total - a.total),
+  }
+}
+/** "até 31/12" se já está no ar, "em dezembro" se é o mês inteiro, senão "de 17/12 a 19/01". */
+function periodoPrevisto(p) {
+  if (p.inicio <= dadosAte) return `até ${diaMes(p.fim)}`
+  const [a, m] = p.inicio.split('-').map(Number)
+  const inteiro = p.inicio.endsWith('-01') && p.fim === `${a}-${String(m).padStart(2, '0')}-${new Date(Date.UTC(a, m, 0)).getUTCDate()}`
+  return inteiro ? `em ${MES_NOME[m - 1]}` : `de ${diaMes(p.inicio)} a ${diaMes(p.fim)}`
+}
+function qtdPrevista(u) {
+  const fem = !MASCULINO.has(u.unidade)
+  if (u.unidade === 'faces' && u.meses > 1) {
+    const n = Math.round(u.total / u.meses)
+    return `${fmtInt(n)} ${n === 1 ? 'face' : 'faces'} por mês`
+  }
+  const base = qtdLonga(u.total, u.unidade)
+  if (!u.bonificadas) return base
+  if (u.bonificadas >= u.total) return `${base} ${fem ? 'bonificada' : 'bonificado'}${u.total === 1 ? '' : 's'}`
+  return `${base}, ${fmtInt(u.bonificadas)} ${fem ? 'delas bonificadas' : 'deles bonificados'}`
+}
+/** Texto do cartão, aviso curto da tabela e o que foi coberto. */
+function textoPrevisto(prev, v) {
+  const periodo = periodoPrevisto(prev)
+  const cobre = (v.compensacoes ?? []).map((c) => `Cobre ${MASCULINO.has(c.unidade) ? 'os' : 'as'} ${fmtInt(c.faltam)} ${c.unidade} que faltaram.`)
+  const noAr = v.emVeiculacaoPlano > 0
+    ? v.campanhaPeloPlano ? `É a campanha ${v.campanhaPeloPlano}, que ainda está no ar.` : 'Esse valor ainda está no ar e sai da conta do que falta medir.'
+    : ''
+  return {
+    texto: [`${maiuscula(periodo)}: ${juntarTxt(prev.porUnidade.slice(0, 2).map(qtdPrevista))}${prev.valor > 0 ? ` (${brl(prev.valor)})` : ''}.`, ...cobre, noAr].filter(Boolean).join(' '),
+    curto: `${cobre.length ? 'entrega que faltou prevista' : 'veiculação prevista'} ${periodo}`,
+    fim: prev.fim,
+    valor: prev.valor,
+    cobre: (v.compensacoes ?? []).map(({ unidade, faltam, previsto }) => ({ unidade, faltam, previsto })),
+  }
+}
+const MOSTRA_PREVISTO = new Set(['atencao', 'sem-medicao', 'pendente'])
+function veiculoComPlano(meio, k, ls) {
+  const v = veiculoDaBase(meio, k, ls)
+  const prev = resumoPrevisto(meio, k)
+  if (!prev || !(MOSTRA_PREVISTO.has(v.status) || v.compensacoes?.length)) return v
+  // sem métricas: o que o plano prevê e ainda não é PI do Fim de Ano conta como em veiculação
+  const extra = v.status === 'sem-medicao' || v.compensacoes?.length ? prev.valor - v.emVeiculacao : 0
+  const v2 = veiculoDaBase(meio, k, ls, { semFda: true, extraEmVeiculacao: extra > 1 ? extra : 0 })
+  v2.previsto = textoPrevisto(prev, v2)
+  return v2
+}
+
 const veiculos = MEIOS_DECK.filter((m) => m.id !== 'radio').flatMap((m) =>
   [...agrupar(linhasBase.filter((l) => l.meio === m.id), (l) => l.chave)]
     .filter(([, ls]) => soma(ls, (l) => l.desembolso) > 0)
-    .map(([k, ls]) => veiculoDaBase(m.id, k, ls))
+    .map(([k, ls]) => veiculoComPlano(m.id, k, ls))
     .sort((a, b) => b.investimento - a.investimento),
 )
 
+// ─── Jornal: entrega comprovada pelos veículos ──────────────────────────────
+// Nenhuma fonte do dashboard traz tiragem ou comprovante de jornal, mas o núcleo
+// recebeu os comprovantes de veiculação dos grupos e conferiu tudo (23/12/2026).
+// Vale para o que já saiu; o que ainda está no ar segue em veiculação. Sem tiragem
+// não há custo a comparar, então o selo diz só que a entrega está comprovada.
+const JORNAL_COMPROVADO = true
+if (JORNAL_COMPROVADO) {
+  for (const v of veiculos) {
+    const saiu = v.campanhas.filter((c) => !c.emVeiculacao)
+    if (v.meio !== 'impressos' || v.status !== 'sem-medicao' || !saiu.length) continue
+    const noAr = v.campanhas.filter((c) => c.emVeiculacao)
+    v.status = 'comprovado'
+    v.fonte = 'Comprovante'
+    v.investimentoMedido = v.investimento - v.emVeiculacao
+    v.cobertura = 1
+    v.kpis = []
+    v.motivos = ['veiculação comprovada pelo veículo']
+    v.texto = [
+      frase(`Os comprovantes de veiculação de ${textoCampanhas(saiu)} foram conferidos, sem pendências`),
+      // com o previsto do Fim de Ano no cartão, o texto não repete o que está no ar
+      noAr.length && !v.previsto ? frase(`${brl(v.emVeiculacao)} ainda em veiculação (${textoCampanhas(noAr)})`) : '',
+    ].filter(Boolean).join(' ')
+    v.ouSeja = '*Ou seja,* o banco recebeu o que comprou neste jornal.'
+    v.recomendacao = 'entrega-comprovada'
+    v.ponto = null
+  }
+}
+
+// ─── Relatório de entrega dos veículos: o que fica fora da avaliação ─────────
+// Multimeio (TV, rádio e portal num projeto só): a entrega está comprovada, mas não
+// dá para separar o custo de cada meio. Número de uma campanha só: entra no texto.
+const ONDE = { portal: 'no portal', TV: 'na TV', 'rádio': 'no rádio' }
+for (const v of veiculos) {
+  const r = relatorioDe(v.meio, v.chave)
+  if (!r || !comNumeros(r)) continue
+  if (r.entregas?.length && v.status === 'sem-medicao') {
+    const tudo = r.entregas.every((e) => e.realizado >= e.previsto)
+    v.status = 'comprovado'
+    v.fonte = 'Relatório do veículo'
+    v.investimentoMedido = v.investimento - v.emVeiculacao
+    v.cobertura = 1
+    v.kpis = r.entregas.map((e) => e.impressoes
+      ? { rotulo: `Impressões ${ONDE[e.onde] ?? e.onde}`, valor: e.impressoes, tipo: 'qtd' }
+      : { rotulo: `${maiuscula(e.unidade)} ${ONDE[e.onde] ?? e.onde}`, valor: e.realizado, tipo: 'qtd' })
+    v.motivos = ['entrega informada pelo veículo']
+    const partes = r.entregas.map((e) => `${plural(e.realizado, e.unidade.replace(/ões$/, 'ão').replace(/s$/, ''), e.unidade)} ${ONDE[e.onde] ?? e.onde}${e.impressoes ? ` (${fmtInt(e.impressoes)} impressões)` : ''}`)
+    v.texto = frase(`O veículo informa ${juntarTxt(partes)} no projeto ${textoCampanhas(v.campanhas)}${tudo ? ', todo o contratado' : ''}`)
+    v.ouSeja = tudo ? '*Ou seja,* o banco recebeu o que comprou neste veículo.' : null
+    v.recomendacao = 'entrega-comprovada'
+    v.ponto = null
+    v.grafico = null
+  } else if (r.campanha && r.realizado != null) {
+    const qtd = r.realizado >= r.previsto ? `${fmtInt(r.realizado)} ${r.unidade}, todo o contratado` : `${fmtInt(r.realizado)} de ${fmtInt(r.previsto)} ${r.unidade} contratadas`
+    v.texto = `${v.texto} ${frase(`No ${r.campanha}, o veículo informa ${qtd}`)}`
+    v.comRelatorio = true
+  }
+}
+
 // ─── Meios ──────────────────────────────────────────────────────────────────
 const contar = (vs, s) => vs.filter((v) => v.status === s).length
+// ", e o relatório do veículo em Mídia Minds e IDEAL" (o número de uma campanha só não é medição do veículo)
+const relatorioMeio = (vs, ligacao = ', e o') => {
+  const ns = vs.filter((v) => (v.fonte === 'Relatório do veículo' || v.comRelatorio) && !relatorioDe(v.meio, v.chave)?.campanha).map((v) => v.nome)
+  return ns.length ? `${ligacao} relatório do veículo em ${juntarTxt(ns)}` : ''
+}
 const impressoesAdServer = soma(adLinhas, (l) => l.impressoes || 0) + soma([...(gqlE2Nacional ?? []), ...(gqlE2Regional ?? []), ...(gqlCirio ?? [])], (l) => l.impressoes || 0)
 const cliquesAdServer = soma(adLinhas, (l) => l.cliques || 0) + soma([...(gqlE2Nacional ?? []), ...(gqlE2Regional ?? []), ...(gqlCirio ?? [])], (l) => l.cliques || 0)
 const impressoesPlataformas = soma(redes, (r) => r.k2026.impressoes) + googleBusca.impressoes
@@ -1951,10 +2237,10 @@ const meios = MEIOS_DECK.map(({ id, rotulo }) => {
   const inv = soma(ls, (l) => l.desembolso)
   const vs = veiculos.filter((v) => v.meio === id)
   const principais = id === 'radio'
-    ? [...agrupar(ls, (l) => l.chave)].map(([k, xs]) => ({ id: `radio:${k}`, nome: nomeVeiculo(k, xs[0].grupo !== '(SEM GRUPO CADASTRADO)' ? xs[0].grupo : xs[0].veiculo), investimento: soma(xs, (l) => l.desembolso), status: null, ponto: null })).sort((a, b) => b.investimento - a.investimento)
-    : vs.map((v) => ({ id: v.id, nome: v.nome, investimento: v.investimento, status: v.status, ponto: v.ponto }))
+    ? [...agrupar(ls, (l) => l.chave)].map(([k, xs]) => ({ id: `radio:${k}`, nome: nomeVeiculo(k, xs[0].grupo !== '(SEM GRUPO CADASTRADO)' ? xs[0].grupo : xs[0].veiculo), investimento: soma(xs, (l) => l.desembolso), status: null, ponto: null, previsto: null })).sort((a, b) => b.investimento - a.investimento)
+    : vs.map((v) => ({ id: v.id, nome: v.nome, investimento: v.investimento, status: v.status, ponto: v.ponto, previsto: v.previsto?.curto ?? null }))
   const medido = id === 'radio' ? Math.min(radio.investimento, inv) : soma(vs, (v) => v.investimentoMedido)
-  const emVeic = soma(ls.filter((l) => campanhaBase.get(l.campanha)?.emVeiculacao), (l) => l.desembolso)
+  const emVeic = soma(ls.filter((l) => campanhaBase.get(l.campanha)?.emVeiculacao), (l) => l.desembolso) + soma(vs, (v) => v.emVeiculacaoPlano ?? 0)
   const nCamp = new Set(ls.map((l) => l.campanha)).size
   let entrega = []
   let texto = ''
@@ -1966,21 +2252,21 @@ const meios = MEIOS_DECK.map(({ id, rotulo }) => {
       { rotulo: 'Sessões de mídia paga', valor: trafego.sessoesPagas, tipo: 'qtd' },
       { rotulo: 'Leads', valor: leadsTotal, tipo: 'qtd' },
     ]
-    texto = `${coberturaTxt(medido)}: AdServer nos portais e na programática, as próprias plataformas nas redes e no Google. ${frase(`${contar(vs, 'destaque')} veículos em destaque, ${contar(vs, 'atencao')} com ponto de atenção e ${contar(vs, 'sem-medicao') + contar(vs, 'pendente')} sem relatório de entrega`)}`
+    texto = `${coberturaTxt(medido)}: AdServer nos portais e na programática, as próprias plataformas nas redes e no Google${relatorioMeio(vs)}. ${frase(`${contar(vs, 'destaque')} veículos em destaque, ${contar(vs, 'atencao')} com ponto de atenção e ${contar(vs, 'sem-medicao') + contar(vs, 'pendente')} sem relatório de entrega`)}`
   } else if (id === 'exterior') {
     entrega = [
       { rotulo: 'Impactos', valor: dooh.impactos, tipo: 'qtd' },
       { rotulo: 'Inserções', valor: dooh.insercoes, tipo: 'qtd' },
       { rotulo: 'Fornecedores', valor: vs.length, tipo: 'qtd' },
     ]
-    texto = `${coberturaTxt(medido)}, pelos planos de mídia das campanhas (impactos e inserções contratados). O custo é comparado entre fornecedores com a mesma unidade de compra: ${contar(vs, 'destaque')} em destaque e ${contar(vs, 'atencao')} acima do dobro da mediana.`
+    texto = `${coberturaTxt(medido)}, pelos planos de mídia das campanhas (impactos e inserções contratados)${relatorioMeio(vs, ' e pelo')}. O custo é comparado entre fornecedores com a mesma unidade de compra: ${contar(vs, 'destaque')} em destaque e ${contar(vs, 'atencao')} acima do dobro da mediana.`
   } else if (id === 'tv') {
     entrega = [
       { rotulo: 'Inserções', valor: tv.insercoes, tipo: 'qtd' },
       { rotulo: 'Custo médio por inserção', valor: tv.insercoes ? tv.investimento / tv.insercoes : null, tipo: 'brl' },
       { rotulo: 'Grupos e canais', valor: vs.length, tipo: 'qtd' },
     ]
-    texto = `${coberturaTxt(medido)}, pelos planos das campanhas. As fontes trazem inserções e valores, mas não audiência (GRP/TRP): dá para avaliar a execução, não o alcance.`
+    texto = `${coberturaTxt(medido)}, pelos planos das campanhas${relatorioMeio(vs, ' e pelo')}. As fontes trazem inserções e valores, mas não audiência (GRP/TRP): dá para avaliar a execução, não o alcance.`
   } else if (id === 'radio') {
     entrega = [
       { rotulo: 'Inserções', valor: radio.insercoes, tipo: 'qtd' },
@@ -1991,7 +2277,9 @@ const meios = MEIOS_DECK.map(({ id, rotulo }) => {
     texto = `${plural(new Set(ls.map((l) => l.chave)).size, 'emissora ou grupo', 'emissoras e grupos')} com PI em ${ANO}; o plano do Custeio traz ${plural(radio.emissoras, 'emissora', 'emissoras')} e ${plural(radio.insercoes, 'inserção', 'inserções')}. ${acima.length ? frase(`${listaCurta(acima, 3)} ${acima.length === 1 ? 'custa' : 'custam'} mais que o dobro da mediana por inserção`) : 'Nenhuma emissora acima do dobro da mediana por inserção.'}`
   } else if (id === 'impressos') {
     entrega = [{ rotulo: 'Grupos', valor: vs.length, tipo: 'qtd' }, { rotulo: 'Campanhas', valor: nCamp, tipo: 'qtd' }]
-    texto = 'Nenhuma fonte do dashboard traz tiragem, circulação ou comprovante de veiculação dos jornais: é preciso pedir aos veículos antes de renovar.'
+    texto = JORNAL_COMPROVADO
+      ? 'Os veículos enviaram os comprovantes de veiculação das campanhas encerradas, e tudo saiu como contratado.'
+      : 'Nenhuma fonte do dashboard traz tiragem, circulação ou comprovante de veiculação dos jornais: é preciso pedir aos veículos antes de renovar.'
   }
   return {
     id, rotulo,
@@ -2025,7 +2313,11 @@ const resultados = [
   { id: 'impressoes', rotulo: 'impressões on-line', valor: impressoesAdServer + impressoesPlataformas, nota: 'AdServer e plataformas' },
   { id: 'cliques', rotulo: 'cliques', valor: cliquesAdServer + cliquesPlataformas, nota: 'AdServer e plataformas' },
   { id: 'leads', rotulo: 'leads', valor: leadsTotal, nota: 'Capital de Giro, Etapa 2 e Custeio' },
-  { id: 'impactos', rotulo: 'impactos em mídia exterior', valor: dooh.impactos, nota: 'contratados nos planos' },
+  // impactos informados pelo veículo (relatório de entrega) entram na soma: a nota diz de quem
+  (() => {
+    const rel = [...new Set(dooh.linhas.filter((l) => l.relatorio && l.unidade === 'impactos').map((l) => l.veiculo))]
+    return { id: 'impactos', rotulo: 'impactos em mídia exterior', valor: dooh.impactos, nota: rel.length ? `contratados nos planos e, em ${juntarTxt(rel)}, informados pelo veículo` : 'contratados nos planos' }
+  })(),
   { id: 'insercoes', rotulo: 'inserções em TV e rádio', valor: tv.insercoes + radio.insercoes, nota: 'planos das campanhas' },
 ]
 
@@ -2107,26 +2399,37 @@ const alertas = []
   // Alertas: só os veículos com entrega abaixo ou custo acima do esperado.
   // (Sem relatório, off-line sem audiência e AdServer fora do ar saíram a pedido.)
   const atencao = veiculos.filter((v) => v.status === 'atencao').sort((a, b) => b.investimento - a.investimento)
+  // entrega que faltou e que o plano do Fim de Ano prevê: saiu dos pontos de atenção
+  const cobertos = veiculos.filter((v) => v.compensacoes?.length).sort((a, b) => b.investimento - a.investimento)
   if (atencao.length) {
+    const QUALIDADE = { va: 'viewability', ctr: 'CTR', vtr: 'conclusão' }
+    const kpi = (v) => (v.sinais ?? []).find((x) => x.lado === 'neg')?.kpi
+    const grupo = (v) => (['cpm', 'custo', 'cpc'].includes(kpi(v)) ? 'custo' : QUALIDADE[kpi(v)] ? 'qualidade' : kpi(v) === 'sessoes' ? 'visitas' : 'entrega')
+    const por = [...agrupar(atencao, grupo)].sort((a, b) => b[1].length - a[1].length)
+    const tem = (g) => por.some(([x]) => x === g)
+    const problemas = [tem('entrega') && 'entrega abaixo', tem('custo') && 'custo acima', (tem('qualidade') || tem('visitas')) && 'resultado abaixo'].filter(Boolean)
     alertas.push({
       id: 'alerta.atencao',
-      titulo: `${atencao.length} veículos com entrega abaixo ou custo acima do esperado`,
+      titulo: `${atencao.length} veículos com ${problemas.join(' ou ')} do esperado`,
       // O gráfico já lista cada veículo e o seu ponto; o texto resume por tipo de problema.
       ...(() => {
-        const QUALIDADE = { va: 'viewability', ctr: 'CTR', vtr: 'conclusão' }
         const QUALIDADE_SIMPLES = { va: 'o anúncio foi menos visto que a média', ctr: 'o anúncio foi menos clicado que a média', vtr: 'o anúncio foi menos assistido até o fim que a média' }
-        const kpi = (v) => (v.sinais ?? []).find((x) => x.lado === 'neg')?.kpi
-        const grupo = (v) => (['cpm', 'custo', 'cpc'].includes(kpi(v)) ? 'custo' : QUALIDADE[kpi(v)] ? 'qualidade' : 'entrega')
-        const por = [...agrupar(atencao, grupo)].sort((a, b) => b[1].length - a[1].length)
         const kpisQualidade = [...new Set((por.find(([g]) => g === 'qualidade')?.[1] ?? []).map(kpi))]
-        const FRASE = { custo: 'custo acima da mediana do grupo', qualidade: `${juntarTxt(kpisQualidade.map((k) => QUALIDADE[k])).replace(/ e ([^e]*)$/, ' ou $1')} abaixo do benchmark`, entrega: 'entrega abaixo do contratado' }
+        const FRASE = {
+          custo: 'custo acima da mediana do grupo', qualidade: `${juntarTxt(kpisQualidade.map((k) => QUALIDADE[k])).replace(/ e ([^e]*)$/, ' ou $1')} abaixo do benchmark`,
+          entrega: 'entrega abaixo do contratado', visitas: 'cliques que não viraram visitas ao site',
+        }
         const SIMPLES_GRUPO = {
           custo: 'pagamos mais caro que em veículos parecidos',
           qualidade: kpisQualidade.length === 1 ? QUALIDADE_SIMPLES[kpisQualidade[0]] : 'o anúncio foi menos visto ou clicado que a média',
           entrega: 'recebemos menos do que foi comprado',
+          visitas: 'os cliques quase não viraram visitas ao site',
         }
         return {
-          texto: frase(`Pelo principal ponto de cada um: ${juntarTxt(por.map(([g, xs]) => `${xs.length} por ${FRASE[g]}`))}`),
+          texto: [
+            frase(`Pelo principal ponto de cada um: ${juntarTxt(por.map(([g, xs]) => `${xs.length} por ${FRASE[g]}`))}`),
+            cobertos.length && frase(`Em ${juntarTxt(cobertos.map((v) => v.nome))}, a entrega abaixo do contratado não conta: o que faltou está previsto no plano do Fim de Ano`),
+          ].filter(Boolean).join(' '),
           ouSeja: `*Ou seja,* ${juntarTxt(por.map(([g, xs]) => `em ${xs.length} ${SIMPLES_GRUPO[g]}`))}.`,
         }
       })(),

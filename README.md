@@ -81,6 +81,8 @@ IDs estão em `scripts/fontes.mjs`.
 | AdServer templates 274, 279, 310, 315, 342, 343 | entrega de portais e programática |
 | AdServer GraphQL 00px (7240, 7239, 7268) | GO ON e regionais da Etapa 2; IDEAL e Zoox no Círio |
 | RD Station (LPs de Capital de Giro e Custeio) | conversões das landing pages |
+| Planos de mídia do Fim de Ano · Manifesto (xlsx locais, rateio Escala e rateio Cálix) | o que ainda vai ao ar em cada veículo (ver "Planos do Fim de Ano") |
+| Relatório de entrega dos veículos (`scripts/relatorio-veiculos.mjs`) | entrega informada por veículos sem medição nas fontes (ver "Relatório de entrega dos veículos") |
 
 As credenciais do GraphQL são lidas do código do dashboard
 (`../dashboard/src/pages/Campanhas/adserverGraphql.ts`), não copiadas. Os
@@ -120,6 +122,58 @@ veículos entram pela presença regional, não só pela entrega.
 - **Bom custo-benefício** só sai com pelo menos metade da PI medida. Abaixo
   disso, um destaque fica com "Custo-benefício médio".
 - **Com menos de 1/4 da PI medida**, o selo é "Necessário solicitar métricas".
+
+### Planos do Fim de Ano
+
+`scripts/planos-fim-de-ano.mjs` lê os planos de mídia do Fim de Ano · Manifesto
+que estiverem na raiz do projeto: os arquivos com "PLANO DE MÍDIA", "FIM DE
+ANO", "MANIFESTO" e "RATEIO ESCALA" ou "RATEIO CÁLIX" no nome. De cada agência,
+vale o mais recente. Só as abas visíveis entram, e TV aberta e rádio ficam de
+fora. A coluna de e-mails dos portais não é lida, e os arquivos ficam fora do
+git (`.gitignore`). A soma do orçamento de campanha de cada plano bate com as
+PIs do Fim de Ano na base.
+
+O plano serve para saber o que **ainda vai ao ar** depois da data dos dados.
+Pagas e bonificadas contam igual. Decisão de 23/12/2026:
+
+- **Entrega abaixo do contratado**: se o plano prevê, depois do fim do contrato
+  e na mesma unidade (diárias, cliques, impressões), o que faltou entregar, a
+  entrega deixa de ser ponto de atenção. O veículo fica com o próximo ponto, se
+  tiver. Com quase nada entregue e tudo previsto, ele passa a "em veiculação".
+- **Custo e viewability**: o ponto continua. O cartão mostra o que ainda vai ao ar.
+- **Sem medição**: o valor previsto conta como em veiculação, e não como "sem
+  relatório". Quando ele bate com uma campanha da base (até 2% de diferença),
+  essa campanha aparece como em veiculação.
+- **Onde aparece**: no bloco "No plano do Fim de Ano" do cartão do veículo e
+  numa nota curta embaixo do selo, na tabela do meio. Só nos veículos com ponto
+  de atenção, sem medição ou pendentes.
+
+Sem os arquivos na raiz, a extração segue sem esse ajuste e registra a falta nas
+fontes.
+
+### Relatório de entrega dos veículos
+
+A tabela "Relatório NM Banco da Amazônia" (23/12/2026) traz previsto e
+realizado dos veículos que estavam sem medição. Os números foram digitados em
+`scripts/relatorio-veiculos.mjs`, com o que cada linha significa. Para um
+relatório novo, basta acrescentar ou corrigir as linhas ali e rodar
+`npm run dados`.
+
+- **Mesma régua dos outros**: o número informado pelo veículo é avaliado pela
+  regra do grupo (custo contra a mediana e entrega contra o contratado). Ele
+  **não entra** no cálculo da mediana nem no gráfico dos outros veículos, para
+  que o número de um veículo não mude a régua dos demais. Sem CTR e
+  viewability, que o relatório não traz.
+- **Entrega parcial com o resto no Fim de Ano** (Mídia Minds): a falta é
+  coberta pelo plano, e o valor do plano sai do cálculo do CPM.
+- **Multimeio** (TV Nazaré: portal, TV e rádio num projeto só): a entrega fica
+  comprovada, sem custo a comparar, porque não dá para separar o valor de cada
+  meio.
+- **Número de uma campanha só** (DOL, no Projeto Diário do Pará): entra como
+  informação no texto, sem mexer no custo.
+- **Sem números** (UltraOOH, com a Cálix; Uber): nada muda.
+- Na mídia exterior, os impactos informados entram na soma do meio e dos
+  resultados gerais, e a nota diz de qual veículo vieram.
 
 ### "Ou seja" (linguagem do cliente)
 

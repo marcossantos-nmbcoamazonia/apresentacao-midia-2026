@@ -7,10 +7,11 @@
  */
 import bruto from './snapshot.json'
 
-export type Status = 'destaque' | 'regular' | 'atencao' | 'sem-medicao' | 'pendente' | 'em-veiculacao'
+/** `comprovado`: jornal com comprovante de veiculação conferido (sem tiragem, não há custo a comparar). */
+export type Status = 'destaque' | 'regular' | 'atencao' | 'sem-medicao' | 'pendente' | 'em-veiculacao' | 'comprovado'
 
 /** Selo de custo-benefício do veículo (as chaves são internas; o rótulo do selo é editável). */
-export type Recomendacao = 'continuar' | 'avaliar' | 'nao-recomendado' | 'solicitar-metricas' | 'aguardando-dados' | 'em-veiculacao'
+export type Recomendacao = 'continuar' | 'avaliar' | 'nao-recomendado' | 'solicitar-metricas' | 'aguardando-dados' | 'em-veiculacao' | 'entrega-comprovada'
 
 export type MeioId = 'internet' | 'exterior' | 'tv' | 'impressos' | 'radio'
 
@@ -109,7 +110,9 @@ export interface Veiculo {
   campanhas: { nome: string; investimento: number; emVeiculacao: boolean }[]
   agencias: string[]
   periodo: { inicio: string | null; fim: string | null }
-  fonte: 'AdServer' | 'Plataforma' | 'Plano de mídia' | null
+  fonte: 'AdServer' | 'Plataforma' | 'Plano de mídia' | 'Comprovante' | 'Relatório do veículo' | null
+  /** parte da entrega veio do relatório do veículo (scripts/relatorio-veiculos.mjs) */
+  comRelatorio?: boolean
   kpis: Kpi[]
   status: Status
   grave: boolean
@@ -125,6 +128,37 @@ export interface Veiculo {
   sinais: Sinal[]
   grafico: Grafico | null
   /** só em atenção: o ponto principal e o que pedir na renovação */
+  /**
+   * O que os planos de mídia do Fim de Ano (Escala e Cálix) ainda preveem para o
+   * veículo, a partir da data dos dados. Só nos veículos com ponto de atenção ou
+   * sem medição. `cobre`: entrega abaixo do contratado que o previsto compensa.
+   */
+  previsto: Previsto | null
+  /** entrega abaixo do contratado que o plano do Fim de Ano cobre (deixou de ser ponto de atenção) */
+  compensacoes?: Compensacao[]
+  /** parte da PI que só o plano mostra estar no ar (fora da campanha em veiculação) */
+  emVeiculacaoPlano: number
+  /** campanha da base que o plano mostra estar no ar */
+  campanhaPeloPlano: string | null
+}
+
+export interface Compensacao {
+  unidade: string
+  faltam: number
+  previsto: number
+  contratado: number
+  entregue: number
+  quaseNada?: boolean
+}
+
+export interface Previsto {
+  /** frase do cartão: período, quantidade e valor, e o que cobre */
+  texto: string
+  /** versão curta para a tabela do meio */
+  curto: string
+  fim: string
+  valor: number
+  cobre: Compensacao[]
 }
 
 export interface Meio {
@@ -139,8 +173,11 @@ export interface Meio {
   emVeiculacao: number
   entrega: Kpi[]
   contagem: { destaque: number; regular: number; atencao: number; semMedicao: number; pendente: number; emVeiculacao: number }
-  /** ponto: o principal ponto de atenção, em linguagem simples (só nos veículos em atenção) */
-  principais: { id: string; nome: string; investimento: number; status: Status | null; ponto: string | null }[]
+  /**
+   * ponto: o principal ponto de atenção, em linguagem simples (só nos veículos em atenção);
+   * previsto: o que o plano do Fim de Ano ainda prevê, na versão curta.
+   */
+  principais: { id: string; nome: string; investimento: number; status: Status | null; ponto: string | null; previsto: string | null }[]
   outros: number
   /** quando sobra um veículo só fora da lista */
   outroUnico: { nome: string; investimento: number } | null

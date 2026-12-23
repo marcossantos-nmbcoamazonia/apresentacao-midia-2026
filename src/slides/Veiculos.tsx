@@ -13,30 +13,42 @@ import { brl, brlCheio, formatarKpi, LINHA, pct, RECOMENDACAO, SeloRecomendacao,
 
 const s = snapshot
 const LARGURA = 520
+/** De onde vem a entrega, no rodapé do cartão. */
+const FONTE: Record<NonNullable<Veiculo['fonte']>, string> = {
+  Plataforma: 'a própria plataforma',
+  AdServer: 'AdServer e GA4',
+  'Plano de mídia': 'planos de mídia',
+  Comprovante: 'comprovantes do veículo',
+  'Relatório do veículo': 'relatório do veículo',
+}
 
 /**
  * Quantas linhas do gráfico cabem no cartão. Começa por uma estimativa pelo
- * tamanho do texto e do "Ou seja" (editáveis) e, se o cartão ainda transborda,
- * tira uma linha de contexto por vez, antes de pintar (mínimo de duas).
+ * tamanho do texto, do "Ou seja" e do previsto (editáveis) e, se o cartão ainda
+ * transborda, tira uma linha de contexto por vez, antes de pintar (mínimo de
+ * duas). Se nem com duas ele cabe, o gráfico sai (0): o texto já traz a leitura.
  */
 function useLinhasQueCabem(v: Veiculo) {
   const texto = useTexto(`veiculo.${v.id}.texto`, v.texto)
   const ouSeja = useTexto(`veiculo.${v.id}.ouSeja`, v.ouSeja ?? '')
-  const extensao = texto.length + (ouSeja ? ouSeja.length + 65 : 0)
+  const previsto = useTexto(`veiculo.${v.id}.previsto`, v.previsto?.texto ?? '')
+  // o rótulo e as margens de cada bloco ocupam o mesmo que uns 65 caracteres
+  const extensao = texto.length + (ouSeja ? ouSeja.length + 65 : 0) + (v.previsto && previsto ? previsto.length + 65 : 0)
   const inicial = extensao > 430 ? 3 : extensao > 300 ? 4 : 5
-  const chave = `${texto}|${ouSeja}`
+  // a fonte carregada muda a altura do texto: quando ela chega, a medição recomeça
+  // da estimativa (o corte só diminui, então o que se cortou antes dela voltaria errado)
+  const [fontes, setFontes] = useState(0)
+  const chave = `${texto}|${ouSeja}|${previsto}|${fontes}`
   const [corte, setCorte] = useState({ chave, linhas: inicial })
   const linhas = corte.chave === chave ? corte.linhas : inicial
   const ref = useRef<HTMLDivElement>(null)
-  // a fonte carregada muda a altura do texto: mede de novo quando ela chega
-  const [, setFontes] = useState(0)
   useEffect(() => {
     document.fonts?.ready.then(() => setFontes((n) => n + 1))
   }, [])
   useLayoutEffect(() => {
     const el = ref.current
-    if (!el || !v.grafico || linhas <= 2) return
-    if (el.scrollHeight > el.clientHeight + 1) setCorte({ chave, linhas: linhas - 1 })
+    if (!el || !v.grafico || linhas === 0) return
+    if (el.scrollHeight > el.clientHeight + 1) setCorte({ chave, linhas: linhas > 2 ? linhas - 1 : 0 })
   })
   return { ref, linhas }
 }
@@ -73,6 +85,9 @@ function Cartao({ v, left }: { v: Veiculo; left: number }) {
             </div>
           ))}
         </div>
+      ) : v.fonte === 'Comprovante' ? (
+        // jornal: o comprovante não traz números, só confirma a publicação
+        <div style={{ marginTop: 20, borderTop: LINHA }} />
       ) : (
         <div style={{ marginTop: 20, borderTop: LINHA, paddingTop: 12, fontSize: 14, color: TEXTO_FRACO }}>Sem números de entrega nas fontes do dashboard</div>
       )}
@@ -93,8 +108,16 @@ function Cartao({ v, left }: { v: Veiculo; left: number }) {
           style={{ margin: '10px 0 0', paddingLeft: 12, borderLeft: '2px solid rgb(226 255 106 / 55%)', fontSize: 15, lineHeight: 1.45, fontWeight: 400, color: 'var(--areia)' }}
         />
       )}
+      {v.previsto && (
+        // o que ainda vai ao ar pelos planos do Fim de Ano (Escala e Cálix)
+        // rótulo na mesma linha do texto: o cartão ganha uma linha para o gráfico
+        <p style={{ flexShrink: 0, margin: '12px 0 0', fontSize: 14, lineHeight: 1.45, fontWeight: 300, color: 'rgb(245 240 226 / 84%)' }}>
+          <span style={{ marginRight: 8, fontSize: 10.5, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--verde-neon)' }}>No plano do Fim de Ano</span>
+          <Editavel id={`veiculo.${v.id}.previsto`} campo={`Plano do Fim de Ano · ${v.nome}`} padrao={v.previsto.texto} />
+        </p>
+      )}
 
-      {v.grafico && (
+      {v.grafico && linhasGrafico.linhas > 0 && (
         <>
           {/* empurra o gráfico para baixo, sem nunca encostar no texto */}
           <div style={{ flex: '1 0 14px' }} />
@@ -102,15 +125,16 @@ function Cartao({ v, left }: { v: Veiculo; left: number }) {
         </>
       )}
 
-      <div style={{ marginTop: v.grafico ? 16 : 'auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14 }}>
+      <div style={{ marginTop: v.grafico && linhasGrafico.linhas > 0 ? 16 : 'auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14 }}>
         <SeloRecomendacao tipo={v.recomendacao}>
           <Editavel id={`veiculo.${v.id}.recomendacao`} campo={`Custo-benefício · ${v.nome}`} padrao={RECOMENDACAO[v.recomendacao].rotulo} />
         </SeloRecomendacao>
         {v.fonte && (
           <span style={{ fontSize: 12, color: TEXTO_FRACO, textAlign: 'right' }}>
-            {pct(v.cobertura, 0)} da PI com entrega medida
+            {pct(v.cobertura, 0)} da PI com entrega {v.fonte === 'Comprovante' ? 'comprovada' : v.fonte === 'Relatório do veículo' ? 'informada' : 'medida'}
             <br />
-            fonte: {v.fonte === 'Plataforma' ? 'a própria plataforma' : v.fonte === 'AdServer' ? 'AdServer e GA4' : 'planos de mídia'}
+            fonte: {FONTE[v.fonte]}
+            {v.comRelatorio ? ' e relatório do veículo' : ''}
           </span>
         )}
       </div>

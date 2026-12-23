@@ -223,7 +223,8 @@ export function ResultadosGerais() {
         ))}
       </div>
       <Nota style={{ position: 'absolute', left: MARGEM, top: 640, width: 900 }}>
-        Impressões e cliques: AdServer (portais e programática) e o que Meta, Google e LinkedIn reportam. Impactos e inserções: planos de mídia das campanhas.
+        Impressões e cliques: AdServer (portais e programática) e o que Meta, Google e LinkedIn reportam. Impactos e inserções: planos de mídia das campanhas
+        {/informados pelo veículo/.test(r.find((x) => x.id === 'impactos')?.nota ?? '') ? ' e relatório de entrega dos veículos' : ''}.
         Dados até {dataCurta(s.dadosAte)}.
       </Nota>
     </Palco>

@@ -10,3 +10,7 @@ dist
 
 # cache das fontes de dados (até ~130 MB; refeito por npm run dados)
 scripts/.cache
+
+# planos de mídia do Fim de Ano: têm e-mails de contato dos veículos.
+# Ficam só na máquina de quem extrai; o snapshot já leva o que o deck usa.
+*PLANO DE M*DIA*FIM DE ANO*.xlsx

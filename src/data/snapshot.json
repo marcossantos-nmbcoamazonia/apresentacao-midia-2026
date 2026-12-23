@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-22T19:47:01.869Z",
+ "geradoEm": "2026-12-23T14:09:36.322Z",
  "ano": 2026,
  "dadosAte": "2026-12-14",
  "fontes": [
@@ -167,6 +167,21 @@
    "nome": "Base consolidada Cálix + Escala · BANCO_DA_AMAZONIA_CONTROLE_INVESTIMENTOS_2025-2026_CÁLIX E ESCALA_CONSOLIDADO.xlsx",
    "estado": "ok",
    "detalhe": "773 PIs de 2026 (4 linhas repetidas descartadas)"
+  },
+  {
+   "nome": "Plano de mídia Fim de Ano · Escala",
+   "estado": "ok",
+   "detalhe": "86 linhas · R$ 1.549.128 (sem TV aberta e rádio)"
+  },
+  {
+   "nome": "Plano de mídia Fim de Ano · Cálix",
+   "estado": "ok",
+   "detalhe": "47 linhas · R$ 1.498.122 (sem TV aberta e rádio)"
+  },
+  {
+   "nome": "Relatório de entrega dos veículos",
+   "estado": "ok",
+   "detalhe": "5 de 7 veículos com números · recebido em 23/12/2026"
   }
  ],
  "avisos": [
@@ -183,7 +198,7 @@
   },
   {
    "tema": "DOOH",
-   "texto": "Algumas linhas de DOOH estão sem valor ou sem quantidade na planilha: NEOOH (Capital de Giro) e Legacy (Custeio Agrícola)."
+   "texto": "Algumas linhas de DOOH estão sem valor ou sem quantidade na planilha: NEOOH (Capital de Giro)."
   },
   {
    "tema": "Google Always On",
@@ -195,7 +210,7 @@
   },
   {
    "tema": "Projetos sem medição",
-   "texto": "Patrocínios e projetos multimeio (Carnaval e Rede Amazônica, Norte Bumbás, Diário do Pará jornal, Climate Protection Forum, Fundação Nazaré, Andando pelo Pará) não têm relatório de entrega nas fontes do dashboard."
+   "texto": "Patrocínios e projetos multimeio (Carnaval e Rede Amazônica, Norte Bumbás, Climate Protection Forum, Andando pelo Pará) não têm relatório de entrega nas fontes do dashboard."
   }
  ],
  "financeiro": {
@@ -218,7 +233,7 @@
   "projetosOnline": 17,
   "projetosOffline": 15,
   "pis": 773,
-  "veiculos": 131,
+  "veiculos": 130,
   "porAgencia": [
    {
     "agencia": "Escala",
@@ -720,8 +735,8 @@
   {
    "id": "impactos",
    "rotulo": "impactos em mídia exterior",
-   "valor": 91633751,
-   "nota": "contratados nos planos"
+   "valor": 179953751,
+   "nota": "contratados nos planos e, em Legacy, informados pelo veículo"
   },
   {
    "id": "insercoes",
@@ -858,20 +873,32 @@
     ],
     "nota": "Preço por mil exibições, comparado ao preço típico dos veículos do mesmo grupo. Veja também se destacou: anúncio mais visto e mais clicado que a média de 2025."
    }
+  },
+  {
+   "id": "positivo.exterior",
+   "titulo": "Mídia exterior com custo abaixo da média",
+   "texto": "Legacy custou até metade da mediana dos fornecedores com a mesma unidade de compra. Legacy: CPM de impactos de R$ 3,03, 85% abaixo da mediana dos fornecedores (R$ 20,81).",
+   "valor": 267761.19
   }
  ],
  "alertas": [
   {
    "id": "alerta.atencao",
-   "titulo": "15 veículos com entrega abaixo ou custo acima do esperado",
-   "texto": "Pelo principal ponto de cada um: 8 por custo acima da mediana do grupo, 4 por viewability abaixo do benchmark e 3 por entrega abaixo do contratado.",
-   "ouSeja": "*Ou seja,* em 8 pagamos mais caro que em veículos parecidos, em 4 o anúncio foi menos visto que a média e em 3 recebemos menos do que foi comprado.",
-   "valor": 2028925.992624,
+   "titulo": "15 veículos com custo acima ou resultado abaixo do esperado",
+   "texto": "Pelo principal ponto de cada um: 10 por custo acima da mediana do grupo, 4 por viewability abaixo do benchmark e 1 por cliques que não viraram visitas ao site. Em Mídia Minds, DOL (Diário do Pará), Zap Media e Gazeta Digital, a entrega abaixo do contratado não conta: o que faltou está previsto no plano do Fim de Ano.",
+   "ouSeja": "*Ou seja,* em 10 pagamos mais caro que em veículos parecidos, em 4 o anúncio foi menos visto que a média e em 1 os cliques quase não viraram visitas ao site.",
+   "valor": 2509790.336624,
    "grafico": {
     "titulo": "PI de cada veículo e o principal ponto de atenção",
     "tipo": "barras",
     "unidade": "brl",
     "linhas": [
+     {
+      "rotulo": "Mídia Minds",
+      "detalhe": "CPM 7,1× a mediana",
+      "valor": 355691.12,
+      "tom": "ruim"
+     },
      {
       "rotulo": "IDEAL",
       "detalhe": "CPM 2,6× a mediana",
@@ -880,7 +907,7 @@
      },
      {
       "rotulo": "DOL (Diário do Pará)",
-      "detalhe": "65 de 177 diárias com entrega",
+      "detalhe": "CPM 10,6× a mediana",
       "valor": 297596.48,
       "tom": "ruim"
      },
@@ -897,6 +924,12 @@
       "tom": "ruim"
      },
      {
+      "rotulo": "Zap Media",
+      "detalhe": "20.243 cliques para 2 sessões no GA4",
+      "valor": 293278.95,
+      "tom": "ruim"
+     },
+     {
       "rotulo": "LedMe",
       "detalhe": "custo por inserção 2,4× a mediana",
       "valor": 232847.12,
@@ -909,27 +942,15 @@
       "tom": "ruim"
      },
      {
-      "rotulo": "Zap Media",
-      "detalhe": "59% dos cliques contratados",
-      "valor": 161678.95,
-      "tom": "ruim"
-     },
-     {
       "rotulo": "O Globo",
       "detalhe": "CPM 2,2× a mediana",
       "valor": 94353.46,
       "tom": "ruim"
      },
      {
-      "rotulo": "Imirante",
-      "detalhe": "CPM 3,2× a mediana",
-      "valor": 19573.056,
-      "tom": "ruim"
-     },
-     {
       "rotulo": "Outros 6",
-      "detalhe": "News Rondônia, Conexão Tocantins, Diário da Amazônia e mais 3",
-      "valor": 85472.216624,
+      "detalhe": "Imirante, News Rondônia, Conexão Tocantins e mais 3",
+      "valor": 98618.496624,
       "tom": "fraco"
      }
     ]
@@ -942,11 +963,11 @@
    "rotulo": "Internet",
    "investimento": 7273400.978075,
    "participacao": 0.491592,
-   "veiculos": 57,
+   "veiculos": 56,
    "campanhas": 17,
-   "medido": 3965735.63,
-   "cobertura": 0.674621,
-   "emVeiculacao": 1394940.388075,
+   "medido": 4069404.479504,
+   "cobertura": 0.711162,
+   "emVeiculacao": 1551210.898075,
    "entrega": [
     {
      "rotulo": "Impressões",
@@ -973,7 +994,7 @@
     "destaque": 7,
     "regular": 22,
     "atencao": 13,
-    "semMedicao": 7,
+    "semMedicao": 6,
     "pendente": 1,
     "emVeiculacao": 7
    },
@@ -983,73 +1004,83 @@
      "nome": "Google Ads",
      "investimento": 713827.03,
      "status": "regular",
-     "ponto": null
+     "ponto": null,
+     "previsto": null
     },
     {
      "id": "internet:META",
      "nome": "Meta",
      "investimento": 520496.04,
      "status": "destaque",
-     "ponto": null
+     "ponto": null,
+     "previsto": null
     },
     {
      "id": "internet:MIDIA MINDS",
      "nome": "Mídia Minds",
      "investimento": 355691.12,
-     "status": "sem-medicao",
-     "ponto": null
+     "status": "atencao",
+     "ponto": "custo 7,1× o de veículos parecidos",
+     "previsto": "entrega que faltou prevista até 03/01"
     },
     {
      "id": "internet:IDEAL",
      "nome": "IDEAL",
      "investimento": 334999.14,
      "status": "atencao",
-     "ponto": "custo 2,6× o de veículos parecidos"
+     "ponto": "custo 2,6× o de veículos parecidos",
+     "previsto": null
     },
     {
      "id": "internet:UBER",
      "nome": "Uber",
      "investimento": 329186.70912,
      "status": "sem-medicao",
-     "ponto": null
+     "ponto": null,
+     "previsto": "veiculação prevista até 03/01"
     },
     {
      "id": "internet:DOL",
      "nome": "DOL (Diário do Pará)",
      "investimento": 297596.48,
      "status": "atencao",
-     "ponto": "veiculou 65 de 177 diárias contratadas"
+     "ponto": "custo 10,6× o de veículos parecidos",
+     "previsto": "entrega que faltou prevista até 31/12"
     },
     {
      "id": "internet:VALOR ECONOMICO",
      "nome": "Valor Econômico",
      "investimento": 295726.94,
      "status": "atencao",
-     "ponto": "custo 2,8× o de veículos parecidos"
+     "ponto": "custo 2,8× o de veículos parecidos",
+     "previsto": "veiculação prevista até 19/01"
+    },
+    {
+     "id": "internet:ZAP MEDIA",
+     "nome": "Zap Media",
+     "investimento": 293278.95,
+     "status": "atencao",
+     "ponto": "cliques quase não viraram visitas ao site",
+     "previsto": "entrega que faltou prevista de 17/12 a 19/01"
     },
     {
      "id": "internet:ALRIGHT",
      "nome": "Alright",
      "investimento": 249981.93,
      "status": "regular",
-     "ponto": null
+     "ponto": null,
+     "previsto": null
     },
     {
      "id": "internet:GO ON",
      "nome": "GO ON",
      "investimento": 248780.41,
      "status": "regular",
-     "ponto": null
-    },
-    {
-     "id": "internet:METROPOLES",
-     "nome": "Metrópoles",
-     "investimento": 229795.45,
-     "status": "regular",
-     "ponto": null
+     "ponto": null,
+     "previsto": null
     }
    ],
-   "outros": 47,
+   "outros": 46,
    "outroUnico": null,
    "grafico": {
     "titulo": "Investimento por campanha",
@@ -1089,7 +1120,7 @@
      }
     ]
    },
-   "texto": "67% do investimento fora do Fim de Ano tem entrega medida: AdServer nos portais e na programática, as próprias plataformas nas redes e no Google. 7 veículos em destaque, 13 com ponto de atenção e 8 sem relatório de entrega."
+   "texto": "71% do investimento fora do Fim de Ano tem entrega medida: AdServer nos portais e na programática, as próprias plataformas nas redes e no Google, e o relatório do veículo em Mídia Minds e IDEAL. 7 veículos em destaque, 13 com ponto de atenção e 7 sem relatório de entrega."
   },
   {
    "id": "exterior",
@@ -1098,18 +1129,18 @@
    "participacao": 0.279833,
    "veiculos": 18,
    "campanhas": 6,
-   "medido": 2430529.72,
-   "cobertura": 0.720781,
+   "medido": 2698290.91,
+   "cobertura": 0.800187,
    "emVeiculacao": 768216.66713,
    "entrega": [
     {
      "rotulo": "Impactos",
-     "valor": 91633751,
+     "valor": 179953751,
      "tipo": "qtd"
     },
     {
      "rotulo": "Inserções",
-     "valor": 506244,
+     "valor": 505944,
      "tipo": "qtd"
     },
     {
@@ -1119,10 +1150,10 @@
     }
    ],
    "contagem": {
-    "destaque": 0,
+    "destaque": 1,
     "regular": 12,
     "atencao": 2,
-    "semMedicao": 2,
+    "semMedicao": 1,
     "pendente": 0,
     "emVeiculacao": 2
    },
@@ -1132,70 +1163,80 @@
      "nome": "JCDecaux",
      "investimento": 618820.94,
      "status": "regular",
-     "ponto": null
+     "ponto": null,
+     "previsto": null
     },
     {
      "id": "exterior:BUREAU DE MIDIA",
      "nome": "Bureau de Mídia",
      "investimento": 407754.09,
      "status": "regular",
-     "ponto": null
+     "ponto": null,
+     "previsto": null
     },
     {
      "id": "exterior:ELETROMIDIA",
      "nome": "Eletromidia",
      "investimento": 381518.45713,
      "status": "regular",
-     "ponto": null
+     "ponto": null,
+     "previsto": null
     },
     {
      "id": "exterior:NEOOH",
      "nome": "NEOOH",
      "investimento": 357798.75,
      "status": "regular",
-     "ponto": null
+     "ponto": null,
+     "previsto": null
     },
     {
      "id": "exterior:HELLOO",
      "nome": "Helloo",
      "investimento": 301711.5,
      "status": "regular",
-     "ponto": null
+     "ponto": null,
+     "previsto": null
     },
     {
      "id": "exterior:ULTRAOOH",
      "nome": "UltraOOH",
      "investimento": 298695.07,
      "status": "sem-medicao",
-     "ponto": null
+     "ponto": null,
+     "previsto": null
     },
     {
      "id": "exterior:KALLAS",
      "nome": "Kallas",
      "investimento": 296842.05,
      "status": "atencao",
-     "ponto": "preço 2,4× o dos outros fornecedores"
+     "ponto": "preço 2,4× o dos outros fornecedores",
+     "previsto": "veiculação prevista até 31/01"
     },
     {
      "id": "exterior:LEGACY",
      "nome": "Legacy",
      "investimento": 267761.19,
-     "status": "sem-medicao",
-     "ponto": null
+     "status": "destaque",
+     "ponto": null,
+     "previsto": null
     },
     {
      "id": "exterior:GOL MIDIA",
      "nome": "Gol Mídia",
      "investimento": 258315.94,
      "status": "regular",
-     "ponto": null
+     "ponto": null,
+     "previsto": null
     },
     {
      "id": "exterior:LEDME",
      "nome": "LedMe",
      "investimento": 232847.12,
      "status": "atencao",
-     "ponto": "preço 2,4× o dos outros fornecedores"
+     "ponto": "preço 2,4× o dos outros fornecedores",
+     "previsto": "veiculação prevista de 17/12 a 15/01"
     }
    ],
    "outros": 8,
@@ -1238,7 +1279,7 @@
      }
     ]
    },
-   "texto": "72% do investimento fora do Fim de Ano tem entrega medida, pelos planos de mídia das campanhas (impactos e inserções contratados). O custo é comparado entre fornecedores com a mesma unidade de compra: 0 em destaque e 2 acima do dobro da mediana."
+   "texto": "80% do investimento fora do Fim de Ano tem entrega medida, pelos planos de mídia das campanhas (impactos e inserções contratados) e pelo relatório do veículo em Legacy. O custo é comparado entre fornecedores com a mesma unidade de compra: 1 em destaque e 2 acima do dobro da mediana."
   },
   {
    "id": "tv",
@@ -1247,8 +1288,8 @@
    "participacao": 0.168598,
    "veiculos": 11,
    "campanhas": 11,
-   "medido": 1265954.1,
-   "cobertura": 0.635651,
+   "medido": 1335954.1,
+   "cobertura": 0.670799,
    "emVeiculacao": 502916.1108,
    "entrega": [
     {
@@ -1271,7 +1312,7 @@
     "destaque": 0,
     "regular": 10,
     "atencao": 0,
-    "semMedicao": 1,
+    "semMedicao": 0,
     "pendente": 0,
     "emVeiculacao": 0
    },
@@ -1281,70 +1322,80 @@
      "nome": "Globo e afiliadas",
      "investimento": 988086.0424,
      "status": "regular",
-     "ponto": null
+     "ponto": null,
+     "previsto": null
     },
     {
      "id": "tv:GRUPO:SBT",
      "nome": "SBT",
      "investimento": 668713.23,
      "status": "regular",
-     "ponto": null
+     "ponto": null,
+     "previsto": null
     },
     {
      "id": "tv:GRUPO:RECORD",
      "nome": "Record",
      "investimento": 268739.0956,
      "status": "regular",
-     "ponto": null
+     "ponto": null,
+     "previsto": null
     },
     {
      "id": "tv:TIMES BRASIL",
      "nome": "Times Brasil (CNBC)",
      "investimento": 188000,
      "status": "regular",
-     "ponto": null
+     "ponto": null,
+     "previsto": null
     },
     {
      "id": "tv:GRUPO:BAND",
      "nome": "Band",
      "investimento": 114047.98,
      "status": "regular",
-     "ponto": null
+     "ponto": null,
+     "previsto": null
     },
     {
      "id": "tv:AMAZON SAT",
      "nome": "Amazon Sat",
      "investimento": 112367.84,
      "status": "regular",
-     "ponto": null
+     "ponto": null,
+     "previsto": null
     },
     {
      "id": "tv:GRUPO:FUNDACAO NAZARE",
      "nome": "TV Nazaré",
      "investimento": 70000,
-     "status": "sem-medicao",
-     "ponto": null
+     "status": "comprovado",
+     "ponto": null,
+     "previsto": null
     },
     {
      "id": "tv:GRUPO:REDE TV",
      "nome": "RedeTV!",
      "investimento": 34172.9328,
      "status": "regular",
-     "ponto": null
+     "ponto": null,
+     "previsto": null
     },
     {
      "id": "tv:CANAL RURAL",
      "nome": "Canal Rural",
      "investimento": 25898.88,
      "status": "regular",
-     "ponto": null
+     "ponto": null,
+     "previsto": null
     },
     {
      "id": "tv:AGROCANAL",
      "nome": "AgroCanal",
      "investimento": 12972,
      "status": "regular",
-     "ponto": null
+     "ponto": null,
+     "previsto": null
     }
    ],
    "outros": 1,
@@ -1390,7 +1441,7 @@
      }
     ]
    },
-   "texto": "64% do investimento fora do Fim de Ano tem entrega medida, pelos planos das campanhas. As fontes trazem inserções e valores, mas não audiência (GRP/TRP): dá para avaliar a execução, não o alcance."
+   "texto": "67% do investimento fora do Fim de Ano tem entrega medida, pelos planos das campanhas e pelo relatório do veículo em TV Nazaré. As fontes trazem inserções e valores, mas não audiência (GRP/TRP): dá para avaliar a execução, não o alcance."
   },
   {
    "id": "impressos",
@@ -1399,8 +1450,8 @@
    "participacao": 0.034201,
    "veiculos": 2,
    "campanhas": 3,
-   "medido": 0,
-   "cobertura": 0,
+   "medido": 478930,
+   "cobertura": 1,
    "emVeiculacao": 27095.406,
    "entrega": [
     {
@@ -1418,7 +1469,7 @@
     "destaque": 0,
     "regular": 0,
     "atencao": 0,
-    "semMedicao": 2,
+    "semMedicao": 0,
     "pendente": 0,
     "emVeiculacao": 0
    },
@@ -1427,15 +1478,17 @@
      "id": "impressos:GRUPO:RBA",
      "nome": "Grupo RBA (Diário do Pará)",
      "investimento": 337930,
-     "status": "sem-medicao",
-     "ponto": null
+     "status": "comprovado",
+     "ponto": null,
+     "previsto": "veiculação prevista até 31/12"
     },
     {
      "id": "impressos:GRUPO:LIBERAL",
      "nome": "Grupo Liberal",
      "investimento": 168095.406,
-     "status": "sem-medicao",
-     "ponto": null
+     "status": "comprovado",
+     "ponto": null,
+     "previsto": "veiculação prevista até 31/12"
     }
    ],
    "outros": 0,
@@ -1463,7 +1516,7 @@
      }
     ]
    },
-   "texto": "Nenhuma fonte do dashboard traz tiragem, circulação ou comprovante de veiculação dos jornais: é preciso pedir aos veículos antes de renovar."
+   "texto": "Os veículos enviaram os comprovantes de veiculação das campanhas encerradas, e tudo saiu como contratado."
   },
   {
    "id": "radio",
@@ -1506,70 +1559,80 @@
      "nome": "Grupo Roma",
      "investimento": 49120.88,
      "status": null,
-     "ponto": null
+     "ponto": null,
+     "previsto": null
     },
     {
      "id": "radio:GRUPO:BAND",
      "nome": "Band",
      "investimento": 24553.22,
      "status": null,
-     "ponto": null
+     "ponto": null,
+     "previsto": null
     },
     {
      "id": "radio:RADIO CURIMA",
      "nome": "Rádio Curima",
      "investimento": 19287,
      "status": null,
-     "ponto": null
+     "ponto": null,
+     "previsto": null
     },
     {
      "id": "radio:GRUPO:MIX",
      "nome": "Mix FM",
      "investimento": 18048,
      "status": null,
-     "ponto": null
+     "ponto": null,
+     "previsto": null
     },
     {
      "id": "radio:RADIO CORREIO FM MARABA 92,1",
      "nome": "Rádio Correio FM Marabá 92,1",
      "investimento": 17907.68,
      "status": null,
-     "ponto": null
+     "ponto": null,
+     "previsto": null
     },
     {
      "id": "radio:CORREIO FM PARAUAPEBAS",
      "nome": "Correio FM Parauapebas",
      "investimento": 17907.68,
      "status": null,
-     "ponto": null
+     "ponto": null,
+     "previsto": null
     },
     {
      "id": "radio:LIDERANCA FM",
      "nome": "Liderança FM",
      "investimento": 17907.68,
      "status": null,
-     "ponto": null
+     "ponto": null,
+     "previsto": null
     },
     {
      "id": "radio:RD ALVORADA AM",
      "nome": "Rd Alvorada AM",
      "investimento": 15678.75,
      "status": null,
-     "ponto": null
+     "ponto": null,
+     "previsto": null
     },
     {
      "id": "radio:RADIO 91 FM - PA",
      "nome": "Rádio 91 FM - PA",
      "investimento": 13761.6,
      "status": null,
-     "ponto": null
+     "ponto": null,
+     "previsto": null
     },
     {
      "id": "radio:RADIO CLUBE DE MARABA FM- PA",
      "nome": "Rádio Clube de Marabá FM- PA",
      "investimento": 13761.6,
      "status": null,
-     "ponto": null
+     "ponto": null,
+     "previsto": null
     }
    ],
    "outros": 32,
@@ -1621,6 +1684,8 @@
    "investimentoMedido": 520667.23,
    "cobertura": 0.729403,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Google Always On · 2º semestre",
@@ -1730,6 +1795,8 @@
    "investimentoMedido": 520496.04,
    "cobertura": 1,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Always On Meta + LinkedIn",
@@ -1898,9 +1965,11 @@
    "meio": "internet",
    "meioRotulo": "Internet",
    "investimento": 355691.12,
-   "investimentoMedido": 0,
-   "cobertura": 0,
-   "emVeiculacao": 0,
+   "investimentoMedido": 72524.949504,
+   "cobertura": 0.300036,
+   "emVeiculacao": 113970.51,
+   "emVeiculacaoPlano": 113970.51,
+   "campanhaPeloPlano": "Mídia programática AON",
    "campanhas": [
     {
      "nome": "Agronegócio (Custeio)",
@@ -1910,7 +1979,7 @@
     {
      "nome": "Mídia programática AON",
      "investimento": 113970.51,
-     "emVeiculacao": false
+     "emVeiculacao": true
     },
     {
      "nome": "Projeto mídia programática AON",
@@ -1930,46 +1999,105 @@
     "inicio": "2026-08-19",
     "fim": "2027-12-31"
    },
-   "fonte": null,
-   "kpis": [],
-   "status": "sem-medicao",
-   "grave": false,
-   "motivos": [
-    "nenhum relatório de entrega"
+   "fonte": "Relatório do veículo",
+   "kpis": [
+    {
+     "rotulo": "Impressões",
+     "valor": 610772,
+     "tipo": "qtd"
+    },
+    {
+     "rotulo": "CPM efetivo",
+     "valor": 118.743082,
+     "tipo": "brl"
+    },
+    {
+     "rotulo": "Entrega do contratado",
+     "valor": 0.397811,
+     "tipo": "pct"
+    }
    ],
-   "sinais": [],
+   "status": "atencao",
+   "grave": true,
+   "motivos": [
+    "CPM efetivo de R$ 119, 7,1× a mediana do grupo (R$ 16,84)"
+   ],
+   "sinais": [
+    {
+     "lado": "neg",
+     "kpi": "cpm",
+     "valor": 118.743082,
+     "referencia": 16.841465,
+     "tipo": "brl",
+     "menorMelhor": true,
+     "curto": "CPM 7,1× a mediana",
+     "campanha": "Custeio Agrícola · 2ª fase"
+    }
+   ],
    "grafico": {
-    "titulo": "PI por campanha",
+    "titulo": "CPM efetivo na programática",
     "tipo": "barras",
     "unidade": "brl",
     "linhas": [
      {
-      "rotulo": "Agronegócio (Custeio)",
-      "valor": 140994.12,
-      "tom": "neutro"
+      "rotulo": "GO ON",
+      "valor": 9.780646,
+      "tom": "fraco"
      },
      {
-      "rotulo": "Mídia programática AON",
-      "valor": 113970.51,
-      "tom": "neutro"
+      "rotulo": "Spotify",
+      "valor": 16.841465,
+      "tom": "fraco"
      },
      {
-      "rotulo": "Projeto mídia programática AON",
-      "valor": 72526.49,
-      "tom": "neutro"
+      "rotulo": "Alright",
+      "valor": 22.052449,
+      "tom": "fraco"
      },
      {
-      "rotulo": "Febraban 2026",
-      "valor": 28200,
-      "tom": "neutro"
+      "rotulo": "IDEAL",
+      "valor": 44.112392,
+      "tom": "fraco"
+     },
+     {
+      "rotulo": "Mídia Minds",
+      "valor": 118.743082,
+      "tom": "ruim",
+      "proprio": true
+     }
+    ],
+    "referencia": {
+     "rotulo": "mediana do grupo",
+     "valor": 16.841465
+    }
+   },
+   "texto": "610.772 impressões de 1.535.332 contratadas, segundo o relatório do veículo. Ponto de atenção: CPM efetivo de R$ 119, 7,1× a mediana do grupo (R$ 16,84). R$ 169.196 da PI fora do Fim de Ano não tem relatório de entrega.",
+   "compensacoes": [
+    {
+     "unidade": "impressões",
+     "faltam": 924560,
+     "previsto": 924560,
+     "contratado": 1535332,
+     "entregue": 610772
+    }
+   ],
+   "recomendacao": "nao-recomendado",
+   "ouSeja": "*Ou seja,* pagamos mais caro que em veículos parecidos.",
+   "ponto": "custo 7,1× o de veículos parecidos",
+   "noDeck": true,
+   "previsto": {
+    "texto": "Até 03/01: 924.560 impressões (R$ 113.972). Cobre as 924.560 impressões que faltaram. É a campanha Mídia programática AON, que ainda está no ar.",
+    "curto": "entrega que faltou prevista até 03/01",
+    "fim": "2027-01-03",
+    "valor": 113971.990496,
+    "cobre": [
+     {
+      "unidade": "impressões",
+      "faltam": 924560,
+      "previsto": 924560
      }
     ]
-   },
-   "texto": "Nenhum relatório de entrega nas fontes do dashboard; o GA4 registra 28.373 sessões vindas do veículo (R$ 12,54 por sessão).",
-   "recomendacao": "solicitar-metricas",
-   "ouSeja": "*Ou seja,* não há como saber se o que foi comprado foi entregue: é preciso pedir os números ao veículo.",
-   "ponto": null,
-   "noDeck": true
+   }
   },
   {
    "id": "internet:IDEAL",
@@ -1978,9 +2106,11 @@
    "meio": "internet",
    "meioRotulo": "Internet",
    "investimento": 334999.14,
-   "investimentoMedido": 299999.16,
-   "cobertura": 0.895522,
+   "investimentoMedido": 334999.14,
+   "cobertura": 1,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -2004,12 +2134,12 @@
    "kpis": [
     {
      "rotulo": "Impressões",
-     "valor": 6800791,
+     "valor": 7559262,
      "tipo": "qtd"
     },
     {
      "rotulo": "CPM efetivo",
-     "valor": 44.112392,
+     "valor": 44.316384,
      "tipo": "brl"
     },
     {
@@ -2022,7 +2152,8 @@
    "grave": false,
    "motivos": [
     "CPM efetivo de R$ 44,11, 2,6× a mediana do grupo (R$ 16,84)",
-    "CTR de 0,04% (benchmark 0,14%)"
+    "CTR de 0,04% (benchmark 0,14%)",
+    "CPM efetivo de R$ 46,15, 2,7× a mediana do grupo (R$ 16,84)"
    ],
    "sinais": [
     {
@@ -2054,6 +2185,16 @@
      "menorMelhor": false,
      "curto": "CTR 0,04% (benchmark 0,14%)",
      "campanha": "Custeio Agrícola · 2ª fase"
+    },
+    {
+     "lado": "neg",
+     "kpi": "cpm",
+     "valor": 46.145469,
+     "referencia": 16.841465,
+     "tipo": "brl",
+     "menorMelhor": true,
+     "curto": "CPM 2,7× a mediana",
+     "campanha": "Círio 2026"
     }
    ],
    "grafico": {
@@ -2083,7 +2224,7 @@
      },
      {
       "rotulo": "IDEAL",
-      "valor": 44.112392,
+      "valor": 44.316384,
       "tom": "ruim",
       "proprio": true
      }
@@ -2093,7 +2234,9 @@
      "valor": 16.841465
     }
    },
-   "texto": "6.800.791 impressões e 2.468 cliques medidos no AdServer. Ponto de atenção: CPM efetivo de R$ 44,11, 2,6× a mediana do grupo (R$ 16,84) e CTR de 0,04% (benchmark 0,14%). Os números de Círio 2026 ainda não chegaram.",
+   "texto": "6.800.791 impressões e 2.468 cliques medidos no AdServer. No Círio 2026, 758.471 impressões, todo o contratado, segundo o relatório do veículo. Ponto de atenção: CPM efetivo de R$ 44,11, 2,6× a mediana do grupo (R$ 16,84) e CTR de 0,04% (benchmark 0,14%).",
+   "compensacoes": [],
+   "comRelatorio": true,
    "recomendacao": "nao-recomendado",
    "ouSeja": "*Ou seja,* o anúncio foi mais visto, mas menos clicado que a média; pagamos mais caro que em veículos parecidos.",
    "ponto": "custo 2,6× o de veículos parecidos",
@@ -2109,6 +2252,8 @@
    "investimentoMedido": 0,
    "cobertura": 0,
    "emVeiculacao": 129248.72912,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -2154,11 +2299,19 @@
      }
     ]
    },
-   "texto": "Nenhum relatório de entrega nas fontes do dashboard. R$ 129.249 ainda em veiculação (Fim de Ano · Manifesto).",
+   "texto": "Nenhum relatório de entrega nas fontes do dashboard.",
+   "compensacoes": [],
    "recomendacao": "solicitar-metricas",
    "ouSeja": "*Ou seja,* não há como saber se o que foi comprado foi entregue: é preciso pedir os números ao veículo.",
    "ponto": null,
-   "noDeck": true
+   "noDeck": true,
+   "previsto": {
+    "texto": "Até 03/01: 131.201 viagens com anúncio (R$ 129.249).",
+    "curto": "veiculação prevista até 03/01",
+    "fim": "2027-01-03",
+    "valor": 129248.72912,
+    "cobre": []
+   }
   },
   {
    "id": "internet:DOL",
@@ -2170,6 +2323,8 @@
    "investimentoMedido": 233882.88,
    "cobertura": 0.967491,
    "emVeiculacao": 55854.8,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -2221,21 +2376,10 @@
    "status": "atencao",
    "grave": true,
    "motivos": [
-    "65 dias com entrega para 177 diárias contratadas",
     "CPM efetivo de R$ 303, 10,6× a mediana do grupo (R$ 28,68)",
     "CTR de 0,06% (benchmark 0,16%)"
    ],
    "sinais": [
-    {
-     "lado": "neg",
-     "kpi": "entrega",
-     "valor": 65,
-     "referencia": 177,
-     "tipo": "diarias",
-     "menorMelhor": false,
-     "curto": "65 de 177 diárias com entrega",
-     "nomeUnidade": "diárias"
-    },
     {
      "lado": "neg",
      "kpi": "cpm",
@@ -2301,11 +2445,34 @@
      "valor": 28.677633
     }
    },
-   "texto": "771.882 impressões e 443 cliques medidos no AdServer. Ponto de atenção: 65 dias com entrega para 177 diárias contratadas e CPM efetivo de R$ 303, 10,6× a mediana do grupo (R$ 28,68). R$ 55.855 ainda em veiculação (Fim de Ano · Manifesto).",
+   "texto": "771.882 impressões e 443 cliques medidos no AdServer. Ponto de atenção: CPM efetivo de R$ 303, 10,6× a mediana do grupo (R$ 28,68) e CTR de 0,06% (benchmark 0,16%). No Projeto Diário do Pará, o veículo informa 442.741 impressões, todo o contratado.",
+   "compensacoes": [
+    {
+     "unidade": "diárias",
+     "faltam": 112,
+     "previsto": 160,
+     "contratado": 177,
+     "entregue": 65
+    }
+   ],
    "recomendacao": "nao-recomendado",
-   "ouSeja": "*Ou seja,* o anúncio foi mais visto, mas menos clicado que a média; a campanha ficou no ar menos dias que o contratado.",
-   "ponto": "veiculou 65 de 177 diárias contratadas",
-   "noDeck": true
+   "ouSeja": "*Ou seja,* o anúncio foi mais visto, mas menos clicado que a média; pagamos mais caro que em veículos parecidos.",
+   "ponto": "custo 10,6× o de veículos parecidos",
+   "noDeck": true,
+   "previsto": {
+    "texto": "Até 31/12: 160 diárias, 120 delas bonificadas (R$ 55.855). Cobre as 112 diárias que faltaram.",
+    "curto": "entrega que faltou prevista até 31/12",
+    "fim": "2026-12-31",
+    "valor": 55854.8,
+    "cobre": [
+     {
+      "unidade": "diárias",
+      "faltam": 112,
+      "previsto": 160
+     }
+    ]
+   },
+   "comRelatorio": true
   },
   {
    "id": "internet:VALOR ECONOMICO",
@@ -2317,6 +2484,8 @@
    "investimentoMedido": 94715.39,
    "cobertura": 0.48643,
    "emVeiculacao": 101011.55,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Fim de Ano · Manifesto",
@@ -2423,11 +2592,142 @@
      "valor": 28.677633
     }
    },
-   "texto": "1.161.936 impressões e 798 cliques medidos no AdServer. Ponto de atenção: CPM efetivo de R$ 81,52, 2,8× a mediana do grupo (R$ 28,68) e CTR de 0,07% (benchmark 0,16%). R$ 101.012 ainda em veiculação (Fim de Ano · Manifesto). R$ 100.000 da PI fora do Fim de Ano não tem relatório de entrega.",
+   "texto": "1.161.936 impressões e 798 cliques medidos no AdServer. Ponto de atenção: CPM efetivo de R$ 81,52, 2,8× a mediana do grupo (R$ 28,68) e CTR de 0,07% (benchmark 0,16%). R$ 100.000 da PI fora do Fim de Ano não tem relatório de entrega.",
+   "compensacoes": [],
    "recomendacao": "nao-recomendado",
    "ouSeja": "*Ou seja,* pagamos mais caro que em veículos parecidos e o anúncio foi menos clicado que a média.",
    "ponto": "custo 2,8× o de veículos parecidos",
-   "noDeck": true
+   "noDeck": true,
+   "previsto": {
+    "texto": "Até 19/01: 2,4 milhões de impressões e 1 ação especial bonificada (R$ 182.729).",
+    "curto": "veiculação prevista até 19/01",
+    "fim": "2027-01-19",
+    "valor": 182728.742061,
+    "cobre": []
+   }
+  },
+  {
+   "id": "internet:ZAP MEDIA",
+   "chave": "ZAP MEDIA",
+   "nome": "Zap Media",
+   "meio": "internet",
+   "meioRotulo": "Internet",
+   "investimento": 293278.95,
+   "investimentoMedido": 150940.5,
+   "cobertura": 0.933582,
+   "emVeiculacao": 131600,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
+   "campanhas": [
+    {
+     "nome": "Fim de Ano · Manifesto",
+     "investimento": 131600,
+     "emVeiculacao": true
+    },
+    {
+     "nome": "Agronegócio (Custeio)",
+     "investimento": 93998.95,
+     "emVeiculacao": false
+    },
+    {
+     "nome": "Capital de Giro",
+     "investimento": 67680,
+     "emVeiculacao": false
+    }
+   ],
+   "agencias": [
+    "Cálix",
+    "Escala"
+   ],
+   "periodo": {
+    "inicio": "2026-04-01",
+    "fim": "2027-01-07"
+   },
+   "fonte": "AdServer",
+   "kpis": [
+    {
+     "rotulo": "Cliques",
+     "valor": 39296,
+     "tipo": "qtd"
+    },
+    {
+     "rotulo": "CPC efetivo",
+     "valor": 7.922138,
+     "tipo": "brl"
+    },
+    {
+     "rotulo": "Sessões no site",
+     "valor": 3383,
+     "tipo": "qtd"
+    }
+   ],
+   "status": "atencao",
+   "grave": false,
+   "motivos": [
+    "20.243 cliques reportados para 2 sessões no GA4"
+   ],
+   "sinais": [
+    {
+     "lado": "neg",
+     "kpi": "sessoes",
+     "valor": 2,
+     "referencia": 20243,
+     "tipo": "qtd",
+     "menorMelhor": false,
+     "curto": "20.243 cliques para 2 sessões no GA4",
+     "campanha": "Capital de Giro"
+    }
+   ],
+   "grafico": {
+    "titulo": "PI por campanha",
+    "tipo": "barras",
+    "unidade": "brl",
+    "linhas": [
+     {
+      "rotulo": "Fim de Ano · Manifesto",
+      "valor": 131600,
+      "tom": "fraco",
+      "detalhe": "em veiculação"
+     },
+     {
+      "rotulo": "Agronegócio (Custeio)",
+      "valor": 93998.95,
+      "tom": "neutro"
+     },
+     {
+      "rotulo": "Capital de Giro",
+      "valor": 67680,
+      "tom": "neutro"
+     }
+    ]
+   },
+   "texto": "39.296 cliques medidos no AdServer. Ponto de atenção: 20.243 cliques reportados para 2 sessões no GA4.",
+   "compensacoes": [
+    {
+     "unidade": "cliques",
+     "faltam": 13062,
+     "previsto": 43750,
+     "contratado": 32115,
+     "entregue": 19053
+    }
+   ],
+   "recomendacao": "nao-recomendado",
+   "ouSeja": "*Ou seja,* os cliques quase não viraram visitas ao site.",
+   "ponto": "cliques quase não viraram visitas ao site",
+   "noDeck": true,
+   "previsto": {
+    "texto": "De 17/12 a 19/01: 43.750 cliques (R$ 131.600). Cobre os 13.062 cliques que faltaram.",
+    "curto": "entrega que faltou prevista de 17/12 a 19/01",
+    "fim": "2027-01-19",
+    "valor": 131600,
+    "cobre": [
+     {
+      "unidade": "cliques",
+      "faltam": 13062,
+      "previsto": 43750
+     }
+    ]
+   }
   },
   {
    "id": "internet:ALRIGHT",
@@ -2439,6 +2739,8 @@
    "investimentoMedido": 180341.71,
    "cobertura": 0.721419,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Agronegócio (Custeio)",
@@ -2526,6 +2828,7 @@
     }
    },
    "texto": "8.177.854 impressões e 6.103 cliques medidos no AdServer. Dentro do esperado: viewability de 86% (benchmark 82%). R$ 69.640 da PI fora do Fim de Ano não tem relatório de entrega.",
+   "compensacoes": [],
    "recomendacao": "avaliar",
    "ouSeja": "*Ou seja,* o anúncio foi mais visto que a média.",
    "ponto": null,
@@ -2541,6 +2844,8 @@
    "investimentoMedido": 124394.9,
    "cobertura": 0.500019,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Capital de Giro",
@@ -2639,6 +2944,7 @@
     }
    },
    "texto": "12.718.475 impressões e 3.561 cliques medidos no AdServer. Dentro do esperado: CPM efetivo de R$ 9,78, abaixo da mediana do grupo (R$ 16,84), mas CTR de 0,03% (benchmark 0,14%). Os números de Capital de Giro · Etapa 2 ainda não chegaram. R$ 124.386 da PI fora do Fim de Ano não tem relatório de entrega.",
+   "compensacoes": [],
    "recomendacao": "avaliar",
    "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos, mas o anúncio foi menos clicado que a média.",
    "ponto": null,
@@ -2654,6 +2960,8 @@
    "investimentoMedido": 94000.04,
    "cobertura": 0.487179,
    "emVeiculacao": 36848,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos nacionais · 2º semestre",
@@ -2750,6 +3058,7 @@
     }
    },
    "texto": "3.557.083 impressões e 4.060 cliques medidos no AdServer. Dentro do esperado: CPM efetivo de R$ 26,43, abaixo da mediana do grupo (R$ 28,68). R$ 36.848 ainda em veiculação (Fim de Ano · Manifesto). R$ 98.947 da PI fora do Fim de Ano não tem relatório de entrega.",
+   "compensacoes": [],
    "recomendacao": "avaliar",
    "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos, mas só 49% do valor tem entrega comprovada.",
    "ponto": null,
@@ -2765,6 +3074,8 @@
    "investimentoMedido": 188000,
    "cobertura": 0.850896,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -2867,6 +3178,7 @@
     }
    },
    "texto": "13.945.164 impressões e 31.698 cliques medidos no AdServer. Destaque: CPM efetivo de R$ 13,48, abaixo da mediana do grupo (R$ 28,68) e CTR de 0,23% (benchmark 0,16%).",
+   "compensacoes": [],
    "recomendacao": "continuar",
    "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos e o anúncio foi mais clicado que a média.",
    "ponto": null,
@@ -2882,6 +3194,8 @@
    "investimentoMedido": 194194.98,
    "cobertura": 1,
    "emVeiculacao": 15641.6,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -2991,11 +3305,19 @@
      "valor": 28.677633
     }
    },
-   "texto": "7.897.900 impressões e 2.030 cliques medidos no AdServer. Ponto de atenção: viewability de 43% (benchmark 80%) e CTR de 0,03% (benchmark 0,16%). R$ 15.642 ainda em veiculação (Fim de Ano · Manifesto).",
+   "texto": "7.897.900 impressões e 2.030 cliques medidos no AdServer. Ponto de atenção: viewability de 43% (benchmark 80%) e CTR de 0,03% (benchmark 0,16%).",
+   "compensacoes": [],
    "recomendacao": "nao-recomendado",
    "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos, mas o anúncio foi menos visto e menos clicado que a média.",
    "ponto": "anúncio visível em 43% das vezes (média: 80%)",
-   "noDeck": true
+   "noDeck": true,
+   "previsto": {
+    "texto": "Até 31/12: 200.000 impressões e 3 inserções (R$ 15.642).",
+    "curto": "veiculação prevista até 31/12",
+    "fim": "2026-12-31",
+    "valor": 15641.6,
+    "cobre": []
+   }
   },
   {
    "id": "internet:NETFLIX",
@@ -3007,6 +3329,8 @@
    "investimentoMedido": 0,
    "cobertura": 0,
    "emVeiculacao": 187999.949668,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Fim de Ano · Manifesto",
@@ -3046,6 +3370,8 @@
    "investimentoMedido": 0,
    "cobertura": 0,
    "emVeiculacao": 177221.1375,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Fim de Ano · Manifesto",
@@ -3076,119 +3402,6 @@
    "noDeck": false
   },
   {
-   "id": "internet:ZAP MEDIA",
-   "chave": "ZAP MEDIA",
-   "nome": "Zap Media",
-   "meio": "internet",
-   "meioRotulo": "Internet",
-   "investimento": 161678.95,
-   "investimentoMedido": 150940.5,
-   "cobertura": 0.933582,
-   "emVeiculacao": 0,
-   "campanhas": [
-    {
-     "nome": "Agronegócio (Custeio)",
-     "investimento": 93998.95,
-     "emVeiculacao": false
-    },
-    {
-     "nome": "Capital de Giro",
-     "investimento": 67680,
-     "emVeiculacao": false
-    }
-   ],
-   "agencias": [
-    "Cálix",
-    "Escala"
-   ],
-   "periodo": {
-    "inicio": "2026-04-01",
-    "fim": "2026-07-01"
-   },
-   "fonte": "AdServer",
-   "kpis": [
-    {
-     "rotulo": "Cliques",
-     "valor": 39296,
-     "tipo": "qtd"
-    },
-    {
-     "rotulo": "CPC efetivo",
-     "valor": 7.922138,
-     "tipo": "brl"
-    },
-    {
-     "rotulo": "Sessões no site",
-     "valor": 3383,
-     "tipo": "qtd"
-    }
-   ],
-   "status": "atencao",
-   "grave": true,
-   "motivos": [
-    "19.053 cliques de 32.115 contratados (59%)",
-    "CPC efetivo de R$ 7,92 contra R$ 4,70 contratado",
-    "20.243 cliques reportados para 2 sessões no GA4"
-   ],
-   "sinais": [
-    {
-     "lado": "neg",
-     "kpi": "entrega",
-     "valor": 19053,
-     "referencia": 32115,
-     "tipo": "qtd",
-     "menorMelhor": false,
-     "curto": "59% dos cliques contratados",
-     "nomeUnidade": "cliques",
-     "campanha": "Custeio Agrícola"
-    },
-    {
-     "lado": "neg",
-     "kpi": "cpc",
-     "valor": 7.922138,
-     "referencia": 4.7,
-     "tipo": "brl",
-     "menorMelhor": true,
-     "curto": "CPC R$ 7,92 (contratado R$ 4,70)",
-     "campanha": "Custeio Agrícola"
-    },
-    {
-     "lado": "neg",
-     "kpi": "sessoes",
-     "valor": 2,
-     "referencia": 20243,
-     "tipo": "qtd",
-     "menorMelhor": false,
-     "curto": "20.243 cliques para 2 sessões no GA4",
-     "campanha": "Capital de Giro"
-    }
-   ],
-   "grafico": {
-    "titulo": "Cliques: contratado × entregue",
-    "tipo": "barras",
-    "unidade": "qtd",
-    "linhas": [
-     {
-      "rotulo": "Contratado",
-      "valor": 32115,
-      "tom": "fraco",
-      "detalhe": "Custeio Agrícola"
-     },
-     {
-      "rotulo": "Entregue",
-      "valor": 19053,
-      "tom": "ruim",
-      "proprio": true
-     }
-    ]
-   },
-   "texto": "39.296 cliques medidos no AdServer. Ponto de atenção: 19.053 cliques de 32.115 contratados (59%) e CPC efetivo de R$ 7,92 contra R$ 4,70 contratado.",
-   "recomendacao": "nao-recomendado",
-   "ouSeja": "*Ou seja,* o veículo entregou menos do que foi comprado e cada clique saiu mais caro que o contratado.",
-   "ponto": "entregou 59% do contratado",
-   "noDeck": true
-  },
-  {
    "id": "internet:99",
    "chave": "99",
    "nome": "99 Ads",
@@ -3198,6 +3411,8 @@
    "investimentoMedido": 0,
    "cobertura": 0,
    "emVeiculacao": 151162.9416,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Fim de Ano · Manifesto",
@@ -3235,8 +3450,10 @@
    "meioRotulo": "Internet",
    "investimento": 149930,
    "investimentoMedido": 26547.3,
-   "cobertura": 0.177065,
-   "emVeiculacao": 0,
+   "cobertura": 0.246653,
+   "emVeiculacao": 42300,
+   "emVeiculacaoPlano": 42300,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Always On Meta + LinkedIn",
@@ -3256,7 +3473,7 @@
    "status": "sem-medicao",
    "grave": false,
    "motivos": [
-    "a plataforma reporta R$ 26.547 gastos para R$ 149.930 em PI"
+    "a plataforma reporta R$ 26.547 gastos para R$ 107.630 em PI"
    ],
    "sinais": [],
    "grafico": {
@@ -3265,8 +3482,8 @@
     "unidade": "brl",
     "linhas": [
      {
-      "rotulo": "PI fora do Fim de Ano",
-      "valor": 149930,
+      "rotulo": "PI fora do que está no ar",
+      "valor": 107630,
       "tom": "fraco"
      },
      {
@@ -3276,11 +3493,18 @@
      }
     ]
    },
-   "texto": "2.290.679 impressões e 3.611 cliques, segundo a própria plataforma. A plataforma reporta R$ 26.547 gastos para R$ 149.930 em PI (18%): faltam os resultados de Always On Meta + LinkedIn.",
+   "texto": "2.290.679 impressões e 3.611 cliques, segundo a própria plataforma. A plataforma reporta R$ 26.547 gastos para R$ 107.630 em PI (25%): faltam os resultados de Always On Meta + LinkedIn.",
    "ouSeja": "*Ou seja,* a plataforma mostra o resultado de só parte do que foi investido: faltam os números do restante.",
    "recomendacao": "solicitar-metricas",
    "ponto": null,
-   "noDeck": true
+   "noDeck": true,
+   "previsto": {
+    "texto": "De 17/12 a 31/12: 450.000 impressões (R$ 42.300). Esse valor ainda está no ar e sai da conta do que falta medir.",
+    "curto": "veiculação prevista de 17/12 a 31/12",
+    "fim": "2026-12-31",
+    "valor": 42300,
+    "cobre": []
+   }
   },
   {
    "id": "internet:SPOTIFY",
@@ -3292,6 +3516,8 @@
    "investimentoMedido": 64930.5,
    "cobertura": 0.454545,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Agronegócio (Custeio)",
@@ -3379,6 +3605,7 @@
     }
    },
    "texto": "3.855.395 impressões e 1.942 cliques medidos no AdServer. Dentro do esperado: CPM efetivo de R$ 16,84, na mediana do grupo (R$ 16,84). R$ 77.917 da PI fora do Fim de Ano não tem relatório de entrega.",
+   "compensacoes": [],
    "recomendacao": "avaliar",
    "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos, mas só 45% do valor tem entrega comprovada.",
    "ponto": null,
@@ -3394,6 +3621,8 @@
    "investimentoMedido": 0,
    "cobertura": 0,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Agronegócio (Custeio)",
@@ -3441,45 +3670,6 @@
    "noDeck": false
   },
   {
-   "id": "internet:ZAP IMOVEIS",
-   "chave": "ZAP IMOVEIS",
-   "nome": "Zap Imóveis",
-   "meio": "internet",
-   "meioRotulo": "Internet",
-   "investimento": 131600,
-   "investimentoMedido": 0,
-   "cobertura": 0,
-   "emVeiculacao": 131600,
-   "campanhas": [
-    {
-     "nome": "Fim de Ano · Manifesto",
-     "investimento": 131600,
-     "emVeiculacao": true
-    }
-   ],
-   "agencias": [
-    "Cálix"
-   ],
-   "periodo": {
-    "inicio": "2026-12-01",
-    "fim": "2027-01-07"
-   },
-   "fonte": null,
-   "kpis": [],
-   "status": "em-veiculacao",
-   "grave": false,
-   "motivos": [
-    "em veiculação"
-   ],
-   "sinais": [],
-   "grafico": null,
-   "texto": "Em veiculação em Fim de Ano · Manifesto até 07/01/2027; entra na avaliação quando os relatórios fecharem.",
-   "recomendacao": "em-veiculacao",
-   "ouSeja": null,
-   "ponto": null,
-   "noDeck": false
-  },
-  {
    "id": "internet:KWAI",
    "chave": "KWAI",
    "nome": "Kwai",
@@ -3489,6 +3679,8 @@
    "investimentoMedido": 0,
    "cobertura": 0,
    "emVeiculacao": 129996.36,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Fim de Ano · Manifesto",
@@ -3528,6 +3720,8 @@
    "investimentoMedido": 0,
    "cobertura": 0,
    "emVeiculacao": 117500,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Fim de Ano · Manifesto",
@@ -3567,6 +3761,8 @@
    "investimentoMedido": 0,
    "cobertura": 0,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Agronegócio (Custeio)",
@@ -3623,6 +3819,8 @@
    "investimentoMedido": 102648,
    "cobertura": 1,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -3719,6 +3917,7 @@
     }
    },
    "texto": "11.741.174 impressões e 10.105 cliques medidos no AdServer. Destaque: CPM efetivo de R$ 8,81, abaixo da mediana do grupo (R$ 28,68) e viewability de 93% (benchmark 80%).",
+   "compensacoes": [],
    "recomendacao": "continuar",
    "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos e o anúncio foi mais visto que a média.",
    "ponto": null,
@@ -3734,6 +3933,8 @@
    "investimentoMedido": 46060,
    "cobertura": 0.466667,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Agronegócio (Custeio)",
@@ -3833,6 +4034,7 @@
     }
    },
    "texto": "6.045.844 impressões e 0 cliques medidos no AdServer. Destaque: CPM efetivo de R$ 7,62, abaixo da mediana do grupo (R$ 16,84) e 85% das peças ouvidas ou vistas até o fim. R$ 52.640 da PI fora do Fim de Ano não tem relatório de entrega.",
+   "compensacoes": [],
    "recomendacao": "avaliar",
    "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos e o anúncio foi mais assistido até o fim que a média, mas só 47% do valor tem entrega comprovada.",
    "ponto": null,
@@ -3848,6 +4050,8 @@
    "investimentoMedido": 65800,
    "cobertura": 0.8,
    "emVeiculacao": 16449.99624,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -3965,6 +4169,7 @@
     }
    },
    "texto": "5.188.412 impressões e 894 cliques medidos no AdServer. Dentro do esperado: CPM efetivo de R$ 12,68, abaixo da mediana do grupo (R$ 19,53) e viewability de 94% (benchmark 21%), mas CTR de 0,02% (benchmark 0,14%). R$ 16.450 ainda em veiculação (Fim de Ano · Manifesto).",
+   "compensacoes": [],
    "recomendacao": "avaliar",
    "ouSeja": "*Ou seja,* o anúncio foi mais visto, mas menos clicado que a média; pagamos menos que em veículos parecidos.",
    "ponto": null,
@@ -3980,6 +4185,8 @@
    "investimentoMedido": 97887.09,
    "cobertura": 1,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -4076,6 +4283,7 @@
     }
    },
    "texto": "3.682.480 impressões e 2.589 cliques medidos no AdServer. Dentro do esperado: CPM efetivo de R$ 26,58, abaixo da mediana do grupo (R$ 28,68), mas CTR de 0,07% (benchmark 0,16%).",
+   "compensacoes": [],
    "recomendacao": "avaliar",
    "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos, mas o anúncio foi menos clicado que a média.",
    "ponto": null,
@@ -4091,6 +4299,8 @@
    "investimentoMedido": 97666,
    "cobertura": 1,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -4197,6 +4407,7 @@
     }
    },
    "texto": "4.154.889 impressões e 2.238 cliques medidos no AdServer. Dentro do esperado: CPM efetivo de R$ 23,51, abaixo da mediana do grupo (R$ 28,68) e viewability de 86% (benchmark 80%), mas CTR de 0,05% (benchmark 0,16%).",
+   "compensacoes": [],
    "recomendacao": "avaliar",
    "ouSeja": "*Ou seja,* o anúncio foi mais visto, mas menos clicado que a média; pagamos menos que em veículos parecidos.",
    "ponto": null,
@@ -4212,6 +4423,8 @@
    "investimentoMedido": 94353.46,
    "cobertura": 1,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -4308,6 +4521,7 @@
     }
    },
    "texto": "1.519.012 impressões e 882 cliques medidos no AdServer. Ponto de atenção: CPM efetivo de R$ 62,12, 2,2× a mediana do grupo (R$ 28,68) e CTR de 0,06% (benchmark 0,16%).",
+   "compensacoes": [],
    "recomendacao": "nao-recomendado",
    "ouSeja": "*Ou seja,* pagamos mais caro que em veículos parecidos e o anúncio foi menos clicado que a média.",
    "ponto": "custo 2,2× o de veículos parecidos",
@@ -4323,6 +4537,8 @@
    "investimentoMedido": 94294.11,
    "cobertura": 1,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -4409,6 +4625,7 @@
     }
    },
    "texto": "2.481.322 impressões e 452 cliques medidos no AdServer. Dentro do esperado: CTR de 0,02% (benchmark 0,16%).",
+   "compensacoes": [],
    "recomendacao": "avaliar",
    "ouSeja": "*Ou seja,* o anúncio foi menos clicado que a média.",
    "ponto": null,
@@ -4424,6 +4641,8 @@
    "investimentoMedido": 94000,
    "cobertura": 1,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -4520,6 +4739,7 @@
     }
    },
    "texto": "7.213.100 impressões e 14.348 cliques medidos no AdServer. Destaque: CPM efetivo de R$ 13,03, abaixo da mediana do grupo (R$ 28,68) e CTR de 0,20% (benchmark 0,16%).",
+   "compensacoes": [],
    "recomendacao": "continuar",
    "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos e o anúncio foi mais clicado que a média.",
    "ponto": null,
@@ -4535,6 +4755,8 @@
    "investimentoMedido": 94000.01,
    "cobertura": 1,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -4631,6 +4853,7 @@
     }
    },
    "texto": "2.832.358 impressões e 1.835 cliques medidos no AdServer. Dentro do esperado: viewability de 84% (benchmark 80%), mas CTR de 0,06% (benchmark 0,16%).",
+   "compensacoes": [],
    "recomendacao": "avaliar",
    "ouSeja": "*Ou seja,* o anúncio foi mais visto, mas menos clicado que a média.",
    "ponto": null,
@@ -4646,6 +4869,8 @@
    "investimentoMedido": 93999.96,
    "cobertura": 1,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -4742,6 +4967,7 @@
     }
    },
    "texto": "3.054.583 impressões e 6.111 cliques medidos no AdServer. Destaque: viewability de 88% (benchmark 80%) e CTR de 0,20% (benchmark 0,16%).",
+   "compensacoes": [],
    "recomendacao": "continuar",
    "ouSeja": "*Ou seja,* o anúncio foi mais visto e mais clicado que a média.",
    "ponto": null,
@@ -4757,6 +4983,8 @@
    "investimentoMedido": 94000,
    "cobertura": 1,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -4843,6 +5071,7 @@
     }
    },
    "texto": "5.618.654 impressões e 6.023 cliques medidos no AdServer. Dentro do esperado: CPM efetivo de R$ 16,73, abaixo da mediana do grupo (R$ 28,68).",
+   "compensacoes": [],
    "recomendacao": "avaliar",
    "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos.",
    "ponto": null,
@@ -4858,6 +5087,8 @@
    "investimentoMedido": 93985.81,
    "cobertura": 1,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -4944,6 +5175,7 @@
     }
    },
    "texto": "1.641.361 impressões e 2.322 cliques medidos no AdServer. Dentro do esperado: CPM efetivo de R$ 57,51, 2,0× a mediana do grupo (R$ 28,68).",
+   "compensacoes": [],
    "recomendacao": "avaliar",
    "ouSeja": "*Ou seja,* pagamos mais caro que em veículos parecidos.",
    "ponto": null,
@@ -4959,6 +5191,8 @@
    "investimentoMedido": 0,
    "cobertura": 0,
    "emVeiculacao": 93060,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Fim de Ano · Manifesto",
@@ -4998,6 +5232,8 @@
    "investimentoMedido": 0,
    "cobertura": 0,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Círio 2026",
@@ -5022,6 +5258,7 @@
    "sinais": [],
    "grafico": null,
    "texto": "Os números de Círio 2026 ainda não chegaram: o sistema que mede a entrega estava fora do ar na extração.",
+   "compensacoes": [],
    "recomendacao": "aguardando-dados",
    "ouSeja": null,
    "ponto": null,
@@ -5037,6 +5274,8 @@
    "investimentoMedido": 21121.8,
    "cobertura": 0.8,
    "emVeiculacao": 5280.45,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -5154,6 +5393,7 @@
     }
    },
    "texto": "1.284.059 impressões e 8.095 cliques medidos no AdServer. Destaque: CPM efetivo de R$ 16,45, abaixo da mediana do grupo (R$ 19,53) e viewability de 28% (benchmark 21%). R$ 5.280 ainda em veiculação (Fim de Ano · Manifesto).",
+   "compensacoes": [],
    "recomendacao": "continuar",
    "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos e o anúncio foi mais visto e mais clicado que a média.",
    "ponto": null,
@@ -5169,6 +5409,8 @@
    "investimentoMedido": 19447.16,
    "cobertura": 0.8,
    "emVeiculacao": 4861.7928,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -5276,6 +5518,7 @@
     }
    },
    "texto": "397.142 impressões e 485 cliques medidos no AdServer. Dentro do esperado: viewability de 26% (benchmark 21%), mas CPM efetivo de R$ 48,97, 2,5× a mediana do grupo (R$ 19,53). R$ 4.862 ainda em veiculação (Fim de Ano · Manifesto).",
+   "compensacoes": [],
    "recomendacao": "avaliar",
    "ouSeja": "*Ou seja,* o anúncio foi mais visto que a média, mas pagamos mais caro que em veículos parecidos.",
    "ponto": null,
@@ -5291,6 +5534,8 @@
    "investimentoMedido": 17465.52,
    "cobertura": 0.800001,
    "emVeiculacao": 4366.3752,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -5398,6 +5643,7 @@
     }
    },
    "texto": "6.548.230 impressões e 3.803 cliques medidos no AdServer. Dentro do esperado: CPM efetivo de R$ 2,67, abaixo da mediana do grupo (R$ 19,53), mas CTR de 0,06% (benchmark 0,14%). R$ 4.366 ainda em veiculação (Fim de Ano · Manifesto).",
+   "compensacoes": [],
    "recomendacao": "avaliar",
    "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos, mas o anúncio foi menos clicado que a média.",
    "ponto": null,
@@ -5413,6 +5659,8 @@
    "investimentoMedido": 13048.72,
    "cobertura": 0.800001,
    "emVeiculacao": 3262.176,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -5527,11 +5775,19 @@
      "valor": 19.534937
     }
    },
-   "texto": "211.605 impressões e 334 cliques medidos no AdServer. Ponto de atenção: CPM efetivo de R$ 61,67, 3,2× a mediana do grupo (R$ 19,53). R$ 3.262 ainda em veiculação (Fim de Ano · Manifesto).",
+   "texto": "211.605 impressões e 334 cliques medidos no AdServer. Ponto de atenção: CPM efetivo de R$ 61,67, 3,2× a mediana do grupo (R$ 19,53).",
+   "compensacoes": [],
    "recomendacao": "nao-recomendado",
    "ouSeja": "*Ou seja,* o anúncio foi mais visto e mais clicado que a média, mas pagamos mais caro que em veículos parecidos.",
    "ponto": "custo 3,2× o de veículos parecidos",
-   "noDeck": false
+   "noDeck": false,
+   "previsto": {
+    "texto": "Até 31/12: 15 diárias (R$ 3.262).",
+    "curto": "veiculação prevista até 31/12",
+    "fim": "2026-12-31",
+    "valor": 3262.176,
+    "cobre": []
+   }
   },
   {
    "id": "internet:REPORTER MT",
@@ -5543,6 +5799,8 @@
    "investimentoMedido": 12823.48,
    "cobertura": 0.8,
    "emVeiculacao": 3205.87,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -5650,6 +5908,7 @@
     }
    },
    "texto": "593.980 impressões e 154 cliques medidos no AdServer. Dentro do esperado: viewability de 31% (benchmark 21%), mas CTR de 0,03% (benchmark 0,14%). R$ 3.206 ainda em veiculação (Fim de Ano · Manifesto).",
+   "compensacoes": [],
    "recomendacao": "avaliar",
    "ouSeja": "*Ou seja,* o anúncio foi mais visto, mas menos clicado que a média.",
    "ponto": null,
@@ -5665,6 +5924,8 @@
    "investimentoMedido": 12791.52,
    "cobertura": 0.810811,
    "emVeiculacao": 3197.88,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -5772,6 +6033,7 @@
     }
    },
    "texto": "731.747 impressões e 607 cliques medidos no AdServer. Destaque: CPM efetivo de R$ 17,48, abaixo da mediana do grupo (R$ 19,53) e viewability de 66% (benchmark 21%). R$ 3.198 ainda em veiculação (Fim de Ano · Manifesto).",
+   "compensacoes": [],
    "recomendacao": "continuar",
    "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos e o anúncio foi mais visto que a média.",
    "ponto": null,
@@ -5787,6 +6049,8 @@
    "investimentoMedido": 12408,
    "cobertura": 0.8,
    "emVeiculacao": 3102,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -5902,11 +6166,19 @@
      "valor": 19.534937
     }
    },
-   "texto": "3.571.731 impressões e 384 cliques medidos no AdServer. Ponto de atenção: viewability de 8% (benchmark 21%) e CTR de 0,01% (benchmark 0,14%). R$ 3.102 ainda em veiculação (Fim de Ano · Manifesto).",
+   "texto": "3.571.731 impressões e 384 cliques medidos no AdServer. Ponto de atenção: viewability de 8% (benchmark 21%) e CTR de 0,01% (benchmark 0,14%).",
+   "compensacoes": [],
    "recomendacao": "nao-recomendado",
    "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos, mas o anúncio foi menos visto e menos clicado que a média.",
    "ponto": "anúncio visível em 8% das vezes (média: 21%)",
-   "noDeck": false
+   "noDeck": false,
+   "previsto": {
+    "texto": "Até 31/12: 30 diárias (R$ 3.102).",
+    "curto": "veiculação prevista até 31/12",
+    "fim": "2026-12-31",
+    "valor": 3102,
+    "cobre": []
+   }
   },
   {
    "id": "internet:CONEXAO TOCANTINS",
@@ -5918,6 +6190,8 @@
    "investimentoMedido": 11280,
    "cobertura": 0.8,
    "emVeiculacao": 2820,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -6024,11 +6298,19 @@
      "valor": 19.534937
     }
    },
-   "texto": "382.033 impressões e 21 cliques medidos no AdServer. Ponto de atenção: viewability de 8% (benchmark 21%) e CTR de 0,01% (benchmark 0,14%). R$ 2.820 ainda em veiculação (Fim de Ano · Manifesto).",
+   "texto": "382.033 impressões e 21 cliques medidos no AdServer. Ponto de atenção: viewability de 8% (benchmark 21%) e CTR de 0,01% (benchmark 0,14%).",
+   "compensacoes": [],
    "recomendacao": "nao-recomendado",
    "ouSeja": "*Ou seja,* o anúncio foi menos visto e menos clicado que a média.",
    "ponto": "anúncio visível em 8% das vezes (média: 21%)",
-   "noDeck": false
+   "noDeck": false,
+   "previsto": {
+    "texto": "Até 31/12: 30 diárias (R$ 2.820).",
+    "curto": "veiculação prevista até 31/12",
+    "fim": "2026-12-31",
+    "valor": 2820,
+    "cobre": []
+   }
   },
   {
    "id": "internet:ROMA NEWS",
@@ -6040,6 +6322,8 @@
    "investimentoMedido": 0,
    "cobertura": 0,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Roma · Andando pelo Pará",
@@ -6108,6 +6392,7 @@
     ]
    },
    "texto": "40.812 impressões e 31 cliques medidos no AdServer. Ponto de atenção: 20 dias com entrega para 30 diárias contratadas.",
+   "compensacoes": [],
    "recomendacao": "solicitar-metricas",
    "ouSeja": "*Ou seja,* a campanha ficou no ar menos dias que o contratado e só 0% do valor tem entrega comprovada.",
    "ponto": null,
@@ -6123,6 +6408,8 @@
    "investimentoMedido": 11129.6,
    "cobertura": 0.8,
    "emVeiculacao": 2782.4,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -6230,6 +6517,7 @@
     }
    },
    "texto": "201.928 impressões e 498 cliques medidos no AdServer. Dentro do esperado: CTR de 0,25% (benchmark 0,14%), mas CPM efetivo de R$ 55,12, 2,8× a mediana do grupo (R$ 19,53). R$ 2.782 ainda em veiculação (Fim de Ano · Manifesto).",
+   "compensacoes": [],
    "recomendacao": "avaliar",
    "ouSeja": "*Ou seja,* o anúncio foi mais clicado que a média, mas pagamos mais caro que em veículos parecidos.",
    "ponto": null,
@@ -6245,6 +6533,8 @@
    "investimentoMedido": 10152,
    "cobertura": 0.8,
    "emVeiculacao": 2538,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -6351,11 +6641,19 @@
      "valor": 19.534937
     }
    },
-   "texto": "152.506 impressões e 70 cliques medidos no AdServer. Ponto de atenção: CPM efetivo de R$ 66,57, 3,4× a mediana do grupo (R$ 19,53) e CTR de 0,05% (benchmark 0,14%). R$ 2.538 ainda em veiculação (Fim de Ano · Manifesto).",
+   "texto": "152.506 impressões e 70 cliques medidos no AdServer. Ponto de atenção: CPM efetivo de R$ 66,57, 3,4× a mediana do grupo (R$ 19,53) e CTR de 0,05% (benchmark 0,14%).",
+   "compensacoes": [],
    "recomendacao": "nao-recomendado",
    "ouSeja": "*Ou seja,* pagamos mais caro que em veículos parecidos e o anúncio foi menos clicado que a média.",
    "ponto": "custo 3,4× o de veículos parecidos",
-   "noDeck": false
+   "noDeck": false,
+   "previsto": {
+    "texto": "Até 31/12: 30 diárias (R$ 2.538).",
+    "curto": "veiculação prevista até 31/12",
+    "fim": "2026-12-31",
+    "valor": 2538,
+    "cobre": []
+   }
   },
   {
    "id": "internet:PORTAL FOLHA DA BOA VISTA",
@@ -6367,6 +6665,8 @@
    "investimentoMedido": 9760.96,
    "cobertura": 0.786667,
    "emVeiculacao": 2481.6,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -6484,6 +6784,7 @@
     }
    },
    "texto": "2.836.368 impressões e 900 cliques medidos no AdServer. Dentro do esperado: CPM efetivo de R$ 3,44, abaixo da mediana do grupo (R$ 19,53) e viewability de 35% (benchmark 21%), mas CTR de 0,03% (benchmark 0,14%). R$ 2.482 ainda em veiculação (Fim de Ano · Manifesto).",
+   "compensacoes": [],
    "recomendacao": "avaliar",
    "ouSeja": "*Ou seja,* o anúncio foi mais visto, mas menos clicado que a média; pagamos menos que em veículos parecidos.",
    "ponto": null,
@@ -6499,6 +6800,8 @@
    "investimentoMedido": 9833.2,
    "cobertura": 0.800001,
    "emVeiculacao": 2458.297024,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -6613,11 +6916,19 @@
      "valor": 19.534937
     }
    },
-   "texto": "77.448 impressões e 198 cliques medidos no AdServer. Ponto de atenção: CPM efetivo de R$ 127, 6,5× a mediana do grupo (R$ 19,53). R$ 2.458 ainda em veiculação (Fim de Ano · Manifesto).",
+   "texto": "77.448 impressões e 198 cliques medidos no AdServer. Ponto de atenção: CPM efetivo de R$ 127, 6,5× a mediana do grupo (R$ 19,53).",
+   "compensacoes": [],
    "recomendacao": "nao-recomendado",
    "ouSeja": "*Ou seja,* o anúncio foi mais visto e mais clicado que a média, mas pagamos mais caro que em veículos parecidos.",
    "ponto": "custo 6,5× o de veículos parecidos",
-   "noDeck": false
+   "noDeck": false,
+   "previsto": {
+    "texto": "Até 31/12: 8 diárias (R$ 2.458).",
+    "curto": "veiculação prevista até 31/12",
+    "fim": "2026-12-31",
+    "valor": 2458.297024,
+    "cobre": []
+   }
   },
   {
    "id": "internet:A CRITICA",
@@ -6629,6 +6940,8 @@
    "investimentoMedido": 9475.2,
    "cobertura": 0.8,
    "emVeiculacao": 2368.8,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -6736,6 +7049,7 @@
     }
    },
    "texto": "398.688 impressões e 249 cliques medidos no AdServer. Dentro do esperado: viewability de 55% (benchmark 21%), mas CTR de 0,06% (benchmark 0,14%). R$ 2.369 ainda em veiculação (Fim de Ano · Manifesto).",
+   "compensacoes": [],
    "recomendacao": "avaliar",
    "ouSeja": "*Ou seja,* o anúncio foi mais visto, mas menos clicado que a média.",
    "ponto": null,
@@ -6751,6 +7065,8 @@
    "investimentoMedido": 9409.4,
    "cobertura": 0.800001,
    "emVeiculacao": 2352.345723,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -6868,6 +7184,7 @@
     }
    },
    "texto": "634.743 impressões e 318 cliques medidos no AdServer. Dentro do esperado: CPM efetivo de R$ 14,82, abaixo da mediana do grupo (R$ 19,53) e viewability de 24% (benchmark 21%), mas CTR de 0,05% (benchmark 0,14%). R$ 2.352 ainda em veiculação (Fim de Ano · Manifesto).",
+   "compensacoes": [],
    "recomendacao": "avaliar",
    "ouSeja": "*Ou seja,* o anúncio foi mais visto, mas menos clicado que a média; pagamos menos que em veículos parecidos.",
    "ponto": null,
@@ -6883,6 +7200,8 @@
    "investimentoMedido": 9023.76,
    "cobertura": 0.799999,
    "emVeiculacao": 2255.9436,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -6998,11 +7317,19 @@
      "valor": 19.534937
     }
    },
-   "texto": "913.385 impressões e 242 cliques medidos no AdServer. Ponto de atenção: viewability de 11% (benchmark 21%) e CTR de 0,03% (benchmark 0,14%). R$ 2.256 ainda em veiculação (Fim de Ano · Manifesto).",
+   "texto": "913.385 impressões e 242 cliques medidos no AdServer. Ponto de atenção: viewability de 11% (benchmark 21%) e CTR de 0,03% (benchmark 0,14%).",
+   "compensacoes": [],
    "recomendacao": "nao-recomendado",
    "ouSeja": "*Ou seja,* pagamos menos que em veículos parecidos, mas o anúncio foi menos visto e menos clicado que a média.",
    "ponto": "anúncio visível em 11% das vezes (média: 21%)",
-   "noDeck": false
+   "noDeck": false,
+   "previsto": {
+    "texto": "Até 31/12: 15 diárias (R$ 2.256).",
+    "curto": "veiculação prevista até 31/12",
+    "fim": "2026-12-31",
+    "valor": 2255.9436,
+    "cobre": []
+   }
   },
   {
    "id": "internet:OLHAR DIRETO",
@@ -7014,6 +7341,8 @@
    "investimentoMedido": 7896,
    "cobertura": 0.8,
    "emVeiculacao": 1974,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -7131,6 +7460,7 @@
     }
    },
    "texto": "3.585.445 impressões e 697 cliques medidos no AdServer. Dentro do esperado: CPM efetivo de R$ 2,20, abaixo da mediana do grupo (R$ 19,53) e viewability de 27% (benchmark 21%), mas CTR de 0,02% (benchmark 0,14%). R$ 1.974 ainda em veiculação (Fim de Ano · Manifesto).",
+   "compensacoes": [],
    "recomendacao": "avaliar",
    "ouSeja": "*Ou seja,* o anúncio foi mais visto, mas menos clicado que a média; pagamos menos que em veículos parecidos.",
    "ponto": null,
@@ -7146,6 +7476,8 @@
    "investimentoMedido": 0,
    "cobertura": 0,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Rede Amazônica",
@@ -7199,9 +7531,11 @@
    "meio": "internet",
    "meioRotulo": "Internet",
    "investimento": 6426.776,
-   "investimentoMedido": 3856.08,
-   "cobertura": 0.750003,
+   "investimentoMedido": 0,
+   "cobertura": 0,
    "emVeiculacao": 1285.356,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -7222,40 +7556,14 @@
     "inicio": "2026-04-01",
     "fim": "2026-12-31"
    },
-   "fonte": "AdServer",
-   "kpis": [
-    {
-     "rotulo": "Impressões",
-     "valor": 8,
-     "tipo": "qtd"
-    },
-    {
-     "rotulo": "CPM efetivo",
-     "valor": null,
-     "tipo": "brl"
-    },
-    {
-     "rotulo": "Entrega do contratado",
-     "valor": 0.00008,
-     "tipo": "pct"
-    }
-   ],
-   "status": "atencao",
-   "grave": true,
+   "fonte": null,
+   "kpis": [],
+   "status": "em-veiculacao",
+   "grave": false,
    "motivos": [
-    "praticamente não veiculou (8 impressões medidas)"
+    "a entrega que faltou está prevista no plano do Fim de Ano"
    ],
-   "sinais": [
-    {
-     "lado": "neg",
-     "kpi": "entrega",
-     "valor": 8,
-     "referencia": null,
-     "tipo": "qtd",
-     "menorMelhor": false,
-     "curto": "quase sem veiculação"
-    }
-   ],
+   "sinais": [],
    "grafico": {
     "titulo": "PI por campanha",
     "tipo": "barras",
@@ -7274,11 +7582,34 @@
      }
     ]
    },
-   "texto": "8 impressões e 0 cliques medidos no AdServer. Ponto de atenção: praticamente não veiculou (8 impressões medidas). R$ 1.285 ainda em veiculação (Fim de Ano · Manifesto).",
-   "recomendacao": "nao-recomendado",
-   "ouSeja": "*Ou seja,* o veículo entregou menos do que foi comprado.",
-   "ponto": "quase sem veiculação",
-   "noDeck": false
+   "texto": "Quase não veiculou em Projetos 2026 · 1º semestre: 8 impressões de 100.000 contratadas.",
+   "compensacoes": [
+    {
+     "unidade": "impressões",
+     "faltam": 99992,
+     "previsto": 100000,
+     "contratado": 100000,
+     "entregue": 8,
+     "quaseNada": true
+    }
+   ],
+   "recomendacao": "em-veiculacao",
+   "ouSeja": null,
+   "ponto": null,
+   "noDeck": false,
+   "previsto": {
+    "texto": "Até 31/12: 100.000 impressões (R$ 1.285). Cobre as 99.992 impressões que faltaram.",
+    "curto": "entrega que faltou prevista até 31/12",
+    "fim": "2026-12-31",
+    "valor": 1285.356,
+    "cobre": [
+     {
+      "unidade": "impressões",
+      "faltam": 99992,
+      "previsto": 100000
+     }
+    ]
+   }
   },
   {
    "id": "internet:AMAPA DIGITAL",
@@ -7290,6 +7621,8 @@
    "investimentoMedido": 3008.16,
    "cobertura": 0.800002,
    "emVeiculacao": 752.0376,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -7387,6 +7720,7 @@
     }
    },
    "texto": "86.136 impressões e 34 cliques medidos no AdServer. Dentro do esperado: CTR de 0,04% (benchmark 0,14%). R$ 752 ainda em veiculação (Fim de Ano · Manifesto).",
+   "compensacoes": [],
    "recomendacao": "avaliar",
    "ouSeja": "*Ou seja,* o anúncio foi menos clicado que a média.",
    "ponto": null,
@@ -7402,6 +7736,8 @@
    "investimentoMedido": 141708.13,
    "cobertura": 0.377006,
    "emVeiculacao": 242943.46,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -7510,6 +7846,8 @@
    "investimentoMedido": 407754.09,
    "cobertura": 1,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Capital de Giro",
@@ -7612,6 +7950,8 @@
    "investimentoMedido": 331752,
    "cobertura": 1,
    "emVeiculacao": 49766.45713,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -7720,6 +8060,8 @@
    "investimentoMedido": 256751,
    "cobertura": 1,
    "emVeiculacao": 148836.75,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -7788,6 +8130,8 @@
    "investimentoMedido": 147412.28,
    "cobertura": 1,
    "emVeiculacao": 154299.23,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Fim de Ano · Manifesto",
@@ -7890,6 +8234,8 @@
    "investimentoMedido": 34163.36,
    "cobertura": 0.114375,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -7992,6 +8338,8 @@
    "investimentoMedido": 136141.53,
    "cobertura": 0.458633,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Aeroportos 2026",
@@ -8077,7 +8425,14 @@
    "recomendacao": "nao-recomendado",
    "ouSeja": "*Ou seja,* pagamos mais caro que nos outros fornecedores.",
    "ponto": "preço 2,4× o dos outros fornecedores",
-   "noDeck": true
+   "noDeck": true,
+   "previsto": {
+    "texto": "Até 31/01: 9 faces por mês (R$ 98.947).",
+    "curto": "veiculação prevista até 31/01",
+    "fim": "2027-01-31",
+    "valor": 98947.351385,
+    "cobre": []
+   }
   },
   {
    "id": "exterior:LEGACY",
@@ -8086,9 +8441,11 @@
    "meio": "exterior",
    "meioRotulo": "Mídia exterior",
    "investimento": 267761.19,
-   "investimentoMedido": 0,
-   "cobertura": 0,
+   "investimentoMedido": 267761.19,
+   "cobertura": 1,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -8103,35 +8460,81 @@
     "inicio": "2026-05-08",
     "fim": "2026-08-31"
    },
-   "fonte": null,
-   "kpis": [],
-   "status": "sem-medicao",
+   "fonte": "Relatório do veículo",
+   "kpis": [
+    {
+     "rotulo": "Impactos",
+     "valor": 88320000,
+     "tipo": "qtd"
+    },
+    {
+     "rotulo": "CPM de impactos",
+     "valor": 3.031716,
+     "tipo": "brl"
+    },
+    {
+     "rotulo": "Entrega do contratado",
+     "valor": 1,
+     "tipo": "pct"
+    }
+   ],
+   "status": "destaque",
    "grave": false,
    "motivos": [
-    "sem valor lançado na planilha"
+    "CPM de impactos de R$ 3,03, 85% abaixo da mediana dos fornecedores (R$ 20,81)"
    ],
-   "sinais": [],
+   "sinais": [
+    {
+     "lado": "pos",
+     "kpi": "custo",
+     "rotulo": "CPM de impactos",
+     "valor": 3.031716,
+     "referencia": 20.813271,
+     "tipo": "brl",
+     "menorMelhor": true,
+     "curto": "CPM de impactos 85% abaixo da mediana"
+    }
+   ],
    "grafico": {
-    "titulo": "PI × entrega medida",
+    "titulo": "CPM de impactos entre os fornecedores",
     "tipo": "barras",
     "unidade": "brl",
     "linhas": [
      {
-      "rotulo": "PI",
-      "detalhe": "Projetos 2026 · 1º semestre",
-      "valor": 267761.19,
+      "rotulo": "JCDecaux",
+      "valor": 2.777988,
       "tom": "fraco"
      },
      {
-      "rotulo": "Com entrega medida",
-      "valor": 0,
-      "tom": "ruim"
+      "rotulo": "Legacy",
+      "valor": 3.031716,
+      "tom": "bom",
+      "proprio": true
+     },
+     {
+      "rotulo": "Helloo",
+      "valor": 20.813271,
+      "tom": "fraco"
+     },
+     {
+      "rotulo": "Eletromidia",
+      "valor": 29.51757,
+      "tom": "fraco"
+     },
+     {
+      "rotulo": "Kallas",
+      "valor": 49.798828,
+      "tom": "fraco"
      }
-    ]
+    ],
+    "referencia": {
+     "rotulo": "mediana",
+     "valor": 20.813271
+    }
    },
-   "texto": "O plano de Custeio Agrícola lista o veículo sem valor lançado na planilha: falta comprovar a entrega.",
-   "recomendacao": "solicitar-metricas",
-   "ouSeja": "*Ou seja,* não há como saber se o que foi comprado foi entregue: é preciso pedir os números ao veículo.",
+   "texto": "88.320.000 impactos em painéis digitais (Custeio Agrícola), segundo o relatório do veículo. Destaque: CPM de impactos de R$ 3,03, 85% abaixo da mediana dos fornecedores (R$ 20,81).",
+   "recomendacao": "continuar",
+   "ouSeja": "*Ou seja,* pagamos menos que nos outros fornecedores.",
    "ponto": null,
    "noDeck": true
   },
@@ -8145,6 +8548,8 @@
    "investimentoMedido": 256017.65,
    "cobertura": 0.991103,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -8247,6 +8652,8 @@
    "investimentoMedido": 106444.4,
    "cobertura": 0.64,
    "emVeiculacao": 66527.75,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos 2026 · 1º semestre",
@@ -8343,11 +8750,18 @@
      "valor": 2.84899
     }
    },
-   "texto": "18.000 inserções em painéis digitais (Capital de Giro · Etapa 2 e Capital de Giro), segundo os planos de mídia. Ponto de atenção: custo por inserção de R$ 6,72, 2,4× a mediana dos fornecedores (R$ 2,85). R$ 66.528 ainda em veiculação (Fim de Ano · Manifesto). R$ 59.875 da PI fora do Fim de Ano não aparece nos planos com entrega.",
+   "texto": "18.000 inserções em painéis digitais (Capital de Giro · Etapa 2 e Capital de Giro), segundo os planos de mídia. Ponto de atenção: custo por inserção de R$ 6,72, 2,4× a mediana dos fornecedores (R$ 2,85). R$ 59.875 da PI fora do Fim de Ano não aparece nos planos com entrega.",
    "recomendacao": "nao-recomendado",
    "ouSeja": "*Ou seja,* pagamos mais caro que nos outros fornecedores.",
    "ponto": "preço 2,4× o dos outros fornecedores",
-   "noDeck": true
+   "noDeck": true,
+   "previsto": {
+    "texto": "De 17/12 a 15/01: 9.900 inserções, 900 delas bonificadas (R$ 66.528).",
+    "curto": "veiculação prevista de 17/12 a 15/01",
+    "fim": "2027-01-15",
+    "valor": 66527.748,
+    "cobre": []
+   }
   },
   {
    "id": "exterior:AZE MIDIA",
@@ -8359,6 +8773,8 @@
    "investimentoMedido": 157130.4,
    "cobertura": 1,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Capital de Giro",
@@ -8461,6 +8877,8 @@
    "investimentoMedido": 110671.47,
    "cobertura": 1,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Capital de Giro",
@@ -8563,6 +8981,8 @@
    "investimentoMedido": 95715.31,
    "cobertura": 1,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Círio 2026",
@@ -8608,6 +9028,8 @@
    "investimentoMedido": 93294.34,
    "cobertura": 1,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Capital de Giro",
@@ -8710,6 +9132,8 @@
    "investimentoMedido": 84667.68,
    "cobertura": 1,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Capital de Giro",
@@ -8812,6 +9236,8 @@
    "investimentoMedido": 0,
    "cobertura": 0,
    "emVeiculacao": 81657.8,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Fim de Ano · Manifesto",
@@ -8851,6 +9277,8 @@
    "investimentoMedido": 70906.08,
    "cobertura": 1,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Capital de Giro",
@@ -8953,6 +9381,8 @@
    "investimentoMedido": 0,
    "cobertura": 0,
    "emVeiculacao": 24185.22,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Fim de Ano · Manifesto",
@@ -8992,6 +9422,8 @@
    "investimentoMedido": 701386.83,
    "cobertura": 0.896207,
    "emVeiculacao": 205468.9224,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Agronegócio (Custeio)",
@@ -9104,6 +9536,8 @@
    "investimentoMedido": 160487.25,
    "cobertura": 0.282263,
    "emVeiculacao": 100139.34,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Norte Bumbás",
@@ -9216,6 +9650,8 @@
    "investimentoMedido": 144101.26,
    "cobertura": 0.999999,
    "emVeiculacao": 124637.6456,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Fim de Ano · Manifesto",
@@ -9323,6 +9759,8 @@
    "investimentoMedido": 94000,
    "cobertura": 0.5,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Climate Protection Forum",
@@ -9414,6 +9852,8 @@
    "investimentoMedido": 62401.31,
    "cobertura": 1,
    "emVeiculacao": 53421.71,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Fim de Ano · Manifesto",
@@ -9521,6 +9961,8 @@
    "investimentoMedido": 38276.56,
    "cobertura": 0.340636,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Rede Amazônica",
@@ -9615,9 +10057,11 @@
    "meio": "tv",
    "meioRotulo": "TV",
    "investimento": 70000,
-   "investimentoMedido": 0,
-   "cobertura": 0,
+   "investimentoMedido": 70000,
+   "cobertura": 1,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Fundação Nazaré",
@@ -9632,35 +10076,34 @@
     "inicio": "2026-09-10",
     "fim": "2026-09-10"
    },
-   "fonte": null,
-   "kpis": [],
-   "status": "sem-medicao",
+   "fonte": "Relatório do veículo",
+   "kpis": [
+    {
+     "rotulo": "Impressões no portal",
+     "valor": 296587,
+     "tipo": "qtd"
+    },
+    {
+     "rotulo": "Inserções na TV",
+     "valor": 315,
+     "tipo": "qtd"
+    },
+    {
+     "rotulo": "Inserções no rádio",
+     "valor": 315,
+     "tipo": "qtd"
+    }
+   ],
+   "status": "comprovado",
    "grave": false,
    "motivos": [
-    "nenhum relatório de entrega"
+    "entrega informada pelo veículo"
    ],
    "sinais": [],
-   "grafico": {
-    "titulo": "PI × entrega medida",
-    "tipo": "barras",
-    "unidade": "brl",
-    "linhas": [
-     {
-      "rotulo": "PI",
-      "detalhe": "Fundação Nazaré",
-      "valor": 70000,
-      "tom": "fraco"
-     },
-     {
-      "rotulo": "Com entrega medida",
-      "valor": 0,
-      "tom": "ruim"
-     }
-    ]
-   },
-   "texto": "Nenhum relatório de entrega nas fontes do dashboard para Fundação Nazaré.",
-   "recomendacao": "solicitar-metricas",
-   "ouSeja": "*Ou seja,* não há como saber se o que foi comprado foi entregue: é preciso pedir os números ao veículo.",
+   "grafico": null,
+   "texto": "O veículo informa 44 diárias no portal (296.587 impressões), 315 inserções na TV e 315 inserções no rádio no projeto Fundação Nazaré, todo o contratado.",
+   "recomendacao": "entrega-comprovada",
+   "ouSeja": "*Ou seja,* o banco recebeu o que comprou neste veículo.",
    "ponto": null,
    "noDeck": false
   },
@@ -9674,6 +10117,8 @@
    "investimentoMedido": 14924.41,
    "cobertura": 0.999998,
    "emVeiculacao": 19248.4928,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Fim de Ano · Manifesto",
@@ -9771,6 +10216,8 @@
    "investimentoMedido": 25898.88,
    "cobertura": 1,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Agronegócio (Custeio)",
@@ -9862,6 +10309,8 @@
    "investimentoMedido": 12972,
    "cobertura": 1,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Agronegócio (Custeio)",
@@ -9953,6 +10402,8 @@
    "investimentoMedido": 11505.6,
    "cobertura": 1,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Agronegócio (Custeio)",
@@ -10041,9 +10492,11 @@
    "meio": "impressos",
    "meioRotulo": "Jornal e revista",
    "investimento": 337930,
-   "investimentoMedido": 0,
-   "cobertura": 0,
+   "investimentoMedido": 337930,
+   "cobertura": 1,
    "emVeiculacao": 0,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projeto Diário do Pará",
@@ -10064,12 +10517,12 @@
     "inicio": "2026-05-20",
     "fim": "2026-09-15"
    },
-   "fonte": null,
+   "fonte": "Comprovante",
    "kpis": [],
-   "status": "sem-medicao",
+   "status": "comprovado",
    "grave": false,
    "motivos": [
-    "sem comprovação de veiculação"
+    "veiculação comprovada pelo veículo"
    ],
    "sinais": [],
    "grafico": {
@@ -10089,11 +10542,18 @@
      }
     ]
    },
-   "texto": "Nenhuma fonte do dashboard traz tiragem ou comprovante de veiculação de Projeto Diário do Pará e Projetos regionais · Círio.",
-   "recomendacao": "solicitar-metricas",
-   "ouSeja": "*Ou seja,* não há como saber se o que foi comprado foi entregue: é preciso pedir os números ao veículo.",
+   "texto": "Os comprovantes de veiculação de Projeto Diário do Pará e Projetos regionais · Círio foram conferidos, sem pendências.",
+   "recomendacao": "entrega-comprovada",
+   "ouSeja": "*Ou seja,* o banco recebeu o que comprou neste jornal.",
    "ponto": null,
-   "noDeck": true
+   "noDeck": true,
+   "previsto": {
+    "texto": "Até 31/12: 48 anúncios bonificados.",
+    "curto": "veiculação prevista até 31/12",
+    "fim": "2026-12-31",
+    "valor": 0,
+    "cobre": []
+   }
   },
   {
    "id": "impressos:GRUPO:LIBERAL",
@@ -10102,9 +10562,11 @@
    "meio": "impressos",
    "meioRotulo": "Jornal e revista",
    "investimento": 168095.406,
-   "investimentoMedido": 0,
-   "cobertura": 0,
+   "investimentoMedido": 141000,
+   "cobertura": 1,
    "emVeiculacao": 27095.406,
+   "emVeiculacaoPlano": 0,
+   "campanhaPeloPlano": null,
    "campanhas": [
     {
      "nome": "Projetos regionais · Círio",
@@ -10124,12 +10586,12 @@
     "inicio": "2026-10-11",
     "fim": "2026-12-31"
    },
-   "fonte": null,
+   "fonte": "Comprovante",
    "kpis": [],
-   "status": "sem-medicao",
+   "status": "comprovado",
    "grave": false,
    "motivos": [
-    "sem comprovação de veiculação"
+    "veiculação comprovada pelo veículo"
    ],
    "sinais": [],
    "grafico": {
@@ -10150,11 +10612,18 @@
      }
     ]
    },
-   "texto": "Nenhuma fonte do dashboard traz tiragem ou comprovante de veiculação de Projetos regionais · Círio e Fim de Ano · Manifesto. R$ 27.095 ainda em veiculação (Fim de Ano · Manifesto).",
-   "recomendacao": "solicitar-metricas",
-   "ouSeja": "*Ou seja,* não há como saber se o que foi comprado foi entregue: é preciso pedir os números ao veículo.",
+   "texto": "Os comprovantes de veiculação de Projetos regionais · Círio foram conferidos, sem pendências.",
+   "recomendacao": "entrega-comprovada",
+   "ouSeja": "*Ou seja,* o banco recebeu o que comprou neste jornal.",
    "ponto": null,
-   "noDeck": true
+   "noDeck": true,
+   "previsto": {
+    "texto": "Até 31/12: 1 anúncio (R$ 27.095).",
+    "curto": "veiculação prevista até 31/12",
+    "fim": "2026-12-31",
+    "valor": 27095.406,
+    "cobre": []
+   }
   }
  ],
  "investimento": {
@@ -10663,7 +11132,7 @@
    },
    {
     "meio": "Programática, áudio e apps",
-    "valor": 1502762.16,
+    "valor": 1388790.169504,
     "base": "plano e propostas"
    },
    {
@@ -10678,11 +11147,11 @@
    },
    {
     "meio": "DOOH e OOH",
-    "valor": 2430529.73,
+    "valor": 2698290.92,
     "base": "planos das campanhas"
    }
   ],
-  "avaliado": 8747683.79
+  "avaliado": 8901472.989504
  },
  "benchmark": {
   "nacional": {
@@ -10764,7 +11233,6 @@
      "status": "atencao",
      "grave": true,
      "motivos": [
-      "65 dias com entrega para 177 diárias contratadas",
       "CPM efetivo de R$ 303, 10,6× a mediana do grupo (R$ 28,68)",
       "CTR de 0,06% (benchmark 0,16%)"
      ],
@@ -10772,21 +11240,10 @@
       "viewability de 90% (benchmark 80%)"
      ],
      "negativos": [
-      "65 dias com entrega para 177 diárias contratadas",
       "CPM efetivo de R$ 303, 10,6× a mediana do grupo (R$ 28,68)",
       "CTR de 0,06% (benchmark 0,16%)"
      ],
      "sinais": [
-      {
-       "lado": "neg",
-       "kpi": "entrega",
-       "valor": 65,
-       "referencia": 177,
-       "tipo": "diarias",
-       "menorMelhor": false,
-       "curto": "65 de 177 diárias com entrega",
-       "nomeUnidade": "diárias"
-      },
       {
        "lado": "neg",
        "kpi": "cpm",
@@ -10813,6 +11270,15 @@
        "tipo": "pct2",
        "menorMelhor": false,
        "curto": "CTR 0,06% (benchmark 0,16%)"
+      }
+     ],
+     "compensacoes": [
+      {
+       "unidade": "diárias",
+       "faltam": 112,
+       "previsto": 160,
+       "contratado": 177,
+       "entregue": 65
       }
      ]
     },
@@ -10895,7 +11361,8 @@
        "menorMelhor": false,
        "curto": "CTR 0,03% (benchmark 0,16%)"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "UOL",
@@ -10963,7 +11430,8 @@
        "menorMelhor": false,
        "curto": "viewability 93% (benchmark 80%)"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "FOLHA DE SAO PAULO",
@@ -11034,7 +11502,8 @@
        "menorMelhor": false,
        "curto": "CTR 0,07% (benchmark 0,16%)"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "EXAME",
@@ -11120,7 +11589,8 @@
        "menorMelhor": false,
        "curto": "CTR 0,05% (benchmark 0,16%)"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "VALOR ECONOMICO",
@@ -11188,7 +11658,8 @@
        "menorMelhor": false,
        "curto": "CTR 0,07% (benchmark 0,16%)"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "ESTADAO",
@@ -11241,7 +11712,8 @@
        "menorMelhor": true,
        "curto": "CPM 2,0× a mediana"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "O GLOBO",
@@ -11309,7 +11781,8 @@
        "menorMelhor": false,
        "curto": "CTR 0,06% (benchmark 0,16%)"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "TERRA",
@@ -11366,7 +11839,8 @@
        "menorMelhor": false,
        "curto": "CTR 0,02% (benchmark 0,16%)"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "METROPOLES",
@@ -11423,7 +11897,8 @@
        "menorMelhor": true,
        "curto": "CPM 8% abaixo da mediana"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "CNN",
@@ -11488,7 +11963,8 @@
        "menorMelhor": false,
        "curto": "CTR 0,06% (benchmark 0,16%)"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "PEGN",
@@ -11552,7 +12028,8 @@
        "menorMelhor": false,
        "curto": "CTR 0,25% (benchmark 0,16%)"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "R7",
@@ -11616,7 +12093,8 @@
        "menorMelhor": false,
        "curto": "CTR 0,20% (benchmark 0,16%)"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "INFOMONEY",
@@ -11669,7 +12147,8 @@
        "menorMelhor": true,
        "curto": "CPM 42% abaixo da mediana"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "GLOBO",
@@ -11735,6 +12214,7 @@
        "curto": "CTR 0,08% (benchmark 0,16%)"
       }
      ],
+     "compensacoes": [],
      "observacao": "PEGN, vendido no mesmo pacote da Globo, entregou 3,7× o contratado, e a soma dos dois passa do total comprado."
     },
     {
@@ -11803,7 +12283,8 @@
        "menorMelhor": false,
        "curto": "CTR 0,20% (benchmark 0,16%)"
       }
-     ]
+     ],
+     "compensacoes": []
     }
    ]
   },
@@ -11824,7 +12305,7 @@
     "cpm": 9.704076,
     "sessoes": 2040,
     "destaques": 2,
-    "atencao": 8
+    "atencao": 7
    },
    "linhas": [
     {
@@ -11900,7 +12381,8 @@
        "menorMelhor": false,
        "curto": "CTR 0,02% (benchmark 0,14%)"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "MIDIANEWS",
@@ -11978,7 +12460,8 @@
        "menorMelhor": false,
        "curto": "CTR 0,63% (benchmark 0,14%)"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "GAZETA DO CERRADO",
@@ -12046,7 +12529,8 @@
        "menorMelhor": false,
        "curto": "viewability 26% (benchmark 21%)"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "RONDONIA AO VIVO",
@@ -12114,7 +12598,8 @@
        "menorMelhor": false,
        "curto": "CTR 0,06% (benchmark 0,14%)"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "PORTAL IMIRANTE",
@@ -12191,7 +12676,8 @@
        "menorMelhor": false,
        "curto": "CTR 0,16% (benchmark 0,14%)"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "REPORTER MT",
@@ -12259,7 +12745,8 @@
        "menorMelhor": false,
        "curto": "CTR 0,03% (benchmark 0,14%)"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "O IMPARCIAL",
@@ -12326,7 +12813,8 @@
        "menorMelhor": false,
        "curto": "viewability 66% (benchmark 21%)"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "NEWS RONDONIA",
@@ -12404,7 +12892,8 @@
        "menorMelhor": false,
        "curto": "CTR 0,01% (benchmark 0,14%)"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "CONEXAO TOCANTINS",
@@ -12471,7 +12960,8 @@
        "menorMelhor": false,
        "curto": "CTR 0,01% (benchmark 0,14%)"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "O PEQUENO",
@@ -12539,7 +13029,8 @@
        "menorMelhor": false,
        "curto": "CTR 0,25% (benchmark 0,14%)"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "DIARIO DA AMAZONIA",
@@ -12606,7 +13097,8 @@
        "menorMelhor": false,
        "curto": "CTR 0,05% (benchmark 0,14%)"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "BNC AMAZONAS",
@@ -12683,7 +13175,8 @@
        "menorMelhor": false,
        "curto": "CTR 0,26% (benchmark 0,14%)"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "PORTAL FOLHA DA BOA VISTA",
@@ -12762,7 +13255,8 @@
        "menorMelhor": false,
        "curto": "CTR 0,03% (benchmark 0,14%)"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "A CRITICA",
@@ -12830,7 +13324,8 @@
        "menorMelhor": false,
        "curto": "CTR 0,06% (benchmark 0,14%)"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "CONTILNET NOTICIAS",
@@ -12909,7 +13404,8 @@
        "menorMelhor": false,
        "curto": "CTR 0,05% (benchmark 0,14%)"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "D24 AM",
@@ -12987,7 +13483,8 @@
        "menorMelhor": false,
        "curto": "CTR 0,03% (benchmark 0,14%)"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "OLHAR DIRETO",
@@ -13066,7 +13563,8 @@
        "menorMelhor": false,
        "curto": "CTR 0,02% (benchmark 0,14%)"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "GAZETA DIGITAL",
@@ -13103,24 +13601,20 @@
       "va": 0.338651,
       "impressoes": 258003
      },
-     "status": "atencao",
-     "grave": true,
-     "motivos": [
-      "praticamente não veiculou (8 impressões medidas)"
-     ],
+     "status": "regular",
+     "grave": false,
+     "motivos": [],
      "positivos": [],
-     "negativos": [
-      "praticamente não veiculou (8 impressões medidas)"
-     ],
-     "sinais": [
+     "negativos": [],
+     "sinais": [],
+     "compensacoes": [
       {
-       "lado": "neg",
-       "kpi": "entrega",
-       "valor": 8,
-       "referencia": null,
-       "tipo": "qtd",
-       "menorMelhor": false,
-       "curto": "quase sem veiculação"
+       "unidade": "impressões",
+       "faltam": 99992,
+       "previsto": 100000,
+       "contratado": 100000,
+       "entregue": 8,
+       "quaseNada": true
       }
      ]
     },
@@ -13178,7 +13672,8 @@
        "menorMelhor": false,
        "curto": "CTR 0,04% (benchmark 0,14%)"
       }
-     ]
+     ],
+     "compensacoes": []
     },
     {
      "chave": "ROMA NEWS",
@@ -13231,7 +13726,8 @@
        "curto": "20 de 30 diárias com entrega",
        "nomeUnidade": "diárias"
       }
-     ]
+     ],
+     "compensacoes": []
     }
    ]
   },
@@ -13276,6 +13772,10 @@
    },
    "sessoes": 2769,
    "custoSessao": 44.924124,
+   "periodo": {
+    "inicio": "2026-04-07",
+    "fim": "2026-04-30"
+   },
    "observacao": "As sessões no GA4 somam as duas etapas da Capital de Giro (mesma UTM).",
    "status": "regular",
    "grave": false,
@@ -13308,7 +13808,8 @@
      "menorMelhor": false,
      "curto": "CTR 0,03% (benchmark 0,14%)"
     }
-   ]
+   ],
+   "compensacoes": []
   },
   {
    "chave": "GO ON",
@@ -13339,6 +13840,7 @@
    "custo": null,
    "sessoes": null,
    "custoSessao": null,
+   "periodo": null,
    "status": "pendente",
    "motivos": [
     "aguardando a API do AdServer (00px) voltar"
@@ -13382,6 +13884,10 @@
    },
    "sessoes": 4608,
    "custoSessao": 39.136656,
+   "periodo": {
+    "inicio": "2026-04-29",
+    "fim": "2026-07-28"
+   },
    "status": "regular",
    "grave": false,
    "motivos": [
@@ -13401,7 +13907,8 @@
      "menorMelhor": false,
      "curto": "viewability 86% (benchmark 82%)"
     }
-   ]
+   ],
+   "compensacoes": []
   },
   {
    "chave": "SPOTIFY",
@@ -13435,6 +13942,10 @@
    },
    "sessoes": 121,
    "custoSessao": 536.615702,
+   "periodo": {
+    "inicio": "2026-05-08",
+    "fim": "2026-07-28"
+   },
    "observacao": "O AdServer não registrou conclusões de áudio para o Spotify.",
    "status": "regular",
    "grave": false,
@@ -13455,7 +13966,8 @@
      "menorMelhor": true,
      "curto": "CPM na mediana"
     }
-   ]
+   ],
+   "compensacoes": []
   },
   {
    "chave": "DEEZER",
@@ -13489,6 +14001,10 @@
    },
    "sessoes": 0,
    "custoSessao": null,
+   "periodo": {
+    "inicio": "2026-04-29",
+    "fim": "2026-07-30"
+   },
    "status": "destaque",
    "grave": false,
    "motivos": [
@@ -13519,7 +14035,8 @@
      "menorMelhor": false,
      "curto": "conclusão de 85%"
     }
-   ]
+   ],
+   "compensacoes": []
   },
   {
    "chave": "ZAP MEDIA",
@@ -13553,36 +14070,23 @@
    },
    "sessoes": 3381,
    "custoSessao": 44.643744,
-   "status": "atencao",
-   "grave": true,
-   "motivos": [
-    "19.053 cliques de 32.115 contratados (59%)",
-    "CPC efetivo de R$ 7,92 contra R$ 4,70 contratado"
-   ],
+   "periodo": {
+    "inicio": "2026-04-29",
+    "fim": "2026-07-27"
+   },
+   "status": "regular",
+   "grave": false,
+   "motivos": [],
    "positivos": [],
-   "negativos": [
-    "19.053 cliques de 32.115 contratados (59%)",
-    "CPC efetivo de R$ 7,92 contra R$ 4,70 contratado"
-   ],
-   "sinais": [
+   "negativos": [],
+   "sinais": [],
+   "compensacoes": [
     {
-     "lado": "neg",
-     "kpi": "entrega",
-     "valor": 19053,
-     "referencia": 32115,
-     "tipo": "qtd",
-     "menorMelhor": false,
-     "curto": "59% dos cliques contratados",
-     "nomeUnidade": "cliques"
-    },
-    {
-     "lado": "neg",
-     "kpi": "cpc",
-     "valor": 7.922138,
-     "referencia": 4.7,
-     "tipo": "brl",
-     "menorMelhor": true,
-     "curto": "CPC R$ 7,92 (contratado R$ 4,70)"
+     "unidade": "cliques",
+     "faltam": 13062,
+     "previsto": 43750,
+     "contratado": 32115,
+     "entregue": 19053
     }
    ]
   },
@@ -13615,6 +14119,10 @@
    "custo": null,
    "sessoes": 2,
    "custoSessao": null,
+   "periodo": {
+    "inicio": "2026-04-07",
+    "fim": "2026-04-30"
+   },
    "observacao": "Sem valor próprio no plano (entra no pacote da campanha).",
    "status": "atencao",
    "grave": false,
@@ -13635,7 +14143,8 @@
      "menorMelhor": false,
      "curto": "20.243 cliques para 2 sessões no GA4"
     }
-   ]
+   ],
+   "compensacoes": []
   },
   {
    "chave": "IDEAL",
@@ -13669,6 +14178,10 @@
    },
    "sessoes": 817,
    "custoSessao": 367.196034,
+   "periodo": {
+    "inicio": "2026-05-11",
+    "fim": "2026-08-31"
+   },
    "observacao": "Valor da proposta \"Internet Programática\" da Escala: é a única proposta sem veículo nomeado, e a IDEAL é o único veículo da Escala na planilha de projetos sem proposta própria.",
    "status": "atencao",
    "grave": false,
@@ -13711,7 +14224,8 @@
      "menorMelhor": false,
      "curto": "CTR 0,04% (benchmark 0,14%)"
     }
-   ]
+   ],
+   "compensacoes": []
   },
   {
    "chave": "IDEAL",
@@ -13720,9 +14234,9 @@
    "formato": "Display programático",
    "investimento": 35000,
    "investimentoOrigem": "Plano de mídia do Círio",
-   "pendente": true,
-   "semMedicao": true,
-   "impressoes": 0,
+   "pendente": false,
+   "semMedicao": false,
+   "impressoes": 758471,
    "cliques": 0,
    "ctr": null,
    "va": null,
@@ -13733,19 +14247,47 @@
     {
      "tipo": "CPM",
      "contratado": 758471,
-     "entregue": null,
-     "pacing": null
+     "entregue": 758471,
+     "pacing": 1
     }
    ],
-   "pacing": null,
+   "pacing": 1,
    "cpcContratado": null,
-   "custo": null,
+   "custo": {
+    "rotulo": "CPM efetivo",
+    "valor": 46.145469
+   },
    "sessoes": null,
    "custoSessao": null,
-   "status": "pendente",
+   "periodo": null,
+   "observacao": "Entrega informada pelo veículo (relatório de 23/12/2026); sem CTR e viewability.",
+   "relatorio": {
+    "data": "2026-12-23",
+    "contratado": 758471,
+    "entregue": 758471,
+    "tudo": true
+   },
+   "status": "regular",
+   "grave": false,
    "motivos": [
-    "aguardando a API do AdServer (00px) voltar"
-   ]
+    "CPM efetivo de R$ 46,15, 2,7× a mediana do grupo (R$ 16,84)"
+   ],
+   "positivos": [],
+   "negativos": [
+    "CPM efetivo de R$ 46,15, 2,7× a mediana do grupo (R$ 16,84)"
+   ],
+   "sinais": [
+    {
+     "lado": "neg",
+     "kpi": "cpm",
+     "valor": 46.145469,
+     "referencia": 16.841465,
+     "tipo": "brl",
+     "menorMelhor": true,
+     "curto": "CPM 2,7× a mediana"
+    }
+   ],
+   "compensacoes": []
   },
   {
    "chave": "ZOOX",
@@ -13776,6 +14318,7 @@
    "custo": null,
    "sessoes": null,
    "custoSessao": null,
+   "periodo": null,
    "observacao": "No CPV a entrega é o vídeo completo, como na página do Círio.",
    "status": "pendente",
    "motivos": [
@@ -13787,11 +14330,11 @@
    "nome": "Mídia Minds",
    "campanha": "Custeio Agrícola · 2ª fase",
    "formato": "Display programático",
-   "investimento": 186496.94,
+   "investimento": 72524.949504,
    "investimentoOrigem": "Controle de investimentos",
    "pendente": false,
-   "semMedicao": true,
-   "impressoes": 0,
+   "semMedicao": false,
+   "impressoes": 610772,
    "cliques": 0,
    "ctr": null,
    "va": null,
@@ -13801,20 +14344,55 @@
    "contratos": [
     {
      "tipo": "CPM",
-     "contratado": 1490336,
-     "entregue": null,
-     "pacing": null
+     "contratado": 1535332,
+     "entregue": 610772,
+     "pacing": 0.397811
     }
    ],
-   "pacing": null,
+   "pacing": 0.397811,
    "cpcContratado": null,
-   "custo": null,
+   "custo": {
+    "rotulo": "CPM efetivo",
+    "valor": 118.743082
+   },
    "sessoes": 28373,
-   "custoSessao": 6.573043,
-   "observacao": "Sem relatório de AdServer: a única medição é o tráfego no GA4.",
-   "status": "sem-medicao",
+   "custoSessao": 2.556126,
+   "periodo": null,
+   "observacao": "Entrega informada pelo veículo (relatório de 23/12/2026); sem CTR e viewability.",
+   "relatorio": {
+    "data": "2026-12-23",
+    "contratado": 1535332,
+    "entregue": 610772,
+    "tudo": false
+   },
+   "status": "atencao",
+   "grave": true,
    "motivos": [
-    "28.373 sessões no site (R$ 6,57 por sessão)"
+    "CPM efetivo de R$ 119, 7,1× a mediana do grupo (R$ 16,84)"
+   ],
+   "positivos": [],
+   "negativos": [
+    "CPM efetivo de R$ 119, 7,1× a mediana do grupo (R$ 16,84)"
+   ],
+   "sinais": [
+    {
+     "lado": "neg",
+     "kpi": "cpm",
+     "valor": 118.743082,
+     "referencia": 16.841465,
+     "tipo": "brl",
+     "menorMelhor": true,
+     "curto": "CPM 7,1× a mediana"
+    }
+   ],
+   "compensacoes": [
+    {
+     "unidade": "impressões",
+     "faltam": 924560,
+     "previsto": 924560,
+     "contratado": 1535332,
+     "entregue": 610772
+    }
    ]
   },
   {
@@ -13839,6 +14417,7 @@
    "custo": null,
    "sessoes": 0,
    "custoSessao": null,
+   "periodo": null,
    "observacao": "Sem relatório de entrega em nenhuma fonte do dashboard.",
    "status": "sem-medicao",
    "motivos": [
@@ -16098,11 +16677,11 @@
    ]
   },
   "dooh": {
-   "investimento": 2430529.73,
+   "investimento": 2698290.92,
    "medianaImpactos": 20.813271,
    "medianaInsercao": 2.84899,
-   "impactos": 91633751,
-   "insercoes": 506244,
+   "impactos": 179953751,
+   "insercoes": 505944,
    "linhas": [
     {
      "campanha": "Capital de Giro",
@@ -16595,14 +17174,21 @@
       "Rio Branco",
       "Macapá"
      ],
-     "quantidade": 300,
-     "unidade": "insercoes",
-     "investimento": 0,
+     "quantidade": 88320000,
+     "unidade": "impactos",
+     "investimento": 267761.19,
      "execucao": 0,
-     "total": 0,
-     "custoUnitario": null,
-     "status": "sem-valor",
-     "motivo": "sem valor lançado na planilha"
+     "total": 267761.19,
+     "custoUnitario": 3.031716,
+     "relatorio": {
+      "data": "2026-12-23",
+      "contratado": 88320000,
+      "entregue": 88320000
+     },
+     "comparavel": true,
+     "razaoMediana": 0.145663,
+     "status": "destaque",
+     "motivo": "CPM de impactos de R$ 3,03 (mediana R$ 20,81)"
     }
    ]
   }
@@ -16667,8 +17253,8 @@
    {
     "canal": "Programática e áudio",
     "sessoes": 40093,
-    "investimento": 1007103.71,
-    "custoSessao": 25.119191,
+    "investimento": 893131.719504,
+    "custoSessao": 22.2765,
     "principais": [
      {
       "nome": "Mídia Minds",
@@ -16808,8 +17394,8 @@
    {
     "nome": "Mídia Minds",
     "sessoes": 28373,
-    "investimento": 186496.94,
-    "custoSessao": 6.573043
+    "investimento": 72524.949504,
+    "custoSessao": 2.556126
    },
    {
     "nome": "Exame",
@@ -17175,6 +17761,12 @@
    },
    {
     "meio": "DOOH e OOH",
+    "nome": "Legacy · DOOH (painéis)",
+    "motivo": "CPM de impactos de R$ 3,03 (mediana R$ 20,81)",
+    "investimento": 267761.19
+   },
+   {
+    "meio": "DOOH e OOH",
     "nome": "JCDecaux · MUB (mobiliário urbano)",
     "motivo": "CPM de impactos de R$ 2,78 (mediana R$ 20,81)",
     "investimento": 141708.13
@@ -17238,7 +17830,7 @@
    {
     "meio": "Portais nacionais",
     "nome": "DOL (Diário do Pará)",
-    "motivo": "65 dias com entrega para 177 diárias contratadas e CPM efetivo de R$ 303, 10,6× a mediana do grupo (R$ 28,68)",
+    "motivo": "CPM efetivo de R$ 303, 10,6× a mediana do grupo (R$ 28,68) e CTR de 0,06% (benchmark 0,16%)",
     "investimento": 233882.88
    },
    {
@@ -17252,12 +17844,6 @@
     "nome": "O Liberal",
     "motivo": "viewability de 43% (benchmark 80%) e CTR de 0,03% (benchmark 0,16%)",
     "investimento": 194194.98
-   },
-   {
-    "meio": "Programática e áudio",
-    "nome": "Zap Media · Custeio Agrícola",
-    "motivo": "19.053 cliques de 32.115 contratados (59%) e CPC efetivo de R$ 7,92 contra R$ 4,70 contratado",
-    "investimento": 150940.5
    },
    {
     "meio": "DOOH e OOH",
@@ -17282,6 +17868,12 @@
     "nome": "Globo.com",
     "motivo": "entregou 62% das impressões contratadas e CTR de 0,08% (benchmark 0,16%)",
     "investimento": 94000
+   },
+   {
+    "meio": "Programática e áudio",
+    "nome": "Mídia Minds · Custeio Agrícola · 2ª fase",
+    "motivo": "CPM efetivo de R$ 119, 7,1× a mediana do grupo (R$ 16,84)",
+    "investimento": 72524.949504
    },
    {
     "meio": "DOOH e OOH",
@@ -17324,12 +17916,6 @@
     "nome": "D24AM",
     "motivo": "viewability de 11% (benchmark 21%) e CTR de 0,03% (benchmark 0,14%)",
     "investimento": 9023.76
-   },
-   {
-    "meio": "Portais regionais",
-    "nome": "Gazeta Digital",
-    "motivo": "praticamente não veiculou (8 impressões medidas)",
-    "investimento": 3856.08
    },
    {
     "meio": "Portais regionais",

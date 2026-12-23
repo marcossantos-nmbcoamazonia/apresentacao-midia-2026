@@ -87,6 +87,7 @@ const STATUS: Record<Status, { rotulo: string; cor: string; fundo: string; borda
   'sem-medicao': { rotulo: 'Sem medição', cor: 'rgb(245 240 226 / 60%)', fundo: 'transparent', borda: '1px dashed rgb(245 240 226 / 35%)' },
   pendente: { rotulo: 'Pendente', cor: 'rgb(226 255 106 / 80%)', fundo: 'transparent', borda: '1px dashed rgb(226 255 106 / 45%)' },
   'em-veiculacao': { rotulo: 'Em veiculação', cor: 'var(--verde-neon)', fundo: 'transparent', borda: '1px solid rgb(0 224 45 / 50%)' },
+  comprovado: { rotulo: 'Comprovado', cor: 'var(--lima)', fundo: 'transparent', borda: '1px solid rgb(226 255 106 / 55%)' },
 }
 
 /**
@@ -100,6 +101,7 @@ export const RECOMENDACAO: Record<Recomendacao, { rotulo: string; cor: string; f
   'solicitar-metricas': { rotulo: 'Necessário solicitar métricas', cor: 'rgb(245 240 226 / 85%)', fundo: 'transparent', borda: '1px dashed rgb(245 240 226 / 50%)' },
   'aguardando-dados': { rotulo: 'Aguardando dados do AdServer', cor: 'rgb(226 255 106 / 85%)', fundo: 'transparent', borda: '1px dashed rgb(226 255 106 / 50%)' },
   'em-veiculacao': { rotulo: 'Em veiculação', cor: 'var(--verde-neon)', fundo: 'transparent', borda: '1px solid rgb(0 224 45 / 55%)' },
+  'entrega-comprovada': { rotulo: 'Entrega comprovada', cor: 'var(--lima)', fundo: 'transparent', borda: '1px solid rgb(226 255 106 / 60%)' },
 }
 
 /** Pílula do custo-benefício; o texto vem de fora porque é editável. */

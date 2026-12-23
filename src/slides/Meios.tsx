@@ -21,7 +21,10 @@ const TEXTURA: Record<MeioId, string> = {
 function tituloPadrao(m: Meio): string {
   const c = m.contagem
   if (m.id === 'radio') return `*${brl(m.investimento)}* em ${m.veiculos} emissoras e grupos`
-  if (m.id === 'impressos') return `*${brl(m.investimento)}* em jornal, sem comprovação de entrega`
+  if (m.id === 'impressos') {
+    const comprovacao = m.cobertura >= 0.995 ? 'com todas as entregas comprovadas' : m.cobertura > 0 ? `com ${pct(m.cobertura, 0)} das entregas comprovadas` : 'sem comprovação de entrega'
+    return `*${brl(m.investimento)}* em jornal, ${comprovacao}`
+  }
   const partes = [c.destaque && `${c.destaque} em destaque`, c.atencao && `${c.atencao} com ponto de atenção`].filter(Boolean)
   return `*${brl(m.investimento)}* em ${m.veiculos} ${m.id === 'tv' ? 'grupos e canais' : m.id === 'exterior' ? 'fornecedores' : 'veículos'}${partes.length ? `: ${partes.join(' e ')}` : ''}`
 }
@@ -31,6 +34,8 @@ export function MeioSlide({ id }: { id: MeioId }) {
   if (!m) return null
   const linhas = m.principais
   const max = Math.max(...linhas.map((l) => l.investimento), 1)
+  // cada nota embaixo do selo ocupa uma linha a mais: com muitas, as linhas ficam mais baixas
+  const altura = linhas.filter((l) => l.ponto || l.previsto).length > 4 ? 34 : 38
   return (
     <Palco veu="nenhum" textura={TEXTURA[id]}>
       <Cabecalho secao={`Por meio · ${m.rotulo}`} largura={1112} tamanho={34} titulo={<Editavel id={`meio.${id}.titulo`} campo="Título" padrao={tituloPadrao(m)} />} />
@@ -78,7 +83,7 @@ export function MeioSlide({ id }: { id: MeioId }) {
         </div>
         {linhas.map((l) => (
           <div key={l.id} style={{ borderTop: LINHA }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 150px 110px', columnGap: 14, alignItems: 'center', height: 38 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 150px 110px', columnGap: 14, alignItems: 'center', height: altura }}>
             <div style={{ minWidth: 0 }}>
               <div style={{ fontSize: 14.5, color: 'var(--areia)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{l.nome}</div>
               <div aria-hidden="true" style={{ marginTop: 4, height: 3, width: `${(l.investimento / max) * 100}%`, background: 'rgb(226 255 106 / 45%)', borderRadius: 2 }} />
@@ -86,15 +91,13 @@ export function MeioSlide({ id }: { id: MeioId }) {
             <div style={{ textAlign: 'right', fontSize: 15, fontWeight: 600, color: 'var(--lima)', fontVariantNumeric: 'tabular-nums' }}>{brlCheio(l.investimento)}</div>
             <div style={{ textAlign: 'right' }}>{l.status ? <Selo status={l.status} compacto /> : <span style={{ color: TEXTO_FRACO, fontSize: 12 }}>no meio</span>}</div>
           </div>
-          {/* em atenção: o que olhar, logo abaixo do selo */}
-          {l.ponto && (
-            <Editavel
-              as="div"
-              id={`meio.${id}.ponto.${l.id}`}
-              campo={`Ponto de atenção · ${l.nome}`}
-              padrao={l.ponto}
-              style={{ margin: '-5px 0 0', paddingBottom: 7, textAlign: 'right', fontSize: 12, lineHeight: 1.3, color: COR_PIOR }}
-            />
+          {/* logo abaixo do selo: o que olhar (em atenção) e o que o plano do Fim de Ano ainda prevê */}
+          {(l.ponto || l.previsto) && (
+            <div style={{ margin: '-5px 0 0', paddingBottom: 7, textAlign: 'right', fontSize: 12, lineHeight: 1.3 }}>
+              {l.ponto && <Editavel id={`meio.${id}.ponto.${l.id}`} campo={`Ponto de atenção · ${l.nome}`} padrao={l.ponto} style={{ color: COR_PIOR }} />}
+              {l.ponto && l.previsto && <span style={{ color: TEXTO_FRACO }}> · </span>}
+              {l.previsto && <Editavel id={`meio.${id}.previsto.${l.id}`} campo={`Plano do Fim de Ano · ${l.nome}`} padrao={l.previsto} style={{ color: 'var(--verde-neon)' }} />}
+            </div>
           )}
           </div>
         ))}
